@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { resolveMediaUrl } from '~/utils/media-url'
+
 type Img = { url: string; id?: number | string }
 
 const props = defineProps<{ images: Img[]; alt: string }>()
@@ -7,10 +9,7 @@ const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? (config as any).apiBaseUrl : (config.public as any).apiBaseUrl
 
 function normalize(url: string) {
-  if (!url) return ''
-  if (url.startsWith('http')) return url
-  const normalized = url.startsWith('/') ? url : `/${url}`
-  return `${apiBaseUrl}${normalized}`
+  return resolveMediaUrl(url, apiBaseUrl)
 }
 
 const active = ref(0)

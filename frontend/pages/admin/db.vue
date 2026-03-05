@@ -157,6 +157,18 @@ function nextPage() {
   offset.value = Math.min(maxOffset, offset.value + limit.value)
 }
 
+function formatCellValue(value: any) {
+  if (value == null) return '—'
+  if (typeof value === 'object') {
+    try {
+      return JSON.stringify(value)
+    } catch {
+      return String(value)
+    }
+  }
+  return String(value)
+}
+
 watch(table, () => {
   offset.value = 0
   loadTable()
@@ -167,7 +179,7 @@ watch([limit, offset], () => {
 })
 
 onMounted(async () => {
-  await auth.fetchMe()
+  await auth.ensureUser()
   await loadTables()
   await loadTable()
 })
@@ -240,7 +252,7 @@ onMounted(async () => {
           />
         </div>
 
-        <div class="ml-auto flex items-center gap-2">
+        <div class="w-full md:w-auto md:ml-auto flex items-center justify-between md:justify-start gap-2">
           <AdminButton size="sm" :disabled="currentPage<=1" @click="prevPage">← Назад</AdminButton>
           <div class="text-sm text-slate-600 font-medium tabular-nums">{{ currentPage }} / {{ totalPages }}</div>
           <AdminButton size="sm" :disabled="currentPage>=totalPages" @click="nextPage">Вперёд →</AdminButton>
@@ -264,7 +276,7 @@ onMounted(async () => {
     </div>
 
     <AdminCard v-else :padding="false">
-      <div class="overflow-auto">
+      <div class="hidden md:block overflow-auto">
         <table class="min-w-full text-xs">
           <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
             <tr>
@@ -329,6 +341,63 @@ onMounted(async () => {
             </tr>
           </tbody>
         </table>
+      </div>
+      <div class="md:hidden divide-y divide-slate-100">
+        <div v-if="rows.length === 0" class="px-5 py-12 text-center text-slate-500">
+          <div class="text-4xl mb-2">🗄️</div>
+          <div>Таблица пуста</div>
+        </div>
+        <div
+          v-for="r in rows"
+          :key="r.id"
+          class="p-4 space-y-3"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs text-slate-500">ID: {{ r.id }}</div>
+            <div>
+              <template v-if="editRowId === r.id">
+                <AdminButton size="sm" @click="cancelEdit">
+                  Отмена
+                </AdminButton>
+                <AdminButton
+                  size="sm"
+                  class="ml-2"
+                  :class="dangerUnlocked ? '' : 'opacity-50'"
+                  variant="danger"
+                  :disabled="!dangerUnlocked"
+                  @click="saveEdit"
+                >
+                  💾
+                </AdminButton>
+              </template>
+              <template v-else>
+                <AdminButton
+                  size="sm"
+                  :disabled="!dangerUnlocked"
+                  :class="dangerUnlocked ? '' : 'opacity-50 cursor-not-allowed'"
+                  @click="startEdit(r)"
+                >
+                  ✏️
+                </AdminButton>
+              </template>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div v-for="c in columns" :key="c" class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2">
+              <div class="text-[11px] uppercase tracking-wide text-slate-500 mb-1">{{ c }}</div>
+              <template v-if="editRowId === r.id && dangerUnlocked">
+                <input
+                  v-model="editDraft[c]"
+                  class="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm shadow-sm focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition-all"
+                />
+              </template>
+              <template v-else>
+                <div class="text-sm text-slate-800 break-words">{{ formatCellValue(r[c]) }}</div>
+              </template>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="p-5 border-t border-slate-100 bg-gradient-to-r from-slate-50 to-transparent" v-if="editRowId && dangerUnlocked">
         <div class="flex flex-col lg:flex-row gap-6 lg:items-end">

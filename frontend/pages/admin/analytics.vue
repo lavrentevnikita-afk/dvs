@@ -100,7 +100,7 @@ const topCategoriesSorted = computed(() => {
 })
 
 onMounted(async () => {
-  await auth.fetchMe()
+  await auth.ensureUser()
   setPreset('month')
   await load()
 })

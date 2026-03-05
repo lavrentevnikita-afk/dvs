@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useAuthStore } from '~/stores/auth'
+import AdminNavIcon from '~/components/admin/AdminNavIcon.vue'
 
 const auth = useAuthStore()
 auth.initFromStorage()
+const route = useRoute()
 
 const mobileNavOpen = ref(false)
 const userLabel = computed(() => {
@@ -25,35 +27,39 @@ function logout() {
   return navigateTo('/login')
 }
 
+function isItemActive(to: string) {
+  return route.path === to || route.path.startsWith(`${to}/`)
+}
+
 const nav = computed(() => {
   const role = auth.user?.role
   if (role === 'admin') {
     return [
-      { to: '/b2b', label: 'Дэшборд', desc: 'Сводка', icon: '▦' },
-      { to: '/b2b/admin/catalog', label: 'Каталог', desc: 'Категории и товары', icon: '🗂️' },
-      { to: '/b2b/admin/orders', label: 'Все заказы', desc: 'Список', icon: '🧾' },
-      { to: '/b2b/admin/in-work', label: 'В работе', desc: 'Сборка заказов', icon: '🛠️' },
-      { to: '/b2b/admin/shipments', label: 'Отгрузки', desc: 'Подтверждение', icon: '🚚' },
-      { to: '/b2b/admin/warehouse', label: 'Склад', desc: 'Остатки и движения', icon: '📦' },
-      { to: '/b2b/admin/analytics', label: 'Аналитика', desc: 'Заказы, склад, отгрузки', icon: '📈' },
-      { to: '/b2b/admin/settings', label: 'Настройки', desc: 'Операционные параметры', icon: '⚙️' },
+      { to: '/b2b', label: 'Дэшборд', desc: 'Сводка', icon: 'dashboard' },
+      { to: '/b2b/admin/catalog', label: 'Каталог', desc: 'Категории и товары', icon: 'catalog' },
+      { to: '/b2b/admin/orders', label: 'Все заказы', desc: 'Список', icon: 'orders' },
+      { to: '/b2b/admin/in-work', label: 'В работе', desc: 'Сборка заказов', icon: 'inwork' },
+      { to: '/b2b/admin/shipments', label: 'Отгрузки', desc: 'Подтверждение', icon: 'shipments' },
+      { to: '/b2b/admin/warehouse', label: 'Склад', desc: 'Остатки и движения', icon: 'warehouse' },
+      { to: '/b2b/admin/analytics', label: 'Аналитика', desc: 'Заказы, склад, отгрузки', icon: 'analytics' },
+      { to: '/b2b/admin/settings', label: 'Настройки', desc: 'Операционные параметры', icon: 'settings' },
     ]
   }
   if (role === 'manager') {
     return [
-      { to: '/b2b', label: 'Дэшборд', desc: 'Сводка', icon: '▦' },
-      { to: '/b2b/admin/orders', label: 'Все заказы', desc: 'Список', icon: '🧾' },
-      { to: '/b2b/admin/in-work', label: 'В работе', desc: 'Сборка заказов', icon: '🛠️' },
-      { to: '/b2b/admin/shipments', label: 'Отгрузки', desc: 'Подтверждение', icon: '🚚' },
+      { to: '/b2b', label: 'Дэшборд', desc: 'Сводка', icon: 'dashboard' },
+      { to: '/b2b/admin/orders', label: 'Все заказы', desc: 'Список', icon: 'orders' },
+      { to: '/b2b/admin/in-work', label: 'В работе', desc: 'Сборка заказов', icon: 'inwork' },
+      { to: '/b2b/admin/shipments', label: 'Отгрузки', desc: 'Подтверждение', icon: 'shipments' },
     ]
   }
   // store
   return [
-    { to: '/b2b', label: 'Дэшборд', desc: 'Главная', icon: '▦' },
-    { to: '/catalog', label: 'Каталог', desc: 'Оптовый каталог', icon: '🛒' },
-    { to: '/b2b/quick-order', label: 'Быстрый заказ', desc: 'По артикулам', icon: '⚡' },
-    { to: '/b2b/orders', label: 'Мои заказы', desc: 'История', icon: '🧾' },
-    { to: '/b2b/settings', label: 'Профиль', desc: 'Данные магазина', icon: '⚙️' },
+    { to: '/b2b', label: 'Дэшборд', desc: 'Главная', icon: 'dashboard' },
+    { to: '/catalog', label: 'Каталог', desc: 'Оптовый каталог', icon: 'catalog' },
+    { to: '/b2b/quick-order', label: 'Быстрый заказ', desc: 'По артикулам', icon: 'quick-order' },
+    { to: '/b2b/orders', label: 'Мои заказы', desc: 'История', icon: 'orders' },
+    { to: '/b2b/settings', label: 'Профиль', desc: 'Данные магазина', icon: 'settings' },
   ]
 })
 </script>
@@ -128,13 +134,11 @@ const nav = computed(() => {
                 v-for="item in nav"
                 :key="item.to"
                 :to="item.to"
-                class="group flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-gray-100"
-                active-class="bg-gray-100 border border-gray-200"
+                class="group flex items-center gap-3 px-3 py-3 rounded-xl border transition-colors"
+                :class="isItemActive(item.to) ? 'bg-gray-100 border-gray-200' : 'border-transparent hover:bg-gray-100 hover:border-gray-200'"
                 @click="mobileNavOpen = false"
               >
-                <div class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center">
-                  <span class="text-lg">{{ item.icon }}</span>
-                </div>
+                <AdminNavIcon :icon="item.icon" :active="isItemActive(item.to)" />
                 <div class="min-w-0">
                   <div class="text-sm font-medium">{{ item.label }}</div>
                   <div class="text-[11px] text-gray-500 truncate">{{ item.desc }}</div>

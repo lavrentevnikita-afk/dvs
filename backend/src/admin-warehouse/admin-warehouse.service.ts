@@ -9,54 +9,78 @@ import { OpsService } from '../ops/ops.service'
 export class AdminWarehouseService {
   constructor(
     private readonly ops: OpsService,
-    @InjectRepository(Stock)
-    private readonly stocksRepo: Repository<Stock>,
     @InjectRepository(Product)
     private readonly productsRepo: Repository<Product>,
   ) {}
 
-  async listItems(warehouse: 'BLANKS' | 'FINISHED' | 'DEFECT') {
-    const wh = String(warehouse).trim().toUpperCase() as any
+  async listItems(params: {
+    warehouse: 'BLANKS' | 'FINISHED' | 'DEFECT'
+    deficitOnly?: string
+    withReservedOnly?: string
+    page?: string
+    perPage?: string
+  }) {
+    const wh = String(params.warehouse).trim().toUpperCase() as any
     await this.ops.ensureWarehouse(wh)
 
     // Map logical warehouses to catalog product kinds.
     // BLANKS -> blanks (заготовки), FINISHED/DEFECT -> finished (готовые изделия/брак)
     const kind: 'blank' | 'finished' = wh === 'BLANKS' ? 'blank' : 'finished'
+    const deficitOnly = ['1', 'true'].includes(String(params.deficitOnly || '').toLowerCase())
+    const withReservedOnly = ['1', 'true'].includes(String(params.withReservedOnly || '').toLowerCase())
+    const page = Math.max(1, Number(params.page || 1))
+    const perPage = Math.min(200, Math.max(10, Number(params.perPage || 20)))
 
-    // IMPORTANT: UI expects that the warehouse "Товары" tab shows *all catalog products*
-    // even if there is no row yet in stocks for that warehouse (qty=0 by default).
-    const products = await this.productsRepo.find({
-      where: { isActive: true, kind } as any,
-      order: { name: 'ASC' },
-    })
+    const qb = this.productsRepo
+      .createQueryBuilder('p')
+      .leftJoin(Stock, 's', 's.productId = p.id AND s.warehouse = :wh', { wh })
+      .where('p.isActive = :isActive', { isActive: true })
+      .andWhere('p.kind = :kind', { kind })
 
-    const productIds = products.map((p) => p.id)
-    const stocks = productIds.length
-      ? await this.stocksRepo
-          .createQueryBuilder('s')
-          .leftJoinAndSelect('s.product', 'p')
-          .where('s.warehouse = :wh', { wh })
-          .andWhere('p.id IN (:...ids)', { ids: productIds })
-          .getMany()
-      : []
+    if (withReservedOnly) {
+      qb.andWhere('COALESCE(s.reservedQty, 0) > 0')
+    }
 
-    const byProductId = new Map<number, Stock>()
-    for (const s of stocks) byProductId.set((s as any).product?.id, s)
+    if (deficitOnly) {
+      if (wh === 'BLANKS') {
+        qb.andWhere('(COALESCE(s.onOrderQty, 0) > 0 OR (COALESCE(s.minQty, 0) > 0 AND (COALESCE(s.qty, 0) - COALESCE(s.reservedQty, 0)) < COALESCE(s.minQty, 0)))')
+      } else {
+        qb.andWhere('(COALESCE(s.qty, 0) - COALESCE(s.reservedQty, 0)) <= 0')
+      }
+    }
 
-    const items = products.map((p) => {
-      const s = byProductId.get(p.id)
-      const qty = Number((s as any)?.qty || 0)
-      const reserved = Number((s as any)?.reservedQty || 0)
+    const total = await qb.getCount()
+
+    const rows = await qb
+      .clone()
+      .select([
+        'p.id AS product_id',
+        'p.name AS product_name',
+        'p.article AS product_article',
+        'p.kind AS product_kind',
+        'COALESCE(s.qty, 0) AS stock_qty',
+        'COALESCE(s.reservedQty, 0) AS stock_reserved',
+        'COALESCE(s.minQty, 0) AS stock_min',
+        'COALESCE(s.onOrderQty, 0) AS stock_on_order',
+      ])
+      .orderBy('p.name', 'ASC')
+      .skip((page - 1) * perPage)
+      .take(perPage)
+      .getRawMany()
+
+    const items = rows.map((row: any) => {
+      const qty = Number(row?.stock_qty || 0)
+      const reserved = Number(row?.stock_reserved || 0)
       const free = Math.max(0, qty - reserved)
-      const min = Number((s as any)?.minQty || 0)
-      const onOrder = Number((s as any)?.onOrderQty || 0)
+      const min = Number(row?.stock_min || 0)
+      const onOrder = Number(row?.stock_on_order || 0)
 
       const base: any = {
         product: {
-          id: Number(p.id),
-          name: String(p.name || ''),
-          sku: String((p as any).article || ''),
-          kind: String((p as any).kind || ''),
+          id: Number(row?.product_id),
+          name: String(row?.product_name || ''),
+          sku: String(row?.product_article || ''),
+          kind: String(row?.product_kind || ''),
         },
         qty,
         reserved,
@@ -70,7 +94,16 @@ export class AdminWarehouseService {
       return base
     })
 
-    return { warehouse: wh, items }
+    return {
+      warehouse: wh,
+      items,
+      pagination: {
+        page,
+        perPage,
+        total,
+        totalPages: Math.max(1, Math.ceil(total / perPage)),
+      },
+    }
   }
 
   async listMovements(params: {
@@ -80,6 +113,8 @@ export class AdminWarehouseService {
     workOrderId?: string
     dateFrom?: string
     dateTo?: string
+    page?: string
+    perPage?: string
   }) {
     // Delegate to OpsService movement log, but keep endpoint under /api/admin/warehouse
     return this.ops.listMovements({
@@ -89,7 +124,8 @@ export class AdminWarehouseService {
       workOrderId: params.workOrderId,
       dateFrom: params.dateFrom,
       dateTo: params.dateTo,
-      limit: '200',
+      page: params.page,
+      perPage: params.perPage,
     })
   }
 }

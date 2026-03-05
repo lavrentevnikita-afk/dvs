@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useCartStore } from '~/stores/cart'
+import { resolveMediaUrl } from '~/utils/media-url'
 
 const route = useRoute()
 const auth = useAuthStore()
@@ -22,10 +23,7 @@ const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? (config as any).apiBaseUrl : (config.public as any).apiBaseUrl
 
 function normalize(url: string) {
-  if (!url) return ''
-  if (url.startsWith('http')) return url
-  const normalized = url.startsWith('/') ? url : `/${url}`
-  return `${apiBaseUrl}${normalized}`
+  return resolveMediaUrl(url, apiBaseUrl)
 }
 
 const view = computed(() => props.view ?? 'medium')

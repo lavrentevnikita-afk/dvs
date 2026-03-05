@@ -135,7 +135,7 @@ async function api<T>(path: string, opts?: any) {
 }
 
 onMounted(async () => {
-  await auth.fetchMe()
+  await auth.ensureUser()
   setPreset('today')
   await loadDashboard()
 })

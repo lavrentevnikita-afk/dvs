@@ -8,6 +8,7 @@ const props = defineProps<{
 
 const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? config.apiBaseUrl : config.public.apiBaseUrl
+const cityStore = useCityStore()
 
 const auth = useAuthStore()
 auth.initFromStorage()
@@ -54,6 +55,7 @@ const fetchPersonalized = async () => {
             category: slug,
             limit: perCat,
             page: 1,
+            ...(cityStore.code ? { city: cityStore.code } : {}),
           },
         }).catch(() => ({ products: [] })),
       ),
@@ -77,12 +79,18 @@ const fetchPersonalized = async () => {
 }
 
 onMounted(() => {
+  cityStore.init()
   loadRecentCats()
   fetchPersonalized()
 })
 
 watch(
   () => recentCats.value.map((x) => x.slug).join('|'),
+  () => fetchPersonalized(),
+)
+
+watch(
+  () => cityStore.code,
   () => fetchPersonalized(),
 )
 </script>

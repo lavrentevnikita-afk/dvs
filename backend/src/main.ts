@@ -10,6 +10,7 @@ import * as fs from 'fs'
 import { RequestIdMiddleware } from './shared/http/request-id.middleware'
 import { AllExceptionsFilter } from './shared/errors/all-exceptions.filter'
 import { winstonConfig } from './shared/config/winston.config'
+import { resolveUploadsRootDir } from './shared/config/uploads-path'
 
 async function bootstrap() {
   const logger = winstonConfig
@@ -43,9 +44,7 @@ async function bootstrap() {
   // You may enable local /uploads serving for backward compatibility by setting:
   // ENABLE_LOCAL_UPLOADS=true
   if ((process.env.ENABLE_LOCAL_UPLOADS || '').toLowerCase() === 'true') {
-    // ✅ ВАЖНО: используем process.cwd(), чтобы путь не «съезжал» после сборки в dist/
-    // В Docker (working_dir: /app) это будет /app/uploads
-    const uploadsDir = join(process.cwd(), 'uploads')
+    const uploadsDir = resolveUploadsRootDir()
     const productsDir = join(uploadsDir, 'products')
     const staticDir = join(uploadsDir, 'static')
 

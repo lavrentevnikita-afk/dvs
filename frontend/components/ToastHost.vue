@@ -15,7 +15,7 @@ const typeClasses = (t: any) => {
 
 <template>
   <Teleport to="body">
-    <div class="fixed z-[70] right-3 top-3 space-y-2 w-[min(360px,calc(100vw-24px))]">
+    <div class="fixed z-[1200] right-3 top-3 space-y-2 w-[min(360px,calc(100vw-24px))]">
       <TransitionGroup name="toast" tag="div" class="space-y-2">
         <div
           v-for="t in toasts"

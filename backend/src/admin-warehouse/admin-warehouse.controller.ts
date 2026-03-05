@@ -22,9 +22,15 @@ export class AdminWarehouseController {
    * GET /api/admin/warehouse/items?warehouse=BLANKS|FINISHED|DEFECT
    */
   @Get('items')
-  async items(@Query('warehouse') warehouse?: string) {
+  async items(
+    @Query('warehouse') warehouse?: string,
+    @Query('deficitOnly') deficitOnly?: string,
+    @Query('withReservedOnly') withReservedOnly?: string,
+    @Query('page') page?: string,
+    @Query('perPage') perPage?: string,
+  ) {
     const wh = parseWarehouseCode(warehouse)
-    return this.svc.listItems(wh)
+    return this.svc.listItems({ warehouse: wh, deficitOnly, withReservedOnly, page, perPage })
   }
 
   /**
@@ -38,8 +44,10 @@ export class AdminWarehouseController {
     @Query('workOrderId') workOrderId?: string,
     @Query('dateFrom') dateFrom?: string,
     @Query('dateTo') dateTo?: string,
+    @Query('page') page?: string,
+    @Query('perPage') perPage?: string,
   ) {
     const wh = parseWarehouseCode(warehouse)
-    return this.svc.listMovements({ warehouse: wh, productId, orderId, workOrderId, dateFrom, dateTo })
+    return this.svc.listMovements({ warehouse: wh, productId, orderId, workOrderId, dateFrom, dateTo, page, perPage })
   }
 }

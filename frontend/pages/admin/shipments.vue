@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth'
+import { useAdminQuerySync, useAdminTableState } from '~/composables/useAdminTableState'
+import { useAdminListFetch } from '~/composables/useAdminListFetch'
 
 definePageMeta({ layout: 'admin', middleware: ['staff'] })
 
@@ -8,6 +10,8 @@ auth.initFromStorage()
 
 const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? (config as any).apiBaseUrl : (config.public as any).apiBaseUrl
+const route = useRoute()
+const router = useRouter()
 
 // filters
 const dateFrom = ref('')
@@ -16,9 +20,21 @@ const dateTo = ref('')
 const status = ref<'all' | 'ready' | 'partial' | 'shipped' | 'delivered'>('ready')
 const store = ref<'all' | string>('all')
 
-const loading = ref(false)
-const error = ref<string | null>(null)
+const {
+  loading,
+  error,
+  fetchList: fetchShipmentsList,
+  clearCache: clearShipmentsCache,
+} = useAdminListFetch<any[]>({ cacheTimeMs: 20_000 })
 const shipments = ref<any[]>([])
+
+const {
+  page,
+  perPage,
+  totalItems,
+  totalPages,
+  paginatedRows: paginatedShipments,
+} = useAdminTableState(shipments, { initialPerPage: 20 })
 
 const statusLabel: Record<string, string> = {
   ready: 'Готово',
@@ -42,32 +58,82 @@ function presetWeek() {
   dateTo.value = now.toISOString().slice(0, 10)
 }
 
-async function load() {
+async function load(options?: { force?: boolean }) {
   if (!auth.accessToken) return
-  loading.value = true
-  error.value = null
-  try {
-    const res = await $fetch<any>('/api/ops/shipments', {
-      baseURL: apiBaseUrl,
-      headers: { Authorization: `Bearer ${auth.accessToken}` },
-      query: {
-        status: status.value === 'all' ? undefined : status.value,
-        store: store.value === 'all' ? undefined : store.value,
-        dateFrom: dateFrom.value ? new Date(dateFrom.value).toISOString() : undefined,
-        dateTo: dateTo.value ? new Date(dateTo.value + 'T23:59:59.999Z').toISOString() : undefined,
-      },
-    })
-    shipments.value = Array.isArray(res?.shipments) ? res.shipments : []
-  } catch (e: any) {
-    error.value = e?.data?.message || 'Не удалось загрузить отгрузки'
-  } finally {
-    loading.value = false
-  }
+  const key = [status.value, store.value, dateFrom.value, dateTo.value].join('|')
+  const rows = await fetchShipmentsList({
+    key,
+    force: options?.force,
+    fetcher: async (signal) => {
+      const res = await $fetch<any>('/api/ops/shipments', {
+        baseURL: apiBaseUrl,
+        headers: { Authorization: `Bearer ${auth.accessToken}` },
+        signal,
+        query: {
+          status: status.value === 'all' ? undefined : status.value,
+          store: store.value === 'all' ? undefined : store.value,
+          dateFrom: dateFrom.value ? new Date(dateFrom.value).toISOString() : undefined,
+          dateTo: dateTo.value ? new Date(dateTo.value + 'T23:59:59.999Z').toISOString() : undefined,
+        },
+      })
+      return Array.isArray(res?.shipments) ? res.shipments : []
+    },
+    getErrorMessage: (e) => e?.data?.message || 'Не удалось загрузить отгрузки',
+  })
+
+  if (!rows) return
+  shipments.value = rows
 }
 
-watch([dateFrom, dateTo, status, store], () => load())
+watch([dateFrom, dateTo, status, store], () => {
+  page.value = 1
+  clearShipmentsCache()
+  load()
+})
+
+useAdminQuerySync(route, router, {
+  dateFrom: {
+    ref: dateFrom,
+    defaultValue: '',
+  },
+  dateTo: {
+    ref: dateTo,
+    defaultValue: '',
+  },
+  status: {
+    ref: status,
+    defaultValue: 'ready' as const,
+    parse: (raw) => {
+      const value = String(raw || '').trim()
+      return ['all', 'ready', 'partial', 'shipped', 'delivered'].includes(value) ? (value as any) : 'ready'
+    },
+  },
+  store: {
+    ref: store,
+    defaultValue: 'all',
+  },
+  page: {
+    ref: page,
+    defaultValue: 1,
+    parse: (raw) => {
+      const parsed = Number(raw || 1)
+      return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 1
+    },
+    serialize: (value) => (value > 1 ? String(value) : undefined),
+  },
+  perPage: {
+    ref: perPage,
+    defaultValue: 20,
+    parse: (raw) => {
+      const parsed = Number(raw || 20)
+      return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 20
+    },
+    serialize: (value) => (value !== 20 ? String(value) : undefined),
+  },
+})
+
 onMounted(() => {
-  presetWeek()
+  if (!dateFrom.value && !dateTo.value) presetWeek()
   load()
 })
 
@@ -186,7 +252,8 @@ async function submitConfirm() {
       },
     })
     modalConfirmOpen.value = false
-    await load()
+    clearShipmentsCache()
+    await load({ force: true })
   } catch (e: any) {
     error.value = e?.data?.message || 'Не удалось подтвердить отгрузку'
   } finally {
@@ -220,7 +287,8 @@ async function submitPartial() {
       },
     })
     modalPartialOpen.value = false
-    await load()
+    clearShipmentsCache()
+    await load({ force: true })
   } catch (e: any) {
     error.value = e?.data?.message || 'Не удалось выполнить частичную отгрузку'
   } finally {
@@ -240,12 +308,13 @@ async function submitPartial() {
     >
       <template #actions>
         <AdminButton @click="presetWeek">Неделя</AdminButton>
-        <AdminButton @click="load">Обновить</AdminButton>
+        <AdminButton @click="clearShipmentsCache(); load({ force: true })">Обновить</AdminButton>
       </template>
     </AdminPageHeader>
 
     <!-- Filters bar -->
-    <AdminCard>
+    <div class="sticky top-20 z-20">
+      <AdminCard>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div>
           <label class="block text-xs text-slate-500 mb-1.5 font-medium uppercase tracking-wide">Период (с)</label>
@@ -279,7 +348,8 @@ async function submitPartial() {
           />
         </div>
       </div>
-    </AdminCard>
+      </AdminCard>
+    </div>
 
     <div v-if="error" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
       <span>❌</span>
@@ -300,7 +370,7 @@ async function submitPartial() {
     <AdminCard v-else :padding="false">
       <div class="px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-transparent flex items-center justify-between">
         <div class="font-bold text-slate-800">Список отгрузок</div>
-        <div class="text-xs text-slate-500">{{ shipments.length }} записей</div>
+        <div class="text-xs text-slate-500">{{ totalItems }} записей</div>
       </div>
 
       <div class="overflow-x-auto">
@@ -322,7 +392,7 @@ async function submitPartial() {
                 <div>Нет данных</div>
               </td>
             </tr>
-            <tr v-for="sh in shipments" :key="sh.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
+            <tr v-for="sh in paginatedShipments" :key="sh.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
               <td class="px-5 py-4">
                 <div class="font-bold text-slate-900">#{{ sh.orderId }}</div>
                 <div class="text-xs text-slate-500 mt-0.5">{{ sh.recipient?.name || '—' }}<span v-if="sh.recipient?.phone"> · {{ sh.recipient.phone }}</span></div>
@@ -368,6 +438,14 @@ async function submitPartial() {
           </tbody>
         </table>
       </div>
+
+      <AdminPagination
+        v-if="totalPages > 1"
+        v-model:page="page"
+        :total-pages="totalPages"
+        :total-items="totalItems"
+        :per-page="perPage"
+      />
     </AdminCard>
 
     <!-- Confirm modal -->

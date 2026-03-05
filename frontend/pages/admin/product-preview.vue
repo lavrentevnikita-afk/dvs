@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { resolveMediaUrl } from '~/utils/media-url'
+
 definePageMeta({ middleware: ['admin'] })
 
 const route = useRoute()
@@ -32,10 +34,7 @@ const draft = ref<DraftProduct | null>(null)
 const loadError = ref<string | null>(null)
 
 function imageUrl(url: string) {
-  const u = String(url || '')
-  if (!u) return ''
-  if (u.startsWith('http://') || u.startsWith('https://')) return u
-  return `${apiBaseUrl}${u}`
+  return resolveMediaUrl(url, apiBaseUrl)
 }
 
 const images = computed(() => {

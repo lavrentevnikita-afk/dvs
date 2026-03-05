@@ -3,17 +3,26 @@ import { useAuthStore } from '~/stores/auth'
 // Доступ: production (и admin для отладки)
 export default defineNuxtRouteMiddleware(async () => {
   const auth = useAuthStore()
-  auth.initFromStorage()
+  auth.bootstrap()
+
+  const getErrorCode = (error: any) =>
+    Number(error?.status || error?.statusCode || error?.response?.status || error?.data?.statusCode || 0)
 
   if (!auth.isAuthenticated) {
     return navigateTo('/login')
   }
 
-  try {
-    await auth.fetchMe()
-  } catch {
-    auth.logout()
-    return navigateTo('/login')
+  if (!auth.user) {
+    try {
+      await auth.ensureUser()
+    } catch (e: any) {
+      const code = getErrorCode(e)
+      if (code === 401) {
+        return navigateTo('/login')
+      }
+
+      return
+    }
   }
 
   if (auth.user?.role !== 'production' && auth.user?.role !== 'admin') {

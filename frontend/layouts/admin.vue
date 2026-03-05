@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useAuthStore } from '~/stores/auth'
 import AdminNavIcon from '~/components/admin/AdminNavIcon.vue'
 
 const auth = useAuthStore()
 auth.initFromStorage()
+const route = useRoute()
 
 const mobileNavOpen = ref(false)
+const quickJump = ref('')
 
 const userLabel = computed(() => {
   const u = auth.user
@@ -17,6 +19,10 @@ const userLabel = computed(() => {
 function logout() {
   auth.logout()
   return navigateTo('/login')
+}
+
+function isItemActive(to: string) {
+  return route.path === to || route.path.startsWith(`${to}/`)
 }
 
 const nav = computed(() => {
@@ -34,6 +40,17 @@ const nav = computed(() => {
   const r = auth.user?.role
   return items.filter((it) => (it.roles || []).includes(r || ''))
 })
+
+watch(route, () => {
+  quickJump.value = ''
+})
+
+function onQuickJump() {
+  if (!quickJump.value) return
+  const target = quickJump.value
+  quickJump.value = ''
+  return navigateTo(target)
+}
 </script>
 
 <template>
@@ -59,6 +76,21 @@ const nav = computed(() => {
         </div>
 
         <div class="flex items-center gap-2">
+          <div class="hidden lg:block">
+            <label class="sr-only" for="admin-quick-jump">Быстрый переход</label>
+            <select
+              id="admin-quick-jump"
+              v-model="quickJump"
+              class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-xs text-slate-700 min-w-[220px]"
+              @change="onQuickJump"
+            >
+              <option value="">Быстрый переход…</option>
+              <option v-for="item in nav" :key="item.to" :value="item.to">
+                {{ item.label }}
+              </option>
+            </select>
+          </div>
+
           <div class="hidden md:flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 bg-white">
             <div class="w-8 h-8 rounded-xl bg-gray-100 flex items-center justify-center text-xs">{{ (userLabel?.[0] || 'A').toUpperCase() }}</div>
             <div class="text-xs font-medium truncate max-w-[180px]">{{ userLabel }}</div>
@@ -82,11 +114,11 @@ const nav = computed(() => {
                 v-for="item in nav"
                 :key="item.to"
                 :to="item.to"
-                class="group flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-gray-100"
-                active-class="bg-gray-100 border border-gray-200"
+                class="group flex items-center gap-3 px-3 py-3 rounded-xl border transition-colors"
+                :class="isItemActive(item.to) ? 'bg-gray-100 border-gray-200' : 'border-transparent hover:bg-gray-100 hover:border-gray-200'"
                 @click="mobileNavOpen = false"
               >
-                <AdminNavIcon :icon="item.icon" />
+                <AdminNavIcon :icon="item.icon" :active="isItemActive(item.to)" />
                 <div class="min-w-0">
                   <div class="text-sm font-medium">{{ item.label }}</div>
                   <div class="text-[11px] text-gray-500 truncate">{{ item.desc }}</div>

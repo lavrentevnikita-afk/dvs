@@ -213,9 +213,9 @@ const recommended = ref<any[]>([])
 const recommendedPending = ref(false)
 
 watch(
-  () => product.value?.category?.slug,
-  async (catSlug) => {
-    if (!catSlug || !product.value) {
+  () => ({ categorySlug: product.value?.category?.slug, cityCode: cityStore.code }),
+  async ({ categorySlug, cityCode }) => {
+    if (!categorySlug || !product.value) {
       similar.value = []
       return
     }
@@ -224,10 +224,11 @@ watch(
       const res = await $fetch<any>('/api/catalog/products', {
         baseURL: apiBaseUrl,
         query: {
-          category: catSlug,
+          category: categorySlug,
           sort: 'popularity',
           limit: '8',
           page: '1',
+          ...(cityCode ? { city: cityCode } : {}),
         },
       })
       const items = Array.isArray(res?.products) ? res.products : []
@@ -245,6 +246,7 @@ watch(
   () => ({
     productId: product.value?.id,
     categorySlug: product.value?.category?.slug,
+    cityCode: cityStore.code,
   }),
   async (ctx) => {
     if (!ctx.productId) {
@@ -260,6 +262,7 @@ watch(
           sort: 'popularity',
           limit: '24',
           page: '1',
+          ...(ctx.cityCode ? { city: ctx.cityCode } : {}),
         },
       })
       const items = Array.isArray(res?.products) ? res.products : []

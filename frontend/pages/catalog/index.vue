@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { resolveMediaUrl } from '~/utils/media-url'
+
 const config = useRuntimeConfig()
 
 const apiBaseUrl = process.server
@@ -12,10 +14,7 @@ const { data, pending, error } = await useAsyncData('catalog-categories', () =>
 )
 
 function imageUrl(url: string) {
-  const u = String(url || '')
-  if (!u) return ''
-  if (u.startsWith('http://') || u.startsWith('https://')) return u
-  return `${apiBaseUrl}${u}`
+  return resolveMediaUrl(url, apiBaseUrl)
 }
 
 function visibleChildren(children: any[]) {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useCityStore } from '~/stores/city'
+import { resolveMediaUrl } from '~/utils/media-url'
 
 type SuggestProduct = {
   id: number
@@ -36,9 +37,7 @@ const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? config.apiBaseUrl : config.public.apiBaseUrl
 
 function resolveUrl(url?: string | null) {
-  if (!url) return ''
-  if (url.startsWith('http://') || url.startsWith('https://')) return url
-  return `${apiBaseUrl}${url}`
+  return resolveMediaUrl(url, apiBaseUrl)
 }
 
 function firstImage(p: SuggestProduct) {

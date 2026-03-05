@@ -47,15 +47,6 @@ const sortedParentCategories = computed(() => {
     .slice(0, 8)
 })
 
-// DEBUG: Логируем категории для диагностики пустого подхедера
-watchEffect(() => {
-  // eslint-disable-next-line no-console
-  console.log('headerCategories:', headerCategories.value)
-  // eslint-disable-next-line no-console
-  console.log('sortedParentCategories:', sortedParentCategories.value)
-})
-
-
 // Catalog dropdown (2-level)
 const catalogOpen = ref(false)
 const activeRootSlug = ref<string | null>(null)
@@ -228,12 +219,12 @@ function onLogout() {
           <!-- Auth (client-only to avoid SSR hydration mismatches when auth state is restored from storage) -->
           <ClientOnly>
             <div class="flex items-center gap-2 text-xs">
-              <template v-if="isAuthenticated && currentUser">
+              <template v-if="isAuthenticated">
                 <div class="hidden sm:flex flex-col items-end leading-tight">
                   <span class="font-medium text-slate-900">
-                    {{ currentUser.name }}
+                    {{ currentUser?.name || 'Аккаунт' }}
                   </span>
-                  <span class="text-[11px] text-slate-500">
+                  <span class="text-[11px] text-slate-500" v-if="currentUser?.email">
                     {{ currentUser.email }}
                   </span>
                 </div>
@@ -296,28 +287,19 @@ function onLogout() {
       </div>
 
       <!-- Подхедер (как на скрине): Акции / Новинки / Праздник + категории, которые влезут -->
-      <div class="bg-slate-900">
+      <div v-if="sortedParentCategories.length" class="bg-slate-900">
         <div
           class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto"
         >
-          <template v-if="sortedParentCategories.length">
-            <NuxtLink
-              v-for="c in sortedParentCategories"
-              :key="c.slug"
-              :to="`/catalog/${c.slug}`"
-              class="shrink-0 px-2 py-1 text-[12px] font-medium text-white/80 hover:text-white"
-              active-class="text-white"
-            >
-              {{ c.name }}
-            </NuxtLink>
-          </template>
-          <template v-else>
-            <span class="text-xs text-red-300">Нет категорий для отображения (проверьте API или данные)</span>
-            <div class="text-xs text-yellow-200 mt-2">
-              <div>headerCategories: {{ headerCategories }}</div>
-              <div>categoriesTree: {{ categoriesTree }}</div>
-            </div>
-          </template>
+          <NuxtLink
+            v-for="c in sortedParentCategories"
+            :key="c.slug"
+            :to="`/catalog/${c.slug}`"
+            class="shrink-0 px-2 py-1 text-[12px] font-medium text-white/80 hover:text-white"
+            active-class="text-white"
+          >
+            {{ c.name }}
+          </NuxtLink>
         </div>
       </div>
     </header>

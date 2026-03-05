@@ -1,103 +1,117 @@
 <template>
-  <div class="max-w-4xl mx-auto py-8 px-4">
-    <h1 class="text-2xl font-bold mb-4">Личный кабинет</h1>
-
-    <!-- Не авторизован -->
-    <div v-if="!user">
-      <p class="mb-4">Вы не авторизованы.</p>
-      <NuxtLink
-        to="/login"
-        class="inline-flex items-center px-4 py-2 rounded-md bg-sky-600 text-white hover:bg-sky-700 transition"
-      >
-        Войти
-      </NuxtLink>
-    </div>
-
-    <!-- Авторизован -->
-    <div v-else class="space-y-6">
-      <!-- 1. Быстрые ссылки -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <NuxtLink to="/account/orders" class="block p-4 bg-white rounded-lg border border-slate-200 hover:border-blue-400 hover:shadow-md transition">
-          <div class="flex items-center gap-3">
-            <div class="text-2xl">📦</div>
-            <div>
-              <h3 class="font-semibold">Мои заказы</h3>
-              <p class="text-sm text-gray-600">История покупок</p>
-            </div>
-          </div>
-        </NuxtLink>
-        
-        <NuxtLink to="/account/profile" class="block p-4 bg-white rounded-lg border border-slate-200 hover:border-blue-400 hover:shadow-md transition">
-          <div class="flex items-center gap-3">
-            <div class="text-2xl">👤</div>
-            <div>
-              <h3 class="font-semibold">Профиль</h3>
-              <p class="text-sm text-gray-600">Редактировать данные</p>
-            </div>
-          </div>
-        </NuxtLink>
-        
-        <!-- Избранное (удалено) -->
-      </div>
-
-      <!-- 2. Информация о профиле и роли -->
-      <div class="rounded-xl border border-slate-200 p-5 bg-white">
-        <h2 class="text-lg font-semibold mb-3">Информация о профиле</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-          <div><span class="text-slate-500">Имя:</span> <span class="font-medium">{{ user.name }}</span></div>
-          <div><span class="text-slate-500">Email:</span> <span class="font-medium">{{ user.email }}</span></div>
-          <div v-if="user.phone"><span class="text-slate-500">Телефон:</span> <span class="font-medium">{{ user.phone }}</span></div>
-          <div v-if="user.city"><span class="text-slate-500">Город:</span> <span class="font-medium">{{ user.city }}</span></div>
+  <section class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="text-sm text-slate-500">Личный кабинет</div>
+          <h1 class="mt-1 text-2xl font-semibold text-slate-900">{{ user?.name || 'Профиль' }}</h1>
+          <p class="mt-1 text-sm text-slate-600">{{ user?.email || '—' }}</p>
         </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-3">
-          <span class="text-sm text-slate-500">Тип аккаунта:</span>
+        <div class="flex items-center gap-2">
           <span
-            class="inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium"
+            class="inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold"
             :class="
-              user.role === 'store'
-                ? 'border-amber-300 bg-amber-50 text-amber-800'
-                : user.role === 'manager'
-                ? 'border-sky-300 bg-sky-50 text-sky-800'
+              user?.role === 'store'
+                ? 'border-amber-200 bg-amber-50 text-amber-800'
+                : user?.role === 'manager'
+                ? 'border-sky-200 bg-sky-50 text-sky-800'
                 : 'border-slate-200 bg-slate-50 text-slate-700'
             "
           >
             {{ roleLabel }}
           </span>
-
           <NuxtLink
-            v-if="user.role === 'admin'"
+            v-if="user?.role === 'admin'"
             to="/admin"
-            class="ml-auto text-sm text-blue-600 hover:underline"
+            class="inline-flex items-center rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
           >
-            Админ-панель →
+            Админ-панель
           </NuxtLink>
+        </div>
+      </div>
+    </div>
 
-          <!-- B2B и кнопка 'Стать партнёром' убраны -->
+    <div v-if="!user" class="rounded-2xl border border-slate-200 bg-white p-6">
+      <p class="text-slate-700">Вы не авторизованы.</p>
+      <NuxtLink
+        to="/login"
+        class="mt-4 inline-flex items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+      >
+        Войти
+      </NuxtLink>
+    </div>
+
+    <template v-else>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <NuxtLink
+          to="/account/orders"
+          class="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 hover:shadow-sm transition"
+        >
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-base font-semibold text-slate-900">Мои заказы</div>
+              <div class="mt-1 text-sm text-slate-600">История покупок и статусы</div>
+            </div>
+            <div class="text-xl">📦</div>
+          </div>
+        </NuxtLink>
+
+        <NuxtLink
+          to="/account/profile"
+          class="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 hover:shadow-sm transition"
+        >
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-base font-semibold text-slate-900">Профиль</div>
+              <div class="mt-1 text-sm text-slate-600">Редактировать данные аккаунта</div>
+            </div>
+            <div class="text-xl">👤</div>
+          </div>
+        </NuxtLink>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div class="text-base font-semibold text-slate-900">Информация о профиле</div>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <div class="text-slate-500">Имя</div>
+            <div class="mt-1 font-medium text-slate-900">{{ user.name || '—' }}</div>
+          </div>
+          <div>
+            <div class="text-slate-500">Email</div>
+            <div class="mt-1 font-medium text-slate-900">{{ user.email || '—' }}</div>
+          </div>
+          <div v-if="user.phone">
+            <div class="text-slate-500">Телефон</div>
+            <div class="mt-1 font-medium text-slate-900">{{ user.phone }}</div>
+          </div>
+          <div v-if="user.city">
+            <div class="text-slate-500">Город</div>
+            <div class="mt-1 font-medium text-slate-900">{{ user.city }}</div>
+          </div>
         </div>
       </div>
 
-      <!-- 3. Заказы в пути -->
-      <div v-if="ordersInTransit.length" class="rounded-xl border border-blue-200 bg-blue-50 p-5">
-        <div class="flex items-center gap-2 mb-4">
-          <span class="text-xl">🚚</span>
-          <h2 class="text-lg font-semibold text-blue-900">Заказы в пути</h2>
-          <span class="ml-auto text-sm text-blue-700">{{ ordersInTransit.length }} {{ pluralize(ordersInTransit.length, 'заказ', 'заказа', 'заказов') }}</span>
+      <div v-if="ordersInTransit.length" class="rounded-2xl border border-blue-200 bg-blue-50/50 p-6">
+        <div class="flex items-center justify-between gap-3">
+          <div class="text-base font-semibold text-slate-900">Заказы в пути</div>
+          <div class="text-sm text-blue-700">{{ ordersInTransit.length }} {{ pluralize(ordersInTransit.length, 'заказ', 'заказа', 'заказов') }}</div>
         </div>
-        <div class="space-y-3">
+        <div class="mt-4 space-y-3">
           <NuxtLink
             v-for="order in ordersInTransit"
             :key="order.id"
             :to="`/account/orders?id=${order.id}`"
-            class="block bg-white rounded-lg border border-blue-100 p-4 hover:shadow-md transition"
+            class="block rounded-xl border border-blue-100 bg-white p-4 hover:shadow-sm transition"
           >
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-3">
               <div>
                 <div class="font-semibold text-slate-900">Заказ #{{ order.id }}</div>
-                <div class="text-sm text-slate-600">{{ formatDate(order.createdAt) }}</div>
+                <div class="mt-0.5 text-sm text-slate-600">{{ formatDate(order.createdAt) }}</div>
               </div>
               <div class="text-right">
-                <div class="font-bold text-slate-900">{{ formatMoney(order.totalPrice) }} ₽</div>
-                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium" :class="statusClass(order.status)">
+                <div class="font-semibold text-slate-900">{{ formatMoney(order.totalPrice) }} ₽</div>
+                <span class="mt-1 inline-flex items-center rounded-full px-2 py-1 text-xs font-medium" :class="statusClass(order.status)">
                   {{ statusLabel(order.status) }}
                 </span>
               </div>
@@ -106,44 +120,46 @@
         </div>
       </div>
 
-      <!-- 4. Вы смотрели -->
-      <div v-if="recentlyViewed.length" class="rounded-xl border border-slate-200 bg-white p-5">
-        <div class="flex items-center gap-2 mb-4">
-          <span class="text-xl">👁️</span>
-          <h2 class="text-lg font-semibold text-slate-900">Вы смотрели</h2>
-          <NuxtLink to="/catalog" class="ml-auto text-sm text-blue-600 hover:underline">Смотреть все →</NuxtLink>
+      <div v-if="recentlyViewed.length" class="rounded-2xl border border-slate-200 bg-white p-6">
+        <div class="flex items-center justify-between gap-3">
+          <div class="text-base font-semibold text-slate-900">Вы смотрели</div>
+          <NuxtLink to="/catalog" class="text-sm text-slate-700 hover:underline">Смотреть все</NuxtLink>
         </div>
-        <div class="flex gap-3 overflow-x-auto pb-2">
+        <div class="mt-4 flex gap-3 overflow-x-auto pb-1">
           <NuxtLink
             v-for="product in recentlyViewed.slice(0, 8)"
             :key="product.id"
             :to="`/product/${product.slug ?? product.id}`"
-            class="flex-shrink-0 w-28 group"
+            class="w-28 shrink-0"
           >
-            <div class="w-28 h-28 rounded-lg border border-slate-200 overflow-hidden bg-slate-100 group-hover:ring-2 group-hover:ring-blue-400 transition">
+            <div class="h-28 w-28 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
               <img
                 v-if="product.imageUrl"
                 :src="product.imageUrl"
                 :alt="product.name"
-                class="w-full h-full object-cover"
+                class="h-full w-full object-cover"
               />
-              <span v-else class="flex items-center justify-center text-xs text-slate-400 h-full">Фото</span>
+              <div v-else class="flex h-full items-center justify-center text-xs text-slate-400">Фото</div>
             </div>
-            <div class="mt-2 text-sm text-slate-700 truncate">{{ product.name }}</div>
+            <div class="mt-2 truncate text-sm text-slate-700">{{ product.name }}</div>
             <div class="text-sm font-semibold text-slate-900">{{ formatMoney(product.retailPrice) }} ₽</div>
           </NuxtLink>
         </div>
       </div>
-    </div>
-  </div>
+    </template>
+  </section>
 </template>
 
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth'
 
+definePageMeta({
+  middleware: 'auth'
+})
+
 const authStore = useAuthStore()
+authStore.initFromStorage()
 const config = useRuntimeConfig()
-const toast = useToast()
 
 const user = computed(() => authStore.user)
 
@@ -181,74 +197,8 @@ const ordersInTransit = computed(() => {
   return orders.value.filter(o => ['processing', 'ready', 'shipped', 'in_work'].includes(o.status))
 })
 
-// Доставленные заказы (для отзывов)
-const deliveredOrders = computed(() => {
-  return orders.value.filter(o => o.status === 'delivered')
-})
-
 // История просмотров (из composable)
 const { items: recentlyViewed, load: loadRecentlyViewed } = useRecentlyViewed()
-
-// Модалка отзыва
-const reviewModal = ref({
-  open: false,
-  order: null as any,
-  item: null as any,
-  rating: 5,
-  comment: '',
-  loading: false,
-})
-
-function openReviewModal(order: any, item: any) {
-  reviewModal.value = {
-    open: true,
-    order,
-    item,
-    rating: 5,
-    comment: '',
-    loading: false,
-  }
-}
-
-function closeReviewModal() {
-  reviewModal.value.open = false
-}
-
-async function submitReview() {
-  if (!reviewModal.value.item) return
-  const name = user.value?.name || 'Пользователь'
-  const rating = reviewModal.value.rating
-  const text = reviewModal.value.comment.trim()
-
-  if (!text) {
-    toast.error('Напишите пару слов в отзыве')
-    return
-  }
-
-  reviewModal.value.loading = true
-  try {
-    // Сохраняем отзыв в localStorage (как ProductReviewsBasic)
-    const productId = reviewModal.value.item.productId
-    const key = `reviews:${productId}`
-    const existing = JSON.parse(localStorage.getItem(key) || '[]')
-    const newReview = {
-      id: `${Date.now()}_${Math.random().toString(16).slice(2)}`,
-      name,
-      rating,
-      text,
-      createdAt: new Date().toISOString(),
-    }
-    existing.unshift(newReview)
-    localStorage.setItem(key, JSON.stringify(existing))
-
-    toast.success('Отзыв сохранён!')
-    closeReviewModal()
-  } catch (err: any) {
-    toast.error('Ошибка сохранения отзыва')
-  } finally {
-    reviewModal.value.loading = false
-  }
-}
 
 // Helpers
 function pluralize(n: number, one: string, few: string, many: string) {

@@ -378,10 +378,12 @@ export class OpsController {
     @Query('dateTo') dateTo?: string,
     @Query('productId') productId?: string,
     @Query('type') type?: string,
+    @Query('page') page?: string,
+    @Query('perPage') perPage?: string,
     @Query('limit') limit?: string,
   ) {
     this.assertAdmin(req)
-    return this.opsService.listMovements({ warehouse, dateFrom, dateTo, productId, type, limit })
+    return this.opsService.listMovements({ warehouse, dateFrom, dateTo, productId, type, page, perPage, limit })
   }
 
   // ----- Inventory -----

@@ -1,12 +1,13 @@
 import { defineNuxtConfig } from 'nuxt/config'
 
+const internalApiBaseUrl =
+  process.env.NUXT_API_BASE_URL ||
+  process.env.NUXT_PUBLIC_API_BASE_URL ||
+  'http://localhost:4000'
+
+const publicApiBaseUrl = process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:4000'
+
 export default defineNuxtConfig({
-  ssr: true,
-  runtimeConfig: {
-    public: {
-      apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:4000'
-    }
-  },
   ssr: true,
 
   modules: [
@@ -38,20 +39,18 @@ export default defineNuxtConfig({
   // ✅ ВОТ СЮДА ДОБАВЛЯЕМ
   routeRules: {
     '/uploads/**': {
-      // В Docker фронт общается с backend по имени сервиса
-      proxy: 'http://backend:4000/uploads/**'
+      proxy: `${internalApiBaseUrl}/uploads/**`
     },
     '/api/**': {
-      proxy: 'http://backend:4000/api/**'
+      proxy: `${internalApiBaseUrl}/api/**`
     }
   },
 
   runtimeConfig: {
-    apiBaseUrl: process.env.NUXT_API_BASE_URL || 'http://backend:4000',
+    apiBaseUrl: internalApiBaseUrl,
 
     public: {
-      apiBaseUrl:
-        process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:4000',
+      apiBaseUrl: publicApiBaseUrl,
       appName: process.env.NUXT_PUBLIC_APP_NAME || 'Дальневосточный Сувенир',
       pwaEnabled: process.env.NUXT_PUBLIC_PWA_ENABLED !== 'false'
     }

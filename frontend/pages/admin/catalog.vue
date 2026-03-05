@@ -362,6 +362,39 @@ async function uploadCategoryImage(e: Event) {
 const lastAutoArticle = ref<string>('')
 const lastAutoKind = ref<'blank' | 'finished' | ''>('')
 
+function articleRegionByCity(city?: string | null) {
+  const code = String(city || '').trim().toUpperCase()
+  if (!code) return '00'
+  const cityRow = cities.value.find((c) => String(c.code || '').toUpperCase() === code)
+  const fromCity = String(cityRow?.regionCode || '').trim()
+  if (fromCity) return fromCity
+  const whRow = warehouses.value.find((w) => String(w.code || '').toUpperCase() === code)
+  const fromWarehouse = String(whRow?.regionCode || '').trim()
+  return fromWarehouse || '00'
+}
+
+function formatArticle(regionCode: string, num: number) {
+  const reg = String(regionCode || '').trim() || '00'
+  return `${reg}-${String(Math.max(1, Math.trunc(num))).padStart(4, '0')}`
+}
+
+function fallbackAutoArticle(city?: string | null) {
+  const region = articleRegionByCity(city)
+  let maxNum = 0
+  const re = /^([^\-]+)-(\d+)$/
+  for (const p of products.value || []) {
+    const article = String(p?.article || '').trim()
+    const m = article.match(re)
+    if (!m) continue
+    if (String(m[1] || '').trim() !== region) continue
+    const n = Number(m[2])
+    if (Number.isFinite(n) && n > maxNum) maxNum = n
+  }
+  const next = formatArticle(region, maxNum + 1)
+  productForm.value.article = next
+  lastAutoArticle.value = next
+}
+
 async function fetchAutoArticle(city?: string | null) {
   if (!auth.accessToken) return
   // только при создании нового товара
@@ -382,9 +415,11 @@ async function fetchAutoArticle(city?: string | null) {
     if (res?.article) {
       productForm.value.article = String(res.article)
       lastAutoArticle.value = String(res.article)
+    } else {
+      fallbackAutoArticle(city)
     }
   } catch {
-    // молча — чтобы не мешать ручному вводу
+    fallbackAutoArticle(city)
   }
 }
 

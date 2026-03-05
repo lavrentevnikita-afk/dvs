@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useCityStore } from '~/stores/city'
+import { resolveMediaUrl } from '~/utils/media-url'
 const route = useRoute()
 const auth = useAuthStore()
 auth.initFromStorage()
@@ -12,6 +13,10 @@ onMounted(() => {
 })
 
 const apiBaseUrl = process.server ? config.apiBaseUrl : config.public.apiBaseUrl
+
+function mediaUrl(url?: string | null) {
+  return resolveMediaUrl(url, String(apiBaseUrl || ''))
+}
 
 const slug = computed(() => route.params.slug as string)
 
@@ -302,7 +307,7 @@ const visibleProducts = computed(() => {
           <div class="aspect-[4/3]">
             <img
               v-if="c.previewImageUrl"
-              :src="c.previewImageUrl"
+              :src="mediaUrl(c.previewImageUrl)"
               :alt="c.name"
               class="h-full w-full object-cover"
               loading="lazy"
@@ -439,7 +444,7 @@ const visibleProducts = computed(() => {
         >
           <NuxtLink :to="`/product/${rv.id}`" prefetch class="space-y-2">
             <div class="aspect-square w-full overflow-hidden rounded-md border border-gray-100 bg-gray-50 flex items-center justify-center">
-              <img v-if="rv.imageUrl" :src="rv.imageUrl" :alt="rv.name" class="h-full w-full object-cover" loading="lazy" />
+              <img v-if="rv.imageUrl" :src="mediaUrl(rv.imageUrl)" :alt="rv.name" class="h-full w-full object-cover" loading="lazy" />
               <div v-else class="text-[11px] text-gray-400">Нет фото</div>
             </div>
             <p class="font-medium text-gray-900 line-clamp-2">{{ rv.name }}</p>

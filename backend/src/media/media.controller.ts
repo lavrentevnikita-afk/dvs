@@ -14,6 +14,7 @@ import * as fs from 'fs'
 import { JwtAuthGuard } from '../auth/jwt-auth.guard'
 import { Roles } from '../auth/roles.decorator'
 import { RolesGuard } from '../auth/roles.guard'
+import { resolveUploadsRootDir } from '../shared/config/uploads-path'
 
 // NOTE: "products" is used for product cards/gallery images (local storage mode)
 const ALLOWED_FOLDERS = new Set(['categories', 'promo', 'logos', 'blocks', 'products'])
@@ -42,8 +43,7 @@ export class MediaController {
         destination: (req: any, _file: any, cb: any) => {
           try {
             const folder = safeFolder((req as any).query?.folder)
-            // ✅ Используем process.cwd(), чтобы путь не ломался после сборки (dist/)
-            const uploadsDir = join(process.cwd(), 'uploads', 'static', folder)
+            const uploadsDir = join(resolveUploadsRootDir(), 'static', folder)
             if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true })
             cb(null, uploadsDir)
           } catch (e: any) {

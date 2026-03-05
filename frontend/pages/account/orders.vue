@@ -117,15 +117,15 @@
 import OrderCard from '~/components/OrderCard.vue'
 import { ref } from 'vue'
 import { useAuthStore } from '~/stores/auth'
-import { useRuntimeConfig, navigateTo, useAsyncData, useHead } from '#app'
+import { useRuntimeConfig, useAsyncData, useHead } from '#app'
+
+definePageMeta({
+  middleware: 'auth'
+})
 
 const authStore = useAuthStore()
+authStore.initFromStorage()
 const config = useRuntimeConfig()
-
-// Проверка авторизации
-if (!authStore.isAuthenticated) {
-  navigateTo('/login')
-}
 
 const filters = ref({
   status: '',

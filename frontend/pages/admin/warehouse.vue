@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth'
+import { useAdminQuerySync, useDebouncedRef } from '~/composables/useAdminTableState'
+import { useAdminListFetch } from '~/composables/useAdminListFetch'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
@@ -11,6 +13,7 @@ const apiBaseUrl = process.server ? (config as any).apiBaseUrl : (config.public 
 
 type Tab = 'items' | 'movements' | 'inventory'
 const route = useRoute()
+const router = useRouter()
 
 const tab = ref<Tab>((route.query.tab as Tab) || 'items')
 
@@ -18,9 +21,17 @@ const tab = ref<Tab>((route.query.tab as Tab) || 'items')
 const warehouse = ref<string>(String(route.query.warehouse || 'BLANKS').toUpperCase())
 const deficitOnly = ref(false)
 const withReservedOnly = ref(false)
+const itemsPage = ref(1)
+const itemsPerPage = ref(20)
+const itemsTotal = ref(0)
+const itemsTotalPages = computed(() => Math.max(1, Math.ceil(itemsTotal.value / Math.max(1, itemsPerPage.value))))
 
-const loading = ref(false)
-const error = ref<string | null>(null)
+const {
+  loading,
+  error,
+  fetchList: fetchItemsList,
+  clearCache: clearItemsCache,
+} = useAdminListFetch<{ items: any[]; total: number }>({ cacheTimeMs: 30_000 })
 const items = ref<any[]>([])
 
 // --- Movements tab ---
@@ -30,9 +41,20 @@ const dateTo = ref<string>('')
 const productId = ref<string>('')
 const orderId = ref<string>('')
 const workOrderId = ref<string>('')
+const debouncedProductId = useDebouncedRef(productId, 350)
+const debouncedOrderId = useDebouncedRef(orderId, 350)
+const debouncedWorkOrderId = useDebouncedRef(workOrderId, 350)
 const movementsLoading = ref(false)
 const movementsError = ref<string | null>(null)
 const movements = ref<any[]>([])
+const movementsTotal = ref(0)
+const movementsPage = ref(1)
+const movementsPerPage = ref(20)
+const movementsTotalPages = computed(() => Math.max(1, Math.ceil(movementsTotal.value / Math.max(1, movementsPerPage.value))))
+
+const movementsCache = new Map<string, { movements: any[]; total: number }>()
+let movementsAbortController: AbortController | null = null
+let movementsRequestId = 0
 
 // --- Inventory tab ---
 const invWarehouse = ref<string>(String(route.query.warehouse || 'BLANKS').toUpperCase())
@@ -56,20 +78,32 @@ function whLabel(code: string) {
 
 async function loadItems() {
   if (!auth.accessToken) return
-  loading.value = true
-  error.value = null
-  try {
-    const res = await $fetch<any>('/api/admin/warehouse/items', {
-      baseURL: apiBaseUrl,
-      headers: { Authorization: `Bearer ${auth.accessToken}` },
-      query: { warehouse: warehouse.value },
-    })
-    items.value = Array.isArray(res?.items) ? res.items : []
-  } catch (e: any) {
-    error.value = e?.data?.message || 'Не удалось загрузить склад'
-  } finally {
-    loading.value = false
-  }
+  const key = [warehouse.value, deficitOnly.value ? '1' : '0', withReservedOnly.value ? '1' : '0', itemsPage.value, itemsPerPage.value].join('|')
+  const result = await fetchItemsList({
+    key,
+    fetcher: async (signal) => {
+      const res = await $fetch<any>('/api/admin/warehouse/items', {
+        baseURL: apiBaseUrl,
+        headers: { Authorization: `Bearer ${auth.accessToken}` },
+        signal,
+        query: {
+          warehouse: warehouse.value,
+          deficitOnly: deficitOnly.value ? '1' : undefined,
+          withReservedOnly: withReservedOnly.value ? '1' : undefined,
+          page: itemsPage.value,
+          perPage: itemsPerPage.value,
+        },
+      })
+      const rows = Array.isArray(res?.items) ? res.items : []
+      const total = Number(res?.pagination?.total || rows.length || 0)
+      return { items: rows, total }
+    },
+    getErrorMessage: (e) => e?.data?.message || 'Не удалось загрузить склад',
+  })
+
+  if (!result) return
+  items.value = result.items
+  itemsTotal.value = result.total
 }
 
 function typeLabel(t: string) {
@@ -192,47 +226,175 @@ async function applyInventory() {
   }
 }
 
-async function loadMovements() {
+async function loadMovements(options?: { force?: boolean }) {
   if (!auth.accessToken) return
-  movementsLoading.value = true
+  const force = options?.force ?? false
+  const cacheKey = [
+    mWarehouse.value,
+    dateFrom.value,
+    dateTo.value,
+    debouncedProductId.value,
+    debouncedOrderId.value,
+    debouncedWorkOrderId.value,
+    movementsPage.value,
+    movementsPerPage.value,
+  ].join('|')
+
+  const cached = !force ? movementsCache.get(cacheKey) : undefined
+  if (cached) {
+    movements.value = cached.movements
+    movementsTotal.value = cached.total
+  } else {
+    movementsLoading.value = true
+  }
+
+  if (movementsAbortController) movementsAbortController.abort()
+  movementsAbortController = new AbortController()
+  const requestId = ++movementsRequestId
+
   movementsError.value = null
   try {
     const res = await $fetch<any>('/api/admin/warehouse/movements', {
       baseURL: apiBaseUrl,
       headers: { Authorization: `Bearer ${auth.accessToken}` },
+      signal: movementsAbortController.signal,
       query: {
         warehouse: mWarehouse.value,
-        ...(productId.value ? { productId: productId.value } : {}),
-        ...(orderId.value ? { orderId: orderId.value } : {}),
-        ...(workOrderId.value ? { workOrderId: workOrderId.value } : {}),
+        ...(debouncedProductId.value ? { productId: debouncedProductId.value } : {}),
+        ...(debouncedOrderId.value ? { orderId: debouncedOrderId.value } : {}),
+        ...(debouncedWorkOrderId.value ? { workOrderId: debouncedWorkOrderId.value } : {}),
         ...(dateFrom.value ? { dateFrom: dateFrom.value } : {}),
         ...(dateTo.value ? { dateTo: dateTo.value } : {}),
+        page: movementsPage.value,
+        perPage: movementsPerPage.value,
       },
     })
+    if (requestId !== movementsRequestId) return
     movements.value = Array.isArray(res?.movements) ? res.movements : []
+    movementsTotal.value = Number(res?.pagination?.total || movements.value.length || 0)
+    movementsCache.set(cacheKey, { movements: movements.value, total: movementsTotal.value })
   } catch (e: any) {
+    if (e?.name === 'AbortError') return
     movementsError.value = e?.data?.message || 'Не удалось загрузить движения'
   } finally {
-    movementsLoading.value = false
+    if (requestId === movementsRequestId) movementsLoading.value = false
   }
 }
 
-const displayedItems = computed(() => {
-  const arr = items.value
-  return arr.filter((it: any) => {
-    const free = Number(it?.free || 0)
-    const reserved = Number(it?.reserved || 0)
-    if (deficitOnly.value) {
-      // For blanks we prefer purchaseNeeded hint, otherwise free==0.
-      if (warehouse.value === 'BLANKS') {
-        if (!it?.purchaseNeeded && free > 0) return false
-      } else {
-        if (free > 0) return false
-      }
-    }
-    if (withReservedOnly.value && reserved <= 0) return false
-    return true
-  })
+useAdminQuerySync(route, router, {
+  tab: {
+    ref: tab,
+    defaultValue: 'items' as Tab,
+    parse: (raw) => (['items', 'movements', 'inventory'].includes(String(raw || '')) ? (raw as Tab) : 'items'),
+  },
+  warehouse: {
+    ref: warehouse,
+    defaultValue: 'BLANKS',
+    parse: (raw) => {
+      const value = String(raw || '').toUpperCase()
+      return ['BLANKS', 'FINISHED', 'DEFECT'].includes(value) ? value : 'BLANKS'
+    },
+  },
+  inventoryId: {
+    ref: invSessionId,
+    defaultValue: '',
+  },
+  deficit: {
+    ref: deficitOnly,
+    defaultValue: false,
+    parse: (raw) => String(raw || '').toLowerCase() === '1' || String(raw || '').toLowerCase() === 'true',
+  },
+  reserved: {
+    ref: withReservedOnly,
+    defaultValue: false,
+    parse: (raw) => String(raw || '').toLowerCase() === '1' || String(raw || '').toLowerCase() === 'true',
+  },
+  dateFrom: {
+    ref: dateFrom,
+    defaultValue: '',
+  },
+  dateTo: {
+    ref: dateTo,
+    defaultValue: '',
+  },
+  productId: {
+    ref: productId,
+    defaultValue: '',
+  },
+  orderId: {
+    ref: orderId,
+    defaultValue: '',
+  },
+  workOrderId: {
+    ref: workOrderId,
+    defaultValue: '',
+  },
+  itemsPage: {
+    ref: itemsPage,
+    defaultValue: 1,
+    parse: (raw) => {
+      const value = Number(raw || 1)
+      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 1
+    },
+    serialize: (value) => (value > 1 ? String(value) : undefined),
+  },
+  itemsPerPage: {
+    ref: itemsPerPage,
+    defaultValue: 20,
+    parse: (raw) => {
+      const value = Number(raw || 20)
+      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 20
+    },
+    serialize: (value) => (value !== 20 ? String(value) : undefined),
+  },
+  movementsPage: {
+    ref: movementsPage,
+    defaultValue: 1,
+    parse: (raw) => {
+      const value = Number(raw || 1)
+      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 1
+    },
+    serialize: (value) => (value > 1 ? String(value) : undefined),
+  },
+  movementsPerPage: {
+    ref: movementsPerPage,
+    defaultValue: 20,
+    parse: (raw) => {
+      const value = Number(raw || 20)
+      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 20
+    },
+    serialize: (value) => (value !== 20 ? String(value) : undefined),
+  },
+})
+
+watch(warehouse, (value) => {
+  mWarehouse.value = value
+  invWarehouse.value = value
+})
+
+watch([deficitOnly, withReservedOnly, warehouse], () => {
+  if (tab.value !== 'items') return
+  const shouldReloadDirectly = itemsPage.value === 1
+  itemsPage.value = 1
+  clearItemsCache()
+  if (shouldReloadDirectly) loadItems()
+})
+
+watch([itemsPage, itemsPerPage], async () => {
+  if (tab.value !== 'items') return
+  await loadItems()
+})
+
+watch([dateFrom, dateTo, debouncedProductId, debouncedOrderId, debouncedWorkOrderId, mWarehouse], () => {
+  if (tab.value !== 'movements') return
+  const shouldReloadDirectly = movementsPage.value === 1
+  movementsPage.value = 1
+  if (shouldReloadDirectly) loadMovements()
+})
+
+watch([movementsPage, movementsPerPage], async () => {
+  if (tab.value !== 'movements') return
+  await loadMovements()
 })
 
 watch([warehouse, tab], async () => {
@@ -256,26 +418,24 @@ onMounted(async () => {
 
 function setTab(t: Tab) {
   tab.value = t
-  const wh = t === 'movements' ? mWarehouse.value : warehouse.value
-  navigateTo({ path: '/admin/warehouse', query: { ...route.query, tab: t, warehouse: wh } })
+  if (t === 'movements') mWarehouse.value = warehouse.value
+  if (t === 'inventory') invWarehouse.value = warehouse.value
 }
 
 function onWarehouseChanged() {
   mWarehouse.value = warehouse.value
   invWarehouse.value = warehouse.value
-  navigateTo({ path: '/admin/warehouse', query: { ...route.query, tab: tab.value, warehouse: warehouse.value } })
+  clearItemsCache()
 }
 
 function onMovementsWarehouseChanged() {
   warehouse.value = mWarehouse.value
   invWarehouse.value = mWarehouse.value
-  navigateTo({ path: '/admin/warehouse', query: { ...route.query, tab: tab.value, warehouse: mWarehouse.value } })
 }
 
 function onInvWarehouseChanged() {
   warehouse.value = invWarehouse.value
   mWarehouse.value = invWarehouse.value
-  navigateTo({ path: '/admin/warehouse', query: { ...route.query, tab: tab.value, warehouse: invWarehouse.value } })
 }
 </script>
 
@@ -289,7 +449,7 @@ function onInvWarehouseChanged() {
     />
 
     <!-- Tabs -->
-    <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 w-fit">
+    <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 w-full sm:w-fit overflow-x-auto">
       <button
         class="px-4 py-2 rounded-lg text-sm font-medium transition-all"
         :class="tab === 'items' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'"
@@ -315,7 +475,8 @@ function onInvWarehouseChanged() {
 
     <!-- Items Tab -->
     <template v-if="tab === 'items'">
-      <AdminCard>
+      <div class="sticky top-20 z-20">
+        <AdminCard>
         <div class="flex flex-wrap items-end gap-4">
           <div class="flex-1 min-w-[200px]">
             <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Склад</label>
@@ -339,11 +500,25 @@ function onInvWarehouseChanged() {
             <span class="text-slate-700">С резервом</span>
           </label>
 
-          <AdminButton @click="loadItems" :loading="loading" class="ml-auto">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">На странице</label>
+            <AdminSelect
+              :model-value="itemsPerPage"
+              @update:modelValue="itemsPerPage = Number($event)"
+              :options="[
+                { value: 20, label: '20' },
+                { value: 50, label: '50' },
+                { value: 100, label: '100' },
+              ]"
+            />
+          </div>
+
+          <AdminButton @click="clearItemsCache(); loadItems()" :loading="loading" class="ml-auto">
             Обновить
           </AdminButton>
         </div>
-      </AdminCard>
+        </AdminCard>
+      </div>
 
       <div v-if="error" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
         <span>❌</span>
@@ -351,7 +526,7 @@ function onInvWarehouseChanged() {
       </div>
 
       <AdminCard :padding="false">
-        <div class="overflow-x-auto">
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-sm">
             <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
               <tr>
@@ -376,13 +551,13 @@ function onInvWarehouseChanged() {
                   </div>
                 </td>
               </tr>
-              <tr v-else-if="displayedItems.length === 0">
+              <tr v-else-if="items.length === 0">
                 <td class="px-5 py-12 text-center text-slate-500" :colspan="warehouse === 'BLANKS' ? 7 : 6">
                   <div class="text-4xl mb-2">📦</div>
                   <div>Товары не найдены</div>
                 </td>
               </tr>
-              <tr v-for="it in displayedItems" :key="it.product.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
+              <tr v-for="it in items" :key="it.product.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
                 <td class="px-5 py-4">
                   <div class="font-semibold text-slate-900">{{ it.product.name }}</div>
                   <div class="text-xs text-slate-500">ID: {{ it.product.id }} · {{ whLabel(warehouse) }}</div>
@@ -405,12 +580,65 @@ function onInvWarehouseChanged() {
             </tbody>
           </table>
         </div>
+        <div class="md:hidden divide-y divide-slate-100">
+          <div v-if="loading" class="px-5 py-12 text-center text-slate-500">
+            <div class="flex items-center justify-center gap-3">
+              <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+              <span>Загрузка…</span>
+            </div>
+          </div>
+          <div v-else-if="items.length === 0" class="px-5 py-12 text-center text-slate-500">
+            <div class="text-4xl mb-2">📦</div>
+            <div>Товары не найдены</div>
+          </div>
+          <div v-for="it in items" :key="it.product.id" class="p-4 space-y-2">
+            <div class="font-semibold text-slate-900">{{ it.product.name }}</div>
+            <div class="text-xs text-slate-500">ID: {{ it.product.id }} · SKU: {{ it.product.sku || '—' }}</div>
+            <div class="text-xs text-slate-500">{{ whLabel(warehouse) }} · {{ it.product.kind || '—' }}</div>
+            <div class="grid grid-cols-3 gap-2 text-sm">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500">Кол-во</div>
+                <div class="font-semibold text-slate-900">{{ it.qty }}</div>
+              </div>
+              <div class="rounded-xl border border-amber-200 bg-amber-50/50 px-2 py-2 text-center">
+                <div class="text-[11px] uppercase tracking-wide text-amber-700">Резерв</div>
+                <div class="font-semibold text-amber-700">{{ it.reserved }}</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500">Свободно</div>
+                <div class="font-bold text-slate-900">{{ it.free }}</div>
+              </div>
+            </div>
+            <div v-if="warehouse === 'BLANKS'" class="pt-1">
+              <AdminStatusBadge 
+                :status="it.purchaseNeeded ? 'deficit' : 'ok'" 
+                :map="{ 
+                  deficit: { label: 'Нужно', color: 'amber' }, 
+                  ok: { label: 'Ок', color: 'green' } 
+                }"
+              />
+            </div>
+          </div>
+        </div>
+      </AdminCard>
+
+      <AdminCard v-if="itemsTotalPages > 1">
+        <AdminPagination
+          v-model:page="itemsPage"
+          :total-pages="itemsTotalPages"
+          :total-items="itemsTotal"
+          :per-page="itemsPerPage"
+        />
       </AdminCard>
     </template>
 
     <!-- Movements Tab -->
     <template v-else-if="tab === 'movements'">
-      <AdminCard>
+      <div class="sticky top-20 z-20">
+        <AdminCard>
         <div class="flex flex-wrap items-end gap-4">
           <div>
             <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Склад</label>
@@ -446,11 +674,25 @@ function onInvWarehouseChanged() {
             <AdminInput v-model="workOrderId" placeholder="#" />
           </div>
 
-          <AdminButton @click="loadMovements" :loading="movementsLoading" class="ml-auto">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">На странице</label>
+            <AdminSelect
+              :model-value="movementsPerPage"
+              @update:modelValue="movementsPerPage = Number($event)"
+              :options="[
+                { value: 20, label: '20' },
+                { value: 50, label: '50' },
+                { value: 100, label: '100' },
+              ]"
+            />
+          </div>
+
+          <AdminButton @click="loadMovements({ force: true })" :loading="movementsLoading" class="ml-auto">
             Обновить
           </AdminButton>
         </div>
-      </AdminCard>
+        </AdminCard>
+      </div>
 
       <div v-if="movementsError" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
         <span>❌</span>
@@ -518,11 +760,21 @@ function onInvWarehouseChanged() {
           </div>
         </div>
       </AdminCard>
+
+      <AdminCard v-if="movementsTotalPages > 1">
+        <AdminPagination
+          v-model:page="movementsPage"
+          :total-pages="movementsTotalPages"
+          :total-items="movementsTotal"
+          :per-page="movementsPerPage"
+        />
+      </AdminCard>
     </template>
 
     <!-- Inventory Tab -->
     <template v-else>
-      <AdminCard>
+      <div class="sticky top-20 z-20">
+        <AdminCard>
         <div class="flex flex-wrap items-end gap-4">
           <div>
             <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Склад</label>
@@ -551,7 +803,8 @@ function onInvWarehouseChanged() {
             <span>{{ whLabel(inv.warehouse?.code) }}</span>
           </div>
         </div>
-      </AdminCard>
+        </AdminCard>
+      </div>
 
       <div v-if="invToast" class="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 flex items-center gap-2">
         <span>✅</span>
@@ -582,7 +835,8 @@ function onInvWarehouseChanged() {
           <div>Создай сессию инвентаризации — система сделает snapshot остатков</div>
         </div>
         <div v-else>
-          <table class="w-full text-sm">
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-sm">
             <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
               <tr>
                 <th class="text-left px-5 py-3.5 font-semibold">Товар</th>
@@ -625,7 +879,50 @@ function onInvWarehouseChanged() {
                 </td>
               </tr>
             </tbody>
-          </table>
+            </table>
+          </div>
+
+          <div class="md:hidden divide-y divide-slate-100">
+            <div v-if="invLines.length === 0" class="px-5 py-12 text-center text-slate-500">
+              <div class="text-4xl mb-2">📊</div>
+              <div>Нет позиций</div>
+            </div>
+            <div
+              v-for="l in invLines"
+              :key="l.id"
+              class="p-4 space-y-2"
+              :class="l.warningFactLessThanReserved ? 'bg-amber-50/50' : ''"
+            >
+              <div class="font-semibold text-slate-900">{{ l.product?.name || ('product#' + l.productId) }}</div>
+              <div class="text-xs text-slate-500">ID: {{ l.productId }} · SKU: {{ l.product?.sku || '—' }}</div>
+              <div class="grid grid-cols-3 gap-2 text-sm">
+                <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
+                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Система</div>
+                  <div class="font-semibold text-slate-900">{{ l.systemQty }}</div>
+                </div>
+                <div class="rounded-xl border border-amber-200 bg-amber-50/50 px-2 py-2 text-center">
+                  <div class="text-[11px] uppercase tracking-wide text-amber-700">Резерв</div>
+                  <div class="font-semibold text-amber-700">{{ l.reserved }}</div>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
+                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Δ</div>
+                  <div class="font-bold" :class="Number(l.delta) < 0 ? 'text-red-600' : 'text-emerald-600'">
+                    {{ l.factQty == null ? '—' : l.delta }}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wide text-slate-500 mb-1">Факт</label>
+                <input
+                  v-model.number="l.factQty"
+                  type="number"
+                  min="0"
+                  class="border border-slate-200 rounded-lg px-3 py-2 w-full text-right shadow-sm focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition-all"
+                  :disabled="inv?.status !== 'draft'"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </AdminCard>
 

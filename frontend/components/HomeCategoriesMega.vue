@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { resolveMediaUrl } from '~/utils/media-url'
+
 type Category = {
   id: number
   name: string
@@ -39,10 +41,7 @@ function onHoverRoot(slug: string) {
 }
 
 function imgUrl(url?: string | null) {
-  if (!url) return null
-  if (url.startsWith('http://') || url.startsWith('https://')) return url
-  if (url.startsWith('/')) return `${apiBaseUrl}${url}`
-  return `${apiBaseUrl}/${url}`
+  return resolveMediaUrl(url, apiBaseUrl) || null
 }
 </script>
 

@@ -139,7 +139,7 @@ watch([limit, offset], () => {
 })
 
 onMounted(async () => {
-  await auth.fetchMe()
+  await auth.ensureUser()
   await loadTables()
   await loadTable()
 })

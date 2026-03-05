@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth'
+import { useDebounce } from '~/composables/useAdminUtils'
+import { useAdminListFetch } from '~/composables/useAdminListFetch'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
@@ -9,24 +11,21 @@ auth.initFromStorage()
 const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? (config as any).apiBaseUrl : (config.public as any).apiBaseUrl
 
-const loading = ref(false)
-const error = ref<string | null>(null)
+const {
+  loading,
+  error,
+  fetchList: fetchProductionList,
+  clearCache: clearProductionCache,
+} = useAdminListFetch<any[]>({ cacheTimeMs: 20_000 })
 
 const status = ref<'all' | 'planned' | 'in_progress' | 'done' | 'blocked'>('all')
 const q = ref('')
+const debouncedQ = useDebounce(q, 300)
 
 const workOrders = ref<any[]>([])
 const actionLoading = ref<Record<string, boolean>>({})
 const produceQty = ref<Record<number, number>>({})
 const defectQty = ref<Record<number, number>>({})
-
-function statusLabel(s: string) {
-  if (s === 'planned') return 'planned'
-  if (s === 'in_progress') return 'in-progress'
-  if (s === 'done') return 'done'
-  if (s === 'blocked') return 'blocked'
-  return s
-}
 
 function progress(wo: any) {
   const planned = Number(wo?.qtyPlanned || 0)
@@ -36,25 +35,30 @@ function progress(wo: any) {
   return Math.max(0, Math.min(100, Math.round(((done + defect) / planned) * 100)))
 }
 
-async function load() {
+async function load(options?: { force?: boolean }) {
   if (!auth.accessToken) return
-  loading.value = true
-  error.value = null
-  try {
-    const res = await $fetch<any>('/api/admin/production', {
-      baseURL: apiBaseUrl,
-      headers: { Authorization: `Bearer ${auth.accessToken}` },
-      query: {
-        ...(status.value === 'all' ? {} : { status: status.value }),
-        ...(q.value ? { q: q.value } : {}),
-      },
-    })
-    workOrders.value = Array.isArray(res?.workOrders) ? res.workOrders : []
-  } catch (e: any) {
-    error.value = e?.data?.message || 'Не удалось загрузить производство'
-  } finally {
-    loading.value = false
-  }
+
+  const key = [status.value, debouncedQ.value].join('|')
+  const rows = await fetchProductionList({
+    key,
+    force: options?.force,
+    fetcher: async (signal: AbortSignal) => {
+      const res = await $fetch<any>('/api/admin/production', {
+        baseURL: apiBaseUrl,
+        headers: { Authorization: `Bearer ${auth.accessToken}` },
+        signal,
+        query: {
+          ...(status.value === 'all' ? {} : { status: status.value }),
+          ...(debouncedQ.value ? { q: debouncedQ.value } : {}),
+        },
+      })
+      return Array.isArray(res?.workOrders) ? res.workOrders : []
+    },
+    getErrorMessage: (e: any) => e?.data?.message || 'Не удалось загрузить производство',
+  })
+
+  if (!rows) return
+  workOrders.value = rows
 }
 
 async function start(woId: number) {
@@ -67,7 +71,8 @@ async function start(woId: number) {
       method: 'POST',
       headers: { Authorization: `Bearer ${auth.accessToken}` },
     })
-    await load()
+    clearProductionCache()
+    await load({ force: true })
   } catch (e: any) {
     error.value = e?.data?.message || 'Не удалось перевести WO в работу'
   } finally {
@@ -89,7 +94,8 @@ async function complete(woId: number) {
       body: { qty },
     })
     produceQty.value[woId] = 0
-    await load()
+    clearProductionCache()
+    await load({ force: true })
   } catch (e: any) {
     error.value = e?.data?.message || 'Не удалось выпустить'
   } finally {
@@ -111,13 +117,19 @@ async function toDefect(woId: number) {
       body: { qty },
     })
     defectQty.value[woId] = 0
-    await load()
+    clearProductionCache()
+    await load({ force: true })
   } catch (e: any) {
     error.value = e?.data?.message || 'Не удалось списать в брак'
   } finally {
     actionLoading.value[`defect:${woId}`] = false
   }
 }
+
+watch([status, debouncedQ], () => {
+  clearProductionCache()
+  load()
+})
 
 onMounted(() => {
   load()
@@ -126,24 +138,22 @@ onMounted(() => {
 
 <template>
   <section class="space-y-6">
-    <!-- Header -->
-    <AdminPageHeader 
-      title="Производство" 
-      description="Work Orders → выпуск на FINISHED" 
+    <AdminPageHeader
+      title="Производство"
+      description="Work Orders → выпуск на FINISHED"
       icon="🏭"
     >
       <template #actions>
-        <AdminButton @click="load">
+        <AdminButton @click="clearProductionCache(); load({ force: true })">
           Обновить
         </AdminButton>
       </template>
     </AdminPageHeader>
 
-    <!-- Filters -->
     <AdminCard>
       <div class="flex flex-wrap items-center gap-3">
-        <AdminSelect 
-          v-model="status" 
+        <AdminSelect
+          v-model="status"
           :options="[
             { value: 'all', label: 'Все статусы' },
             { value: 'planned', label: 'Запланировано' },
@@ -151,14 +161,12 @@ onMounted(() => {
             { value: 'done', label: 'Готово' },
             { value: 'blocked', label: 'Заблокировано' },
           ]"
-          @update:modelValue="load"
         />
         <AdminInput
           v-model="q"
           icon="search"
           placeholder="Поиск (заказ / товар)"
           class="w-full sm:w-[280px]"
-          @keyup.enter="load"
         />
       </div>
     </AdminCard>
@@ -183,8 +191,8 @@ onMounted(() => {
         <table class="w-full text-sm">
           <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
             <tr>
-              <th class="text-left px-5 py-3.5 font-semibold">WO #</th>
               <th class="text-left px-5 py-3.5 font-semibold">Заказ</th>
+              <th class="text-left px-5 py-3.5 font-semibold">Этап</th>
               <th class="text-left px-5 py-3.5 font-semibold">Товар</th>
               <th class="text-left px-5 py-3.5 font-semibold">Статус</th>
               <th class="text-left px-5 py-3.5 font-semibold">Прогресс</th>
@@ -195,14 +203,14 @@ onMounted(() => {
           </thead>
           <tbody>
             <tr v-for="wo in workOrders" :key="wo.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
-              <td class="px-5 py-4 font-bold text-slate-900">#{{ wo.id }}</td>
-              <td class="px-5 py-4 text-slate-600">#{{ wo.orderId }}</td>
+              <td class="px-5 py-4 font-bold text-slate-900">Заказ #{{ wo.orderId }}</td>
+              <td class="px-5 py-4 text-slate-600">WO #{{ wo.id }}</td>
               <td class="px-5 py-4">
                 <div class="font-semibold text-slate-900">{{ wo.product?.name || ('Товар #' + wo.productId) }}</div>
               </td>
               <td class="px-5 py-4">
-                <AdminStatusBadge 
-                  :status="wo.status" 
+                <AdminStatusBadge
+                  :status="wo.status"
                   :map="{
                     planned: { label: '📅 Запланировано', color: 'blue' },
                     in_progress: { label: '⚙️ В работе', color: 'amber' },
@@ -214,10 +222,10 @@ onMounted(() => {
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
                   <div class="w-[120px] h-2 rounded-full bg-slate-100 overflow-hidden">
-                    <div 
-                      class="h-2 rounded-full transition-all duration-300" 
+                    <div
+                      class="h-2 rounded-full transition-all duration-300"
                       :class="progress(wo) >= 100 ? 'bg-emerald-500' : progress(wo) >= 50 ? 'bg-amber-500' : 'bg-slate-400'"
-                      :style="{ width: progress(wo) + '%' }" 
+                      :style="{ width: progress(wo) + '%' }"
                     />
                   </div>
                   <div class="text-xs tabular-nums text-slate-600">

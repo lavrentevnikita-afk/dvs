@@ -1,14 +1,13 @@
 <script setup lang="ts">
+import { resolveMediaUrl } from '~/utils/media-url'
+
 defineProps<{ article?: string | null; name?: string | null; imageUrl?: string | null }>()
 
 const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? (config as any).apiBaseUrl : (config.public as any).apiBaseUrl
 
 function fullUrl(url?: string | null) {
-  if (!url) return ''
-  if (url.startsWith('http')) return url
-  const normalized = url.startsWith('/') ? url : `/${url}`
-  return `${apiBaseUrl}${normalized}`
+  return resolveMediaUrl(url, apiBaseUrl)
 }
 </script>
 

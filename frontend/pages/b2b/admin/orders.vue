@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth'
+import { useDebounce } from '~/composables/useAdminUtils'
 
 definePageMeta({ layout: 'b2b', middleware: ['b2b', 'staff'] })
 
@@ -12,6 +13,7 @@ const apiBaseUrl = process.server ? (config as any).apiBaseUrl : (config.public 
 // --- filters (top panel) ---
 const route = useRoute()
 const q = ref('')
+const debouncedQ = useDebounce(q, 300)
 const status = ref<'all' | 'new' | 'confirmed' | 'in_work' | 'shipped' | 'closed'>('all')
 const store = ref<'all' | string>('all')
 const problematic = ref(false)
@@ -97,7 +99,7 @@ async function load() {
       baseURL: apiBaseUrl,
       headers: { Authorization: `Bearer ${auth.accessToken}` },
       query: {
-        q: q.value || undefined,
+        q: debouncedQ.value || undefined,
         status: status.value === 'all' ? undefined : status.value,
         store: store.value === 'all' ? undefined : store.value,
         problematic: problematic.value ? '1' : undefined,
@@ -176,7 +178,9 @@ function closeDrawer() {
   drawerComment.value = ''
 }
 
-async function acceptOne(id: number) {
+async function acceptOne(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/accept`, {
     baseURL: apiBaseUrl,
@@ -184,22 +188,26 @@ async function acceptOne(id: number) {
     headers: { Authorization: `Bearer ${auth.accessToken}` },
     body: { warehouse: 'MAIN' },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
-async function cancelOne(id: number) {
+async function cancelOne(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/cancel`, {
     baseURL: apiBaseUrl,
     method: 'POST',
     headers: { Authorization: `Bearer ${auth.accessToken}` },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
-async function toProduction(id: number) {
+async function toProduction(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/production`, {
     baseURL: apiBaseUrl,
@@ -207,8 +215,8 @@ async function toProduction(id: number) {
     headers: { Authorization: `Bearer ${auth.accessToken}` },
     body: { warehouse: 'MAIN' },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
 async function createShipment(id: number) {
@@ -221,15 +229,17 @@ async function createShipment(id: number) {
   if (activeId.value === id) await openOrder(id)
 }
 
-async function shipOne(id: number) {
+async function shipOne(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/ship`, {
     baseURL: apiBaseUrl,
     method: 'POST',
     headers: { Authorization: `Bearer ${auth.accessToken}` },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
 async function addDrawerComment() {
@@ -250,19 +260,26 @@ async function addDrawerComment() {
 async function runBulk() {
   const ids = selectedIds.value
   if (!ids.length || !bulkAction.value) return
-  // без фоновых задач — просто по очереди
+
+  loading.value = true
+  error.value = null
+
+  // Выполняем по очереди без промежуточных reload, затем один общий refresh
   for (const id of ids) {
-    if (bulkAction.value === 'accept') await acceptOne(id)
-    if (bulkAction.value === 'cancel') await cancelOne(id)
-    if (bulkAction.value === 'to_production') await toProduction(id)
-    if (bulkAction.value === 'ship') await shipOne(id)
-    // ready_to_ship — чисто логический статус в текущей модели; оставляем как no-op
+    if (bulkAction.value === 'accept') await acceptOne(id, { refreshList: false, refreshDrawer: false })
+    if (bulkAction.value === 'cancel') await cancelOne(id, { refreshList: false, refreshDrawer: false })
+    if (bulkAction.value === 'to_production') await toProduction(id, { refreshList: false, refreshDrawer: false })
+    if (bulkAction.value === 'ship') await shipOne(id, { refreshList: false, refreshDrawer: false })
   }
+
+  await load()
+  if (activeId.value) await openOrder(activeId.value)
+
   bulkAction.value = ''
+  loading.value = false
 }
 
-watch([q, status, store, problematic, dateFrom, dateTo], () => {
-  // небольшая защита от "стрельбы" на каждый ввод — но без сторонних либ
+watch([debouncedQ, status, store, problematic, dateFrom, dateTo], () => {
   load()
 })
 
@@ -277,7 +294,10 @@ watch(
   { immediate: true },
 )
 
-onMounted(load)
+onMounted(async () => {
+  await loadStores()
+  await load()
+})
 </script>
 
 <template>
@@ -629,7 +649,8 @@ onMounted(load)
                 <div class="p-4">
                   <div v-if="!detail.shipment" class="text-sm text-gray-500">Отгрузка еще не создана</div>
                   <div v-else class="rounded-xl border border-gray-200 p-3">
-                    <div class="font-medium">#{{ detail.shipment.id }}</div>
+                    <div class="font-medium">Заказ #{{ detail.order.id }}</div>
+                    <div class="text-xs text-gray-500">Этап SH #{{ detail.shipment.id }}</div>
                     <div class="text-xs text-gray-500">Создано: {{ humanDate(detail.shipment.createdAt) }}</div>
                     <div class="text-xs text-gray-500" v-if="detail.shipment.shippedAt">Отгружено: {{ humanDate(detail.shipment.shippedAt) }}</div>
                     <div class="mt-2">

@@ -2477,11 +2477,14 @@ export class OpsService {
     orderId?: string
     workOrderId?: string
     type?: string
+    page?: string
+    perPage?: string
     limit?: string
   }) {
     const wh = String(params?.warehouse || OpsService.DEFAULT_WAREHOUSE).trim().toUpperCase()
     await this.ensureWarehouse(wh)
-    const limit = Math.min(500, Math.max(10, Number(params?.limit || 200)))
+    const page = Math.max(1, Number(params?.page || 1))
+    const perPage = Math.min(200, Math.max(10, Number(params?.perPage || params?.limit || 50)))
 
     const qb = this.movementsRepository
       .createQueryBuilder('m')
@@ -2506,7 +2509,11 @@ export class OpsService {
       qb.andWhere('m.type = :t', { t: String(params.type) })
     }
 
-    const movements = await qb.orderBy('m.createdAt', 'DESC').limit(limit).getMany()
+    const [movements, total] = await qb
+      .orderBy('m.createdAt', 'DESC')
+      .skip((page - 1) * perPage)
+      .take(perPage)
+      .getManyAndCount()
 
     const productIds = Array.from(new Set(movements.map((m) => m.productId))).filter(Boolean)
     const userIds = Array.from(new Set(movements.map((m: any) => m.userId).filter(Boolean)))
@@ -2534,7 +2541,16 @@ export class OpsService {
         source,
       }
     })
-    return { warehouse: wh, movements: enriched }
+    return {
+      warehouse: wh,
+      movements: enriched,
+      pagination: {
+        page,
+        perPage,
+        total,
+        totalPages: Math.max(1, Math.ceil(total / perPage)),
+      },
+    }
   }
 
   // ----- Inventory -----

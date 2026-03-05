@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth'
-import { useDebounce } from '~/composables/useAdminUtils'
+import { useAdminQuerySync, useAdminTableState } from '~/composables/useAdminTableState'
+import { useAdminListFetch } from '~/composables/useAdminListFetch'
 // Экспорт состава заказа в .csv
 function exportOrderLinesCsv() {
   // detail.lines или detail.order.lines (универсально)
@@ -39,8 +40,8 @@ const apiBaseUrl = process.server ? (config as any).apiBaseUrl : (config.public 
 
 // --- filters (top panel) ---
 const route = useRoute()
+const router = useRouter()
 const q = ref('')
-const debouncedQ = useDebounce(q, 300) // debounced search
 const status = ref<'all' | 'new' | 'confirmed' | 'in_work' | 'needs_materials' | 'shipped' | 'closed'>('all')
 const store = ref<'all' | string>('all')
 const problematic = ref(false)
@@ -48,23 +49,26 @@ const overdue = ref(false)
 const dateFrom = ref<string>('')
 const dateTo = ref<string>('')
 
-// --- pagination ---
-const page = ref(1)
-const perPage = ref(20)
-
 // --- data ---
-const loading = ref(false)
-const error = ref<string | null>(null)
+const {
+  loading,
+  error,
+  fetchList: fetchOrdersList,
+  clearCache: clearOrdersCache,
+} = useAdminListFetch<any[]>({ cacheTimeMs: 20_000 })
 const orders = ref<any[]>([])
 const storeOptions = ref<Array<{ value: string; label: string }>>([])
 
-// --- computed pagination ---
-const totalItems = computed(() => orders.value.length)
-const totalPages = computed(() => Math.ceil(totalItems.value / perPage.value) || 1)
-const paginatedOrders = computed(() => {
-  const start = (page.value - 1) * perPage.value
-  return orders.value.slice(start, start + perPage.value)
-})
+const {
+  page,
+  perPage,
+  totalItems,
+  totalPages,
+  paginatedRows: paginatedOrders,
+  debouncedSearch,
+} = useAdminTableState(orders, { searchRef: q, searchDelay: 300, initialPerPage: 20 })
+
+const debouncedQ = computed(() => debouncedSearch?.value ?? '')
 
 // --- selection / bulk ---
 const selected = ref<Record<number, boolean>>({})
@@ -150,34 +154,46 @@ async function loadStores() {
   }
 }
 
-async function load() {
+async function load(options?: { force?: boolean }) {
   if (!auth.accessToken) return
-  loading.value = true
-  error.value = null
-  try {
-    const res = await $fetch<any>('/api/ops/orders', {
-      baseURL: apiBaseUrl,
-      headers: { Authorization: `Bearer ${auth.accessToken}` },
-      query: {
-        q: q.value || undefined,
-        status: status.value === 'all' ? undefined : status.value,
-        store: store.value === 'all' ? undefined : store.value,
-        problematic: problematic.value ? '1' : undefined,
-        overdue: overdue.value ? '1' : undefined,
-        dateFrom: dateFrom.value ? new Date(dateFrom.value).toISOString() : undefined,
-        dateTo: dateTo.value ? new Date(dateTo.value + 'T23:59:59.999Z').toISOString() : undefined,
-      },
-    })
-    orders.value = Array.isArray(res?.orders) ? res.orders : []
-    // сбрасываем выбор, если список изменился
-    const keep: Record<number, boolean> = {}
-    for (const o of orders.value) if (selected.value[o.id]) keep[o.id] = true
-    selected.value = keep
-  } catch (e: any) {
-    error.value = e?.data?.message || 'Не удалось загрузить заказы'
-  } finally {
-    loading.value = false
-  }
+  const key = [
+    q.value,
+    status.value,
+    store.value,
+    problematic.value ? '1' : '0',
+    overdue.value ? '1' : '0',
+    dateFrom.value,
+    dateTo.value,
+  ].join('|')
+
+  const list = await fetchOrdersList({
+    key,
+    force: options?.force,
+    fetcher: async (signal) => {
+      const res = await $fetch<any>('/api/ops/orders', {
+        baseURL: apiBaseUrl,
+        headers: { Authorization: `Bearer ${auth.accessToken}` },
+        signal,
+        query: {
+          q: q.value || undefined,
+          status: status.value === 'all' ? undefined : status.value,
+          store: store.value === 'all' ? undefined : store.value,
+          problematic: problematic.value ? '1' : undefined,
+          overdue: overdue.value ? '1' : undefined,
+          dateFrom: dateFrom.value ? new Date(dateFrom.value).toISOString() : undefined,
+          dateTo: dateTo.value ? new Date(dateTo.value + 'T23:59:59.999Z').toISOString() : undefined,
+        },
+      })
+      return Array.isArray(res?.orders) ? res.orders : []
+    },
+    getErrorMessage: (e) => e?.data?.message || 'Не удалось загрузить заказы',
+  })
+
+  if (!list) return
+  orders.value = list
+  const keep: Record<number, boolean> = {}
+  for (const o of orders.value) if (selected.value[o.id]) keep[o.id] = true
+  selected.value = keep
 }
 
 function toggleAll(v: boolean) {
@@ -281,29 +297,35 @@ function closeDrawer() {
   allocations.value = []
 }
 
-async function allocateOne(id: number) {
+async function allocateOne(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/allocate`, {
     baseURL: apiBaseUrl,
     method: 'POST',
     headers: { Authorization: `Bearer ${auth.accessToken}` },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
-async function releaseOne(id: number) {
+async function releaseOne(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/release`, {
     baseURL: apiBaseUrl,
     method: 'POST',
     headers: { Authorization: `Bearer ${auth.accessToken}` },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
-async function acceptOne(id: number) {
+async function acceptOne(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/accept`, {
     baseURL: apiBaseUrl,
@@ -311,19 +333,21 @@ async function acceptOne(id: number) {
     headers: { Authorization: `Bearer ${auth.accessToken}` },
     body: { warehouse: 'FINISHED' },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
-async function cancelOne(id: number) {
+async function cancelOne(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/cancel`, {
     baseURL: apiBaseUrl,
     method: 'POST',
     headers: { Authorization: `Bearer ${auth.accessToken}` },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
 async function deleteOne(id: number) {
@@ -342,7 +366,9 @@ async function deleteOne(id: number) {
   await load()
 }
 
-async function toProduction(id: number) {
+async function toProduction(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/production`, {
     baseURL: apiBaseUrl,
@@ -350,8 +376,8 @@ async function toProduction(id: number) {
     headers: { Authorization: `Bearer ${auth.accessToken}` },
     body: { warehouse: 'FINISHED' },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
 async function createShipment(id: number) {
@@ -364,15 +390,17 @@ async function createShipment(id: number) {
   if (activeId.value === id) await openOrder(id)
 }
 
-async function shipOne(id: number) {
+async function shipOne(id: number, options?: { refreshList?: boolean; refreshDrawer?: boolean }) {
+  const refreshList = options?.refreshList ?? true
+  const refreshDrawer = options?.refreshDrawer ?? true
   if (!auth.accessToken) return
   await $fetch(`/api/ops/orders/${id}/ship`, {
     baseURL: apiBaseUrl,
     method: 'POST',
     headers: { Authorization: `Bearer ${auth.accessToken}` },
   })
-  await load()
-  if (activeId.value === id) await openOrder(id)
+  if (refreshList) await load()
+  if (refreshDrawer && activeId.value === id) await openOrder(id)
 }
 
 async function addDrawerComment() {
@@ -393,33 +421,87 @@ async function addDrawerComment() {
 async function runBulk() {
   const ids = selectedIds.value
   if (!ids.length || !bulkAction.value) return
-  // без фоновых задач — просто по очереди
+
+  loading.value = true
+  error.value = null
+
+  // Выполняем по очереди без промежуточных reload, затем один общий refresh
   for (const id of ids) {
-    if (bulkAction.value === 'accept') await acceptOne(id)
-    if (bulkAction.value === 'cancel') await cancelOne(id)
-    if (bulkAction.value === 'to_production') await toProduction(id)
-    if (bulkAction.value === 'ship') await shipOne(id)
-    // ready_to_ship — чисто логический статус в текущей модели; оставляем как no-op
+    if (bulkAction.value === 'accept') await acceptOne(id, { refreshList: false, refreshDrawer: false })
+    if (bulkAction.value === 'cancel') await cancelOne(id, { refreshList: false, refreshDrawer: false })
+    if (bulkAction.value === 'to_production') await toProduction(id, { refreshList: false, refreshDrawer: false })
+    if (bulkAction.value === 'ship') await shipOne(id, { refreshList: false, refreshDrawer: false })
   }
+
+  await load()
+  if (activeId.value) await openOrder(activeId.value)
+
   bulkAction.value = ''
+  loading.value = false
 }
+
+useAdminQuerySync(route, router, {
+  q: {
+    ref: q,
+    defaultValue: '',
+  },
+  status: {
+    ref: status,
+    defaultValue: 'all' as const,
+    parse: (raw) => {
+      const value = String(raw || '').trim()
+      return ['all', 'new', 'confirmed', 'in_work', 'needs_materials', 'shipped', 'closed'].includes(value)
+        ? (value as any)
+        : 'all'
+    },
+  },
+  store: {
+    ref: store,
+    defaultValue: 'all',
+  },
+  problematic: {
+    ref: problematic,
+    defaultValue: false,
+    parse: (raw) => String(raw || '').toLowerCase() === '1' || String(raw || '').toLowerCase() === 'true',
+  },
+  overdue: {
+    ref: overdue,
+    defaultValue: false,
+    parse: (raw) => String(raw || '').toLowerCase() === '1' || String(raw || '').toLowerCase() === 'true',
+  },
+  dateFrom: {
+    ref: dateFrom,
+    defaultValue: '',
+  },
+  dateTo: {
+    ref: dateTo,
+    defaultValue: '',
+  },
+  page: {
+    ref: page,
+    defaultValue: 1,
+    parse: (raw) => {
+      const parsed = Number(raw || 1)
+      return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 1
+    },
+    serialize: (value) => (value > 1 ? String(value) : undefined),
+  },
+  perPage: {
+    ref: perPage,
+    defaultValue: 20,
+    parse: (raw) => {
+      const parsed = Number(raw || 20)
+      return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 20
+    },
+    serialize: (value) => (value !== 20 ? String(value) : undefined),
+  },
+})
 
 watch([debouncedQ, status, store, problematic, overdue, dateFrom, dateTo], () => {
   page.value = 1 // reset pagination on filter change
+  clearOrdersCache()
   load()
 })
-
-watch(
-  () => route.query,
-  (qry) => {
-    const s = String(qry?.status || '').trim()
-    const qq = String(qry?.q || '').trim()
-    if (s && ['new', 'confirmed', 'in_work', 'needs_materials', 'shipped', 'closed', 'all'].includes(s)) status.value = s as any
-    if (typeof qry?.q !== 'undefined') q.value = qq
-    overdue.value = String(qry?.overdue || '').toLowerCase() === '1' || String(qry?.overdue || '').toLowerCase() === 'true'
-  },
-  { immediate: true },
-)
 
 onMounted(async () => { await loadStores(); await load(); })
 
@@ -440,7 +522,7 @@ const breadcrumbs = [
     >
       <template #actions>
         <AdminButton @click="exportCsv">Экспорт</AdminButton>
-        <AdminButton variant="primary" @click="load">Обновить</AdminButton>
+        <AdminButton variant="primary" @click="clearOrdersCache(); load({ force: true })">Обновить</AdminButton>
       </template>
     </AdminPageHeader>
 
@@ -450,7 +532,8 @@ const breadcrumbs = [
     </div>
 
     <!-- top panel -->
-    <AdminCard>
+    <div class="sticky top-20 z-20">
+      <AdminCard>
       <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 flex-1">
           <AdminInput v-model="q" placeholder="Поиск: номер / телефон / артикул" icon="search" />
@@ -523,7 +606,8 @@ const breadcrumbs = [
           </AdminButton>
         </div>
       </div>
-    </AdminCard>
+      </AdminCard>
+    </div>
 
     <div v-if="loading" class="flex items-center justify-center py-12">
       <div class="flex items-center gap-3 text-slate-500">
@@ -826,7 +910,8 @@ const breadcrumbs = [
                     <div v-for="wo in (detail.workOrders || [])" :key="'wo'+wo.id" class="rounded-xl border border-gray-200 p-3">
                       <div class="flex items-start justify-between gap-2">
                         <div>
-                          <div class="font-medium">#{{ wo.id }} · {{ wo.product?.name || ('Товар #' + wo.productId) }}</div>
+                          <div class="font-medium">Заказ #{{ detail.order.id }} · {{ wo.product?.name || ('Товар #' + wo.productId) }}</div>
+                          <div class="text-xs text-gray-500 mt-1">Этап WO #{{ wo.id }}</div>
                           <div class="text-xs text-gray-500 mt-1">Готово: {{ wo.qtyDone }} / {{ wo.qtyPlanned }}<span v-if="Number(wo.qtyDefect || 0) > 0"> · брак {{ wo.qtyDefect }}</span></div>
                         </div>
                         <span class="px-2 py-1 rounded-lg border border-gray-200 text-xs">{{ wo.status }}</span>
@@ -875,7 +960,8 @@ const breadcrumbs = [
                 <div class="p-4">
                   <div v-if="!detail.shipment" class="text-sm text-gray-500">Отгрузка еще не создана</div>
                   <div v-else class="rounded-xl border border-gray-200 p-3">
-                    <div class="font-medium">#{{ detail.shipment.id }}</div>
+                    <div class="font-medium">Заказ #{{ detail.order.id }}</div>
+                    <div class="text-xs text-gray-500">Этап SH #{{ detail.shipment.id }}</div>
                     <div class="text-xs text-gray-500">Создано: {{ humanDate(detail.shipment.createdAt) }}</div>
                     <div class="text-xs text-gray-500" v-if="detail.shipment.shippedAt">Отгружено: {{ humanDate(detail.shipment.shippedAt) }}</div>
                     <div class="mt-2">

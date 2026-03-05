@@ -2,18 +2,27 @@ import { useAuthStore } from '~/stores/auth'
 
 export default defineNuxtRouteMiddleware(async () => {
   const auth = useAuthStore()
-  auth.initFromStorage()
+  auth.bootstrap()
+
+  const getErrorCode = (error: any) =>
+    Number(error?.status || error?.statusCode || error?.response?.status || error?.data?.statusCode || 0)
 
   if (!auth.isAuthenticated) {
     return navigateTo('/login')
   }
 
-  // подтянем актуального юзера (роль)
-  try {
-    await auth.fetchMe()
-  } catch {
-    auth.logout()
-    return navigateTo('/login')
+  // подтянем актуального юзера (роль), если его нет в состоянии
+  if (!auth.user) {
+    try {
+      await auth.ensureUser()
+    } catch (e: any) {
+      const code = getErrorCode(e)
+      if (code === 401) {
+        return navigateTo('/login')
+      }
+
+      return
+    }
   }
 
   // Жёсткое разделение layout-ов:
@@ -27,6 +36,5 @@ export default defineNuxtRouteMiddleware(async () => {
     // не магазин — не пускаем в B2B
     return navigateTo('/')
   }
-  // Если магазин, редиректим на главную
-  return navigateTo('/')
+  // store — разрешаем доступ
 })

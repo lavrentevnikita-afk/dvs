@@ -3,6 +3,10 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '~/stores/auth'
 
+definePageMeta({
+  layout: false
+})
+
 const email = ref('')
 const password = ref('')
 const loading = ref(false)
@@ -21,7 +25,7 @@ const onSubmit = async () => {
 
     // Определим роль и отправим пользователя в правильный кабинет
     try {
-      await authStore.fetchMe()
+      await authStore.ensureUser({ force: true })
     } catch {
       // если не удалось подтянуть профиль — пусть уйдёт в /account (там разрулим)
     }
@@ -59,57 +63,46 @@ const onSubmit = async () => {
 
 
 <template>
-  <section class="max-w-md mx-auto mt-8 bg-white rounded-card shadow-sm p-6">
-    <h1 class="text-xl font-semibold mb-4">Вход для покупателей</h1>
-
-    <p class="text-sm text-slate-500 mb-4">
-      Войдите в личный кабинет, чтобы просматривать заказы и быстрее
-      оформлять покупки.
-    </p>
-
-    <form class="space-y-4" @submit.prevent="onSubmit">
-      <BaseInput
-        v-model="email"
-        type="email"
-        label="Email"
-        :required="true"
-      />
-
-      <BaseInput
-        v-model="password"
-        type="password"
-        label="Пароль"
-        :required="true"
-      />
-
-      <div class="text-right">
-        <NuxtLink to="/forgot-password" class="text-sm text-primary hover:text-primary-dark transition-colors">
-          Забыли пароль?
-        </NuxtLink>
+  <main class="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+    <div class="w-full max-w-md">
+      <div class="flex justify-center -mt-46 mb-20">
+        <img src="/logo.svg" alt="Дальневосточный Сувенир" class="h-20 w-auto" />
       </div>
 
-      <p v-if="errorMessage" class="text-sm text-red-600">
-        {{ errorMessage }}
-      </p>
+      <section class="bg-white rounded-card shadow-sm p-6">
+      <h1 class="text-xl font-semibold mb-5">Вход</h1>
 
-      <BaseButton
-        type="submit"
-        variant="primary"
-        size="lg"
-        :loading="loading"
-        :disabled="loading"
-        full-width
-      >
-        {{ loading ? 'Входим...' : 'Войти' }}
-      </BaseButton>
-    </form>
+      <form class="space-y-4" @submit.prevent="onSubmit">
+        <BaseInput
+          v-model="email"
+          type="email"
+          label="Email"
+          :required="true"
+        />
 
-    <p class="text-sm text-slate-500 mt-4">
-      Нет аккаунта?
-      <NuxtLink to="/register" class="text-primary font-medium hover:text-primary-dark transition-colors">
-        Зарегистрироваться
-      </NuxtLink>
-    </p>
+        <BaseInput
+          v-model="password"
+          type="password"
+          label="Пароль"
+          :required="true"
+        />
 
-  </section>
+        <p v-if="errorMessage" class="text-sm text-red-600">
+          {{ errorMessage }}
+        </p>
+
+        <BaseButton
+          type="submit"
+          variant="primary"
+          size="lg"
+          :loading="loading"
+          :disabled="loading"
+          full-width
+        >
+          {{ loading ? 'Входим...' : 'Войти' }}
+        </BaseButton>
+      </form>
+      </section>
+    </div>
+  </main>
 </template>

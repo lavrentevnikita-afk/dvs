@@ -29,6 +29,7 @@ import { User } from '../users/user.entity'
 import { City } from './city.entity'
 import { StoreProfile } from '../b2b/store-profile.entity'
 import { PricingService } from '../shared/pricing/pricing.service'
+import { resolveUploadsRootDir } from '../shared/config/uploads-path'
 
 @Injectable()
 export class CatalogService implements OnModuleInit {
@@ -1789,7 +1790,7 @@ async deleteProduct(id: number, userId: number | null = null) {
     // --- Store image (local or Object Storage)
     let url: string
     if (useLocal) {
-      const folder = join(process.cwd(), 'uploads', 'static', 'products')
+      const folder = join(resolveUploadsRootDir(), 'static', 'products')
       if (!fs.existsSync(folder)) fs.mkdirSync(folder, { recursive: true })
 
       const ext = extname(String(file.originalname || '')).toLowerCase() || '.bin'

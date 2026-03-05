@@ -4,3 +4,6 @@ dist/
 .env
 *.log
 logs/
+frontend/.nuxt/
+frontend/.output/
+backend/uploads/

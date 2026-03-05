@@ -1,24 +1,160 @@
-import { ref, computed, watch, onMounted } from 'vue'
+<script setup lang="ts">
+import { ref, computed, onMounted, watch } from 'vue'
 import { useAuthStore } from '~/stores/auth'
-import { useRuntimeConfig } from '#app'
-import { useToast } from '~/composables/useToast'
 import { useCityStore } from '~/stores/city'
-import { useHead } from '@vueuse/head'
+import { useToast } from '~/composables/useToast'
+
+definePageMeta({
+  middleware: 'auth',
+})
+
+const authStore = useAuthStore()
+authStore.initFromStorage()
+
+const cityStore = useCityStore()
+const config = useRuntimeConfig()
+const toast = useToast()
+
+const profileForm = ref({
+  name: authStore.user?.name || '',
+  email: authStore.user?.email || '',
+  phone: authStore.user?.phone || '',
+  city: authStore.user?.city || '',
+  address: authStore.user?.address || '',
+})
+
+const selectedCityCode = ref('')
+
+const cityOptions = computed(() => cityStore.cities || [])
+
+function cityLabel(city: any) {
+  const shortName = String(city?.shortName || city?.name || '').trim()
+  const fullName = String(city?.fullName || city?.name || '').trim()
+  if (shortName && fullName && shortName !== fullName) return `${shortName} — ${fullName}`
+  return shortName || fullName || String(city?.code || '')
+}
+
+const passwordForm = ref({
+  currentPassword: '',
+  newPassword: '',
+  confirmPassword: '',
+})
+
+const updatingProfile = ref(false)
+const changingPassword = ref(false)
+
+function resolveUserFromResponse(payload: any) {
+  return payload?.user ?? payload
+}
+
+async function syncCitySelectionFromProfile() {
+  await cityStore.init()
+  const candidate = profileForm.value.city || authStore.user?.city || cityStore.code || ''
+  const resolved = cityStore.resolveCity(candidate)
+  selectedCityCode.value = resolved?.code || ''
+}
+
+const updateProfile = async () => {
+  updatingProfile.value = true
+  try {
+    const payload = await $fetch('/api/auth/profile', {
+      method: 'PATCH',
+      baseURL: config.public.apiBaseUrl,
+      headers: {
+        Authorization: `Bearer ${authStore.accessToken}`,
+      },
+      body: {
+        ...profileForm.value,
+        city: selectedCityCode.value || null,
+      },
+    })
+
+    const updatedUser = resolveUserFromResponse(payload) as any
+    authStore.user = updatedUser
+
+    const nextCityCode = selectedCityCode.value || updatedUser?.city || null
+    await cityStore.setCity(nextCityCode)
+
+    profileForm.value.city = nextCityCode || ''
+
+    toast.success('Профиль успешно обновлен')
+  } catch (err: any) {
+    toast.error(err?.data?.message || 'Ошибка обновления профиля')
+  } finally {
+    updatingProfile.value = false
+  }
+}
+
+const changePassword = async () => {
+  if (passwordForm.value.newPassword !== passwordForm.value.confirmPassword) {
+    toast.error('Пароли не совпадают')
+    return
+  }
+
+  changingPassword.value = true
+  try {
+    await $fetch('/api/auth/change-password', {
+      method: 'POST',
+      baseURL: config.public.apiBaseUrl,
+      headers: {
+        Authorization: `Bearer ${authStore.accessToken}`,
+      },
+      body: {
+        currentPassword: passwordForm.value.currentPassword,
+        newPassword: passwordForm.value.newPassword,
+      },
+    })
+
+    toast.success('Пароль успешно изменен')
+    passwordForm.value = {
+      currentPassword: '',
+      newPassword: '',
+      confirmPassword: '',
+    }
+  } catch (err: any) {
+    toast.error(err?.data?.message || 'Ошибка изменения пароля')
+  } finally {
+    changingPassword.value = false
+  }
+}
+
+watch(
+  () => authStore.user,
+  async (user) => {
+    profileForm.value = {
+      name: user?.name || '',
+      email: user?.email || '',
+      phone: user?.phone || '',
+      city: user?.city || '',
+      address: user?.address || '',
+    }
+    await syncCitySelectionFromProfile()
+  },
+  { immediate: true },
+)
+
+onMounted(async () => {
+  await syncCitySelectionFromProfile()
+})
+
+useHead({
+  title: 'Редактирование профиля',
+})
+</script>
+
 <template>
-  <div class="container mx-auto px-4 py-8">
-    <!-- Хлебные крошки -->
-    <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+  <section class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <nav class="flex items-center gap-2 text-sm text-slate-500">
       <NuxtLink to="/account" class="hover:text-slate-900 transition">Личный кабинет</NuxtLink>
       <span>→</span>
       <span class="text-slate-900">Редактирование профиля</span>
     </nav>
 
-    <h1 class="text-3xl font-bold mb-6">Редактирование профиля</h1>
+    <h1 class="text-2xl sm:text-3xl font-semibold text-slate-900">Редактирование профиля</h1>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- Основная информация -->
-      <div class="bg-white rounded-lg shadow-sm p-6">
-        <h2 class="text-xl font-semibold mb-4">Основная информация</h2>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-lg font-semibold mb-4">Основная информация</h2>
         <form @submit.prevent="updateProfile" class="space-y-4">
           <BaseInput
             v-model="profileForm.name"
@@ -41,12 +177,21 @@ import { useHead } from '@vueuse/head'
             placeholder="+7 (999) 123-45-67"
           />
 
-          <BaseInput
-            v-model="profileForm.city"
-            type="text"
-            label="Город"
-            placeholder="Москва"
-          />
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Город</label>
+            <select
+              v-model="selectedCityCode"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-primary focus:border-transparent"
+            >
+              <option value="">Не выбран</option>
+              <option v-for="city in cityOptions" :key="city.code" :value="city.code">
+                {{ cityLabel(city) }}
+              </option>
+            </select>
+            <p class="mt-1 text-xs text-slate-500">
+              Выбранный город используется в хедере и влияет на доступность товаров.
+            </p>
+          </div>
 
           <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Адрес доставки</label>
@@ -55,7 +200,7 @@ import { useHead } from '@vueuse/head'
               rows="3"
               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
               placeholder="Улица, дом, квартира"
-            ></textarea>
+            />
           </div>
 
           <BaseButton
@@ -71,9 +216,8 @@ import { useHead } from '@vueuse/head'
         </form>
       </div>
 
-      <!-- Смена пароля -->
-      <div class="bg-white rounded-lg shadow-sm p-6">
-        <h2 class="text-xl font-semibold mb-4">Смена пароля</h2>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-lg font-semibold mb-4">Смена пароля</h2>
         <form @submit.prevent="changePassword" class="space-y-4">
           <BaseInput
             v-model="passwordForm.currentPassword"
@@ -110,105 +254,5 @@ import { useHead } from '@vueuse/head'
         </form>
       </div>
     </div>
-  </div>
+  </section>
 </template>
-
-<script setup lang="ts">
-definePageMeta({
-  middleware: 'auth'
-})
-
-const authStore = useAuthStore()
-const config = useRuntimeConfig()
-const toast = useToast()
-
-const profileForm = ref({
-  name: authStore.user?.name || '',
-  email: authStore.user?.email || '',
-  phone: authStore.user?.phone || '',
-  city: authStore.user?.city || '',
-  address: authStore.user?.address || '',
-})
-
-const passwordForm = ref({
-  currentPassword: '',
-  newPassword: '',
-  confirmPassword: '',
-})
-
-const updatingProfile = ref(false)
-const changingPassword = ref(false)
-
-const updateProfile = async () => {
-  updatingProfile.value = true
-  try {
-    const updatedUser = await $fetch('/api/auth/profile', {
-      method: 'PATCH',
-      baseURL: config.public.apiBaseUrl,
-      headers: {
-        Authorization: `Bearer ${authStore.accessToken}`
-      },
-      body: profileForm.value
-    })
-
-    // Обновляем данные пользователя в store
-    authStore.user = updatedUser as any
-    toast.success('Профиль успешно обновлен')
-  } catch (err: any) {
-    toast.error(err.data?.message || 'Ошибка обновления профиля')
-  } finally {
-    updatingProfile.value = false
-  }
-}
-
-const changePassword = async () => {
-  if (passwordForm.value.newPassword !== passwordForm.value.confirmPassword) {
-    toast.error('Пароли не совпадают')
-    return
-  }
-
-  changingPassword.value = true
-  try {
-    await $fetch('/api/auth/change-password', {
-      method: 'POST',
-      baseURL: config.public.apiBaseUrl,
-      headers: {
-        Authorization: `Bearer ${authStore.accessToken}`
-      },
-      body: {
-        currentPassword: passwordForm.value.currentPassword,
-        newPassword: passwordForm.value.newPassword
-      }
-    })
-
-    toast.success('Пароль успешно изменен')
-    passwordForm.value = {
-      currentPassword: '',
-      newPassword: '',
-      confirmPassword: '',
-    }
-  } catch (err: any) {
-    toast.error(err.data?.message || 'Ошибка изменения пароля')
-  } finally {
-    changingPassword.value = false
-  }
-}
-
-useHead({
-  title: 'Редактирование профиля',
-})
-
-import { useCityStore } from '~/stores/city'
-
-const cityStore = useCityStore()
-
-watch(
-  () => authStore.user?.city,
-  (newCity) => {
-    if (newCity && cityStore.code !== newCity) {
-      cityStore.setCity(newCity)
-    }
-  },
-  { immediate: true }
-)
-</script>

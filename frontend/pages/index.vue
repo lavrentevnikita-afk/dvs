@@ -49,10 +49,6 @@ const featuredCategories = computed(() => {
 
 <template>
   <div class="space-y-6">
-    <div class="bg-yellow-100 border border-yellow-300 rounded p-4 mb-4 text-yellow-900 text-sm">
-      <strong>Внимание!</strong> Это ранний тест сайта. Функционал может работать нестабильно.<br>
-      Для обратной связи: <b>+7 964 825-99-46</b> или Telegram <b>@insider_mngr</b>
-    </div>
     <!-- Промобаннеры показываем ТОЛЬКО на главной -->
     <PromoCarousel />
 

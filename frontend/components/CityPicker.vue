@@ -11,6 +11,13 @@ const value = computed({
   get: () => cityStore.code ?? '',
   set: (v: string) => cityStore.setCity(v || null),
 })
+
+function cityLabel(c: any) {
+  const shortName = String(c?.shortName || c?.name || '').trim()
+  const fullName = String(c?.fullName || c?.name || '').trim()
+  if (shortName && fullName && shortName !== fullName) return `${shortName} — ${fullName}`
+  return shortName || fullName || String(c?.code || '')
+}
 </script>
 
 <template>
@@ -22,7 +29,7 @@ const value = computed({
     >
       <option value="">Все города</option>
       <option v-for="c in cityStore.cities" :key="c.code" :value="c.code">
-        {{ c.name }}
+        {{ cityLabel(c) }}
       </option>
     </select>
   </div>

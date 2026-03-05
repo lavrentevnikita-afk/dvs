@@ -12,6 +12,7 @@ const props = defineProps<{
 
 const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? config.apiBaseUrl : config.public.apiBaseUrl
+const cityStore = useCityStore()
 
 const auth = useAuthStore()
 auth.initFromStorage()
@@ -21,6 +22,10 @@ const limit = computed(() => props.limit ?? 12)
 
 const products = ref<any[]>([])
 const pending = ref(false)
+
+onMounted(() => {
+  cityStore.init()
+})
 
 async function fetchCategoryProducts() {
   const slug = String(props.category?.slug || '').trim()
@@ -37,6 +42,7 @@ async function fetchCategoryProducts() {
         category: slug,
         limit: limit.value,
         page: 1,
+        ...(cityStore.code ? { city: cityStore.code } : {}),
       },
     }).catch(() => ({ products: [] }))
 
@@ -47,7 +53,7 @@ async function fetchCategoryProducts() {
 }
 
 watch(
-  () => props.category?.slug,
+  () => [props.category?.slug, cityStore.code],
   () => fetchCategoryProducts(),
   { immediate: true },
 )

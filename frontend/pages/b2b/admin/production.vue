@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth'
+import { useDebounce } from '~/composables/useAdminUtils'
 
 definePageMeta({ layout: 'b2b', middleware: ['b2b', 'admin'] })
 
@@ -17,6 +18,7 @@ const error = ref<string | null>(null)
 
 const status = ref<'all' | 'planned' | 'in_work' | 'ready' | 'canceled'>('all')
 const q = ref('')
+const debouncedQ = useDebounce(q, 300)
 
 // фильтры
 const deadline = ref<'all' | 'overdue' | 'today' | 'week'>("all")
@@ -107,7 +109,7 @@ async function load() {
       headers: { Authorization: `Bearer ${auth.accessToken}` },
       query: {
         ...(status.value === 'all' ? {} : { status: status.value }),
-        ...(q.value ? { q: q.value } : {}),
+        ...(debouncedQ.value ? { q: debouncedQ.value } : {}),
       },
     })
     tasks.value = Array.isArray(res?.tasks) ? res.tasks : []
@@ -226,7 +228,7 @@ async function finishTask(id: number) {
   }
 }
 
-watch([status, q], () => load())
+watch([status, debouncedQ], () => load())
 
 watch(
   () => route.query,
@@ -309,8 +311,8 @@ onMounted(load)
         <table class="w-full text-sm">
           <thead class="bg-gray-50 text-xs text-gray-600">
             <tr>
-              <th class="text-left px-4 py-3">Задача</th>
               <th class="text-left px-4 py-3">Заказ</th>
+              <th class="text-left px-4 py-3">Этап</th>
               <th class="text-left px-4 py-3">Что произвести</th>
               <th class="text-right px-4 py-3">Кол-во</th>
               <th class="text-left px-4 py-3">Дедлайн</th>
@@ -323,10 +325,10 @@ onMounted(load)
           <tbody>
             <tr v-for="t in filteredTasks" :key="t.id" class="border-t border-gray-100 hover:bg-gray-50">
               <td class="px-4 py-3 cursor-pointer" @click="openTask(t)">
-                <div class="font-medium">#{{ t.id }}</div>
+                <div class="font-medium">Заказ #{{ t.orderId }}</div>
                 <div class="text-xs text-gray-500">создано: {{ fmtShortDate(t.createdAt) }}</div>
               </td>
-              <td class="px-4 py-3 tabular-nums">#{{ t.orderId }}</td>
+              <td class="px-4 py-3 tabular-nums">Этап WO #{{ t.id }}</td>
               <td class="px-4 py-3">
                 <div class="font-medium">{{ t.product?.name || ('Product #' + t.productId) }}</div>
                 <div class="text-xs text-gray-500">{{ t.product?.article || '—' }}</div>
@@ -395,7 +397,8 @@ onMounted(load)
             @click="openTask(t)"
           >
             <div class="flex items-center justify-between">
-              <div class="font-medium">#{{ t.id }} · #{{ t.orderId }}</div>
+              <div class="font-medium">Заказ #{{ t.orderId }}</div>
+              <div class="text-xs text-gray-500">Этап WO #{{ t.id }}</div>
               <span class="text-xs" :class="t.blanksStatus === 'OK' ? 'text-emerald-700' : 'text-rose-700'">{{ t.blanksStatus }}</span>
             </div>
             <div class="text-xs text-gray-500 mt-1">{{ t.product?.name || ('Product #' + t.productId) }} · {{ t.qty }} шт</div>
@@ -415,7 +418,8 @@ onMounted(load)
             @click="openTask(t)"
           >
             <div class="flex items-center justify-between">
-              <div class="font-medium">#{{ t.id }} · #{{ t.orderId }}</div>
+              <div class="font-medium">Заказ #{{ t.orderId }}</div>
+              <div class="text-xs text-gray-500">Этап WO #{{ t.id }}</div>
               <span class="text-xs" :class="t.blanksStatus === 'OK' ? 'text-emerald-700' : 'text-rose-700'">{{ t.blanksStatus }}</span>
             </div>
             <div class="text-xs text-gray-500 mt-1">{{ t.product?.name || ('Product #' + t.productId) }} · {{ t.qty }} шт</div>
@@ -434,7 +438,8 @@ onMounted(load)
             class="w-full text-left rounded-xl border border-gray-200 hover:bg-gray-50 px-3 py-2"
             @click="openTask(t)"
           >
-            <div class="font-medium">#{{ t.id }} · #{{ t.orderId }}</div>
+            <div class="font-medium">Заказ #{{ t.orderId }}</div>
+            <div class="text-xs text-gray-500">Этап WO #{{ t.id }}</div>
             <div class="text-xs text-gray-500 mt-1">{{ t.product?.name || ('Product #' + t.productId) }} · {{ t.qty }} шт</div>
             <div class="text-xs text-emerald-700 mt-1">На складе: {{ fmtShortDate(t.movedToStockAt) }}</div>
           </button>
@@ -450,7 +455,8 @@ onMounted(load)
         <div class="px-5 py-4 border-b border-gray-200 flex items-start justify-between gap-3">
           <div>
             <div class="text-xs text-gray-500">Задание</div>
-            <div class="text-lg font-semibold">#{{ active?.id }} · Заказ #{{ active?.orderId }}</div>
+            <div class="text-lg font-semibold">Заказ #{{ active?.orderId }}</div>
+            <div class="text-xs text-gray-500 mt-1">Этап WO #{{ active?.id }}</div>
             <div class="text-sm text-gray-600 mt-1">{{ active?.product?.name || ('Product #' + active?.productId) }} · {{ active?.qty }} шт</div>
           </div>
           <button class="px-2.5 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-100 text-sm" @click="closeDrawer">✕</button>

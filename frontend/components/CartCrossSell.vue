@@ -4,11 +4,16 @@ const props = defineProps<{ productIds: number[] }>()
 const route = useRoute()
 const config = useRuntimeConfig()
 const apiBaseUrl = process.server ? config.apiBaseUrl : config.public.apiBaseUrl
+const cityStore = useCityStore()
 
 const priceMode = computed(() => (route.path.startsWith('/b2b') ? 'b2b' : 'retail'))
 
 const pending = ref(false)
 const products = ref<any[]>([])
+
+onMounted(() => {
+  cityStore.init()
+})
 
 async function load() {
   if (!props.productIds?.length) {
@@ -43,7 +48,13 @@ async function load() {
       take.map((slug) =>
         $fetch<any>('/api/catalog/products', {
           baseURL: apiBaseUrl,
-          query: { category: slug, sort: 'popularity', limit: '8', page: '1' },
+          query: {
+            category: slug,
+            sort: 'popularity',
+            limit: '8',
+            page: '1',
+            ...(cityStore.code ? { city: cityStore.code } : {}),
+          },
         }).catch(() => ({ products: [] }))
       )
     )
@@ -68,6 +79,7 @@ async function load() {
 
 onMounted(load)
 watch(() => props.productIds.join(','), load)
+watch(() => cityStore.code, load)
 </script>
 
 <template>
