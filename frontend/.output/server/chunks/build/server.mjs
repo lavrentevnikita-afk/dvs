@@ -1,5 +1,5 @@
-import { defineComponent, computed, createVNode, resolveDynamicComponent, mergeProps, unref, withCtx, createBlock, createCommentVNode, renderSlot, openBlock, hasInjectionContext, inject, ref, provide, createElementBlock, watch, h, Suspense, nextTick, Fragment, Transition, getCurrentInstance, shallowReactive, reactive, effectScope, isRef, isReactive, toRaw, getCurrentScope, onScopeDispose, toRefs, markRaw, version, useSSRContext, createApp, createTextVNode, toRef, onErrorCaptured, onServerPrefetch, shallowRef, isReadonly, isShallow } from 'vue';
-import { e as createError$1, k as hasProtocol, l as isScriptProtocol, m as joinURL, w as withQuery, n as sanitizeStatusCode, o as defu, p as getContext, $ as $fetch, q as createHooks, r as toRouteMatcher, v as createRouter$1 } from '../_/nitro.mjs';
+import { defineComponent, computed, createVNode, resolveDynamicComponent, mergeProps, unref, withCtx, openBlock, createBlock, createCommentVNode, renderSlot, hasInjectionContext, inject, ref, provide, createElementBlock, watch, h, Suspense, nextTick, Fragment, Transition, getCurrentInstance, shallowReactive, reactive, effectScope, isRef, isReactive, toRaw, getCurrentScope, onScopeDispose, toRefs, markRaw, version, useSSRContext, createApp, createTextVNode, onErrorCaptured, onServerPrefetch, toRef, shallowRef, isReadonly, isShallow } from 'vue';
+import { e as createError$1, k as hasProtocol, l as isScriptProtocol, m as joinURL, w as withQuery, n as sanitizeStatusCode, o as defu, p as getContext, $ as $fetch$1, q as createHooks, r as klona, v as toRouteMatcher, x as createRouter$1, y as parse, z as getRequestHeader, d as destr, A as isEqual, B as setCookie, C as getCookie, D as deleteCookie } from '../_/nitro.mjs';
 import { b as baseURL } from '../routes/renderer.mjs';
 import { getActiveHead, CapoPlugin } from 'unhead';
 import { defineHeadPlugin } from '@unhead/shared';
@@ -18,7 +18,7 @@ import 'devalue';
 import '@unhead/ssr';
 
 if (!globalThis.$fetch) {
-  globalThis.$fetch = $fetch.create({
+  globalThis.$fetch = $fetch$1.create({
     baseURL: baseURL()
   });
 }
@@ -574,58 +574,60 @@ async function getRouteRules(url) {
     return defu({}, ..._routeRulesMatcher.matchAll(url).reverse());
   }
 }
-const __nuxt_page_meta$x = {
+const __nuxt_page_meta$w = {
   middleware: "auth"
 };
-const __nuxt_page_meta$w = {
-  layout: "admin",
-  middleware: ["staff"]
+const __nuxt_page_meta$v = {
+  middleware: "auth"
 };
-const __nuxt_page_meta$v = { layout: "admin", middleware: ["admin"] };
 const __nuxt_page_meta$u = {
-  layout: "admin",
-  middleware: ["staff"]
+  middleware: "auth"
 };
 const __nuxt_page_meta$t = {
   layout: "admin",
-  middleware: ["admin"]
+  middleware: ["staff"]
 };
-const __nuxt_page_meta$s = { layout: "admin", middleware: ["staff"] };
+const __nuxt_page_meta$s = { layout: "admin", middleware: ["admin"] };
 const __nuxt_page_meta$r = {
   layout: "admin",
   middleware: ["staff"]
 };
-const __nuxt_page_meta$q = { layout: "admin", middleware: ["staff"] };
-const __nuxt_page_meta$p = { middleware: ["admin"] };
-const __nuxt_page_meta$o = { layout: "admin", middleware: ["admin"] };
-const __nuxt_page_meta$n = { layout: "admin", middleware: ["admin"] };
-const __nuxt_page_meta$m = { layout: "admin", middleware: ["admin"] };
-const __nuxt_page_meta$l = { layout: "admin", middleware: ["staff"] };
-const __nuxt_page_meta$k = { layout: "admin", middleware: ["staff"] };
-const __nuxt_page_meta$j = { layout: "admin", middleware: ["staff"] };
-const __nuxt_page_meta$i = { layout: "admin", middleware: ["admin"] };
-const __nuxt_page_meta$h = { layout: "b2b", middleware: ["b2b", "admin"] };
-const __nuxt_page_meta$g = {
+const __nuxt_page_meta$q = {
+  layout: "admin",
+  middleware: ["admin"]
+};
+const __nuxt_page_meta$p = { layout: "admin", middleware: ["staff"] };
+const __nuxt_page_meta$o = {
+  layout: "admin",
+  middleware: ["staff"]
+};
+const __nuxt_page_meta$n = { layout: "admin", middleware: ["staff"] };
+const __nuxt_page_meta$m = { middleware: ["admin"] };
+const __nuxt_page_meta$l = { layout: "admin", middleware: ["admin"] };
+const __nuxt_page_meta$k = { layout: "admin", middleware: ["admin"] };
+const __nuxt_page_meta$j = { layout: "admin", middleware: ["admin"] };
+const __nuxt_page_meta$i = { layout: "admin", middleware: ["staff"] };
+const __nuxt_page_meta$h = { layout: "admin", middleware: ["admin"] };
+const __nuxt_page_meta$g = { layout: "admin", middleware: ["admin"] };
+const __nuxt_page_meta$f = { layout: "admin", middleware: ["admin"] };
+const __nuxt_page_meta$e = { layout: "b2b", middleware: ["b2b", "admin"] };
+const __nuxt_page_meta$d = {
   layout: "b2b",
   middleware: ["admin"]
 };
-const __nuxt_page_meta$f = { layout: "b2b", middleware: ["b2b", "staff"] };
-const __nuxt_page_meta$e = { layout: "b2b", middleware: ["b2b", "staff"] };
-const __nuxt_page_meta$d = { layout: "b2b", middleware: ["b2b", "admin"] };
 const __nuxt_page_meta$c = { layout: "b2b", middleware: ["b2b", "staff"] };
 const __nuxt_page_meta$b = { layout: "b2b", middleware: ["b2b", "staff"] };
-const __nuxt_page_meta$a = { layout: "b2b", middleware: ["b2b", "staff"] };
-const __nuxt_page_meta$9 = { layout: "b2b", middleware: ["staff"] };
-const __nuxt_page_meta$8 = { layout: "b2b", middleware: ["staff"] };
+const __nuxt_page_meta$a = { layout: "b2b", middleware: ["b2b", "admin"] };
+const __nuxt_page_meta$9 = { layout: "b2b", middleware: ["b2b", "staff"] };
+const __nuxt_page_meta$8 = { layout: "b2b", middleware: ["b2b", "staff"] };
 const __nuxt_page_meta$7 = { layout: "b2b", middleware: ["b2b", "staff"] };
-const __nuxt_page_meta$6 = {
-  layout: "b2b",
-  middleware: ["b2b"]
+const __nuxt_page_meta$6 = { layout: "b2b", middleware: ["staff"] };
+const __nuxt_page_meta$5 = { layout: "b2b", middleware: ["staff"] };
+const __nuxt_page_meta$4 = { layout: "b2b", middleware: ["b2b", "staff"] };
+const __nuxt_page_meta$3 = {
+  layout: false
 };
-const __nuxt_page_meta$5 = { layout: "b2b", middleware: ["b2b"] };
-const __nuxt_page_meta$4 = { layout: "b2b", middleware: ["b2b"] };
-const __nuxt_page_meta$3 = { layout: "b2b" };
-const __nuxt_page_meta$2 = { layout: "b2b", middleware: ["b2b"] };
+const __nuxt_page_meta$2 = { layout: "production", middleware: ["production"] };
 const __nuxt_page_meta$1 = {
   layout: "production",
   middleware: ["production"]
@@ -638,302 +640,268 @@ const _routes = [
   {
     name: "account",
     path: "/account",
-    component: () => import('./index-Bb6whva0.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$w || {},
+    component: () => import('./index-6cHA4i7o.mjs').then((m) => m.default || m)
   },
   {
     name: "account-orders",
     path: "/account/orders",
-    component: () => import('./orders-C0x3zlvh.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$v || {},
+    component: () => import('./orders-LJZLgfnw.mjs').then((m) => m.default || m)
   },
   {
     name: "account-profile",
     path: "/account/profile",
-    meta: __nuxt_page_meta$x || {},
-    component: () => import('./profile-By_1k3IF.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$u || {},
+    component: () => import('./profile-MV5BZjO5.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-analytics",
     path: "/admin/analytics",
-    meta: __nuxt_page_meta$w || {},
-    component: () => import('./analytics-D5bhionM.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$t || {},
+    component: () => import('./analytics-BxFRLg_L.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-catalog",
     path: "/admin/catalog",
-    meta: __nuxt_page_meta$v || {},
-    component: () => import('./catalog-CK8Oj0za.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$s || {},
+    component: () => import('./catalog-gDENXxkR.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-dashboard",
     path: "/admin/dashboard",
-    meta: __nuxt_page_meta$u || {},
-    component: () => import('./dashboard-VgQ8F6Fu.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$r || {},
+    component: () => import('./dashboard-BW8xYvPc.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-db",
     path: "/admin/db",
-    meta: __nuxt_page_meta$t || {},
-    component: () => import('./db-Cm1fr-Qi.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$q || {},
+    component: () => import('./db-BfRhvbsr.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-in-work",
     path: "/admin/in-work",
-    meta: __nuxt_page_meta$s || {},
-    component: () => import('./in-work-nPbCoN1x.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$p || {},
+    component: () => import('./in-work-DJrxQrGq.mjs').then((m) => m.default || m)
   },
   {
     name: "admin",
     path: "/admin",
-    meta: __nuxt_page_meta$r || {},
-    component: () => import('./index-BqE1Btgh.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$o || {},
+    component: () => import('./index-r4JNrLPa.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-orders",
     path: "/admin/orders",
-    meta: __nuxt_page_meta$q || {},
-    component: () => import('./orders-B7dN-bAa.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$n || {},
+    component: () => import('./orders-DZSBYBvw.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-product-preview",
     path: "/admin/product-preview",
-    meta: __nuxt_page_meta$p || {},
-    component: () => import('./product-preview-BiNIMdNO.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$m || {},
+    component: () => import('./product-preview-C-agzcGO.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-production",
     path: "/admin/production",
-    meta: __nuxt_page_meta$o || {},
-    component: () => import('./production-DLV56Fuo.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$l || {},
+    component: () => import('./production-CZkp4E4s.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-promo",
     path: "/admin/promo",
-    meta: __nuxt_page_meta$n || {},
-    component: () => import('./promo-BBNXK_w9.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$k || {},
+    component: () => import('./promo-B8g_Lmhd.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-settings",
     path: "/admin/settings",
-    meta: __nuxt_page_meta$m || {},
-    component: () => import('./settings-FWgbZE7e.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$j || {},
+    component: () => import('./settings-lXl7zv8W.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-shipments",
     path: "/admin/shipments",
-    meta: __nuxt_page_meta$l || {},
-    component: () => import('./shipments-DQMBCYw-.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$i || {},
+    component: () => import('./shipments-BwaEZN47.mjs').then((m) => m.default || m)
   },
   {
     name: "admin-stores",
     path: "/admin/stores",
-    meta: __nuxt_page_meta$j || {},
-    component: () => import('./stores-CZyu13rn.mjs').then((m) => m.default || m),
+    meta: __nuxt_page_meta$g || {},
+    component: () => import('./stores-DGK0OmMG.mjs').then((m) => m.default || m),
     children: [
       {
         name: "admin-stores-id",
         path: ":id()",
-        meta: __nuxt_page_meta$k || {},
-        component: () => import('./_id_-Bqo9tNek.mjs').then((m) => m.default || m)
+        meta: __nuxt_page_meta$h || {},
+        component: () => import('./_id_-BoANHTaZ.mjs').then((m) => m.default || m)
       }
     ]
   },
   {
     name: "admin-warehouse",
     path: "/admin/warehouse",
-    meta: __nuxt_page_meta$i || {},
-    component: () => import('./warehouse-CR9QxDZE.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$f || {},
+    component: () => import('./warehouse-CBBS4I1V.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-catalog",
     path: "/b2b/admin/catalog",
-    meta: __nuxt_page_meta$h || {},
-    component: () => import('./catalog-DfXFvUfj.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$e || {},
+    component: () => import('./catalog-CR6qDoDz.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-db",
     path: "/b2b/admin/db",
-    meta: __nuxt_page_meta$g || {},
-    component: () => import('./db-Cm4BdIai.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$d || {},
+    component: () => import('./db-DqPFxBBE.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-in-work",
     path: "/b2b/admin/in-work",
-    meta: __nuxt_page_meta$f || {},
-    component: () => import('./in-work-GkaEyQka.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$c || {},
+    component: () => import('./in-work-BLHABEWT.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-orders",
     path: "/b2b/admin/orders",
-    meta: __nuxt_page_meta$e || {},
-    component: () => import('./orders-D5bEVOZf.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$b || {},
+    component: () => import('./orders-CFN2lf74.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-production",
     path: "/b2b/admin/production",
-    meta: __nuxt_page_meta$d || {},
-    component: () => import('./production-DA6JOGe7.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$a || {},
+    component: () => import('./production-DF9NA7bT.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-promo",
     path: "/b2b/admin/promo",
-    meta: __nuxt_page_meta$c || {},
-    component: () => import('./promo-DlkorySu.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$9 || {},
+    component: () => import('./promo-BQ71vwI-.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-settings",
     path: "/b2b/admin/settings",
-    meta: __nuxt_page_meta$b || {},
-    component: () => import('./settings-CmjeWhSg.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$8 || {},
+    component: () => import('./settings-BX_fMw1R.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-shipments",
     path: "/b2b/admin/shipments",
-    meta: __nuxt_page_meta$a || {},
-    component: () => import('./shipments-CVUiDaqX.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$7 || {},
+    component: () => import('./shipments-D7vQD-oU.mjs').then((m) => m.default || m)
   },
   {
     name: "b2b-admin-stores",
     path: "/b2b/admin/stores",
-    meta: __nuxt_page_meta$8 || {},
-    component: () => import('./stores-CTxDtpcU.mjs').then((m) => m.default || m),
+    meta: __nuxt_page_meta$5 || {},
+    component: () => import('./stores-D7MJV94U.mjs').then((m) => m.default || m),
     children: [
       {
         name: "b2b-admin-stores-id",
         path: ":id()",
-        meta: __nuxt_page_meta$9 || {},
-        component: () => import('./_id_-D2OCCbtZ.mjs').then((m) => m.default || m)
+        meta: __nuxt_page_meta$6 || {},
+        component: () => import('./_id_-Ck5lEiZg.mjs').then((m) => m.default || m)
       }
     ]
   },
   {
     name: "b2b-admin-warehouse",
     path: "/b2b/admin/warehouse",
-    meta: __nuxt_page_meta$7 || {},
-    component: () => import('./warehouse-3wYJ5MlS.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "b2b",
-    path: "/b2b",
-    meta: __nuxt_page_meta$6 || {},
-    component: () => import('./index-tx1YT9Nm.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "b2b-orders",
-    path: "/b2b/orders",
-    meta: __nuxt_page_meta$5 || {},
-    component: () => import('./orders-DIKg2xZk.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "b2b-quick-order",
-    path: "/b2b/quick-order",
     meta: __nuxt_page_meta$4 || {},
-    component: () => import('./quick-order-DhcfBtJj.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "b2b-register",
-    path: "/b2b/register",
-    meta: __nuxt_page_meta$3 || {},
-    component: () => import('./register-C8H3o4hG.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "b2b-settings",
-    path: "/b2b/settings",
-    meta: __nuxt_page_meta$2 || {},
-    component: () => import('./settings-CG1SWEnG.mjs').then((m) => m.default || m)
+    component: () => import('./warehouse-CskbBcKA.mjs').then((m) => m.default || m)
   },
   {
     name: "cart",
     path: "/cart",
-    component: () => import('./cart-CJPfmUVR.mjs').then((m) => m.default || m)
+    component: () => import('./cart-n08VOlmB.mjs').then((m) => m.default || m)
   },
   {
     name: "catalog-slug",
     path: "/catalog/:slug()",
-    component: () => import('./_slug_-BhFJSSrL.mjs').then((m) => m.default || m)
+    component: () => import('./_slug_-CPHCtQoV.mjs').then((m) => m.default || m)
   },
   {
     name: "catalog",
     path: "/catalog",
-    component: () => import('./index-B5Y7oTYZ.mjs').then((m) => m.default || m)
+    component: () => import('./index-CBxfQIZn.mjs').then((m) => m.default || m)
   },
   {
     name: "checkout",
     path: "/checkout",
-    component: () => import('./checkout-BHDXZnZh.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "favorites",
-    path: "/favorites",
-    component: () => import('./favorites-vXVS-3ys.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "forgot-password",
-    path: "/forgot-password",
-    component: () => import('./forgot-password-Bs1tgR-y.mjs').then((m) => m.default || m)
+    component: () => import('./checkout-BBPwEoTa.mjs').then((m) => m.default || m),
+    children: [
+      {
+        name: "checkout-id",
+        path: ":id()",
+        component: () => import('./_id_-Zt2zUeOY.mjs').then((m) => m.default || m)
+      }
+    ]
   },
   {
     name: "index",
     path: "/",
-    component: () => import('./index-CVnyjQX5.mjs').then((m) => m.default || m)
+    component: () => import('./index-BpZUN259.mjs').then((m) => m.default || m)
   },
   {
     name: "login",
     path: "/login",
-    component: () => import('./login-BhLauFWS.mjs').then((m) => m.default || m)
+    meta: __nuxt_page_meta$3 || {},
+    component: () => import('./login-STMscECK.mjs').then((m) => m.default || m)
   },
   {
     name: "manager",
     path: "/manager",
-    component: () => import('./index-DQcGPHf1.mjs').then((m) => m.default || m)
+    component: () => import('./index-BZSXNpN_.mjs').then((m) => m.default || m)
   },
   {
     name: "manager-orders",
     path: "/manager/orders",
-    component: () => import('./orders-CFLRTkZG.mjs').then((m) => m.default || m),
+    component: () => import('./orders-BZDVbkpo.mjs').then((m) => m.default || m),
     children: [
       {
         name: "manager-orders-id",
         path: ":id()",
-        component: () => import('./_id_-BYAH8viv.mjs').then((m) => m.default || m)
+        component: () => import('./_id_-BL4V1QMP.mjs').then((m) => m.default || m)
       }
     ]
   },
   {
     name: "order-id",
     path: "/order/:id()",
-    component: () => import('./_id_-uLtrjNuB.mjs').then((m) => m.default || m)
+    component: () => import('./_id_-CpKACbRs.mjs').then((m) => m.default || m)
   },
   {
     name: "product-id",
     path: "/product/:id()",
-    component: () => import('./_id_-D5dSPBnh.mjs').then((m) => m.default || m)
+    component: () => import('./_id_-C4GMrcXJ.mjs').then((m) => m.default || m)
+  },
+  {
+    name: "production-blanks",
+    path: "/production/blanks",
+    meta: __nuxt_page_meta$2 || {},
+    component: () => import('./blanks-Lfxu-qhn.mjs').then((m) => m.default || m)
   },
   {
     name: "production",
     path: "/production",
     meta: __nuxt_page_meta$1 || {},
-    component: () => import('./index-Bfiha4AY.mjs').then((m) => m.default || m)
+    component: () => import('./index-DmTlK4l7.mjs').then((m) => m.default || m)
   },
   {
     name: "production-orders-id",
     path: "/production/orders/:id()",
     meta: __nuxt_page_meta || {},
-    component: () => import('./_id_-Cop7mI7f.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "register",
-    path: "/register",
-    component: () => import('./register-DDUmV4Ly.mjs').then((m) => m.default || m)
-  },
-  {
-    name: "reset-password",
-    path: "/reset-password",
-    component: () => import('./reset-password-CDfVgnNf.mjs').then((m) => m.default || m)
+    component: () => import('./_id_-BkScRwtU.mjs').then((m) => m.default || m)
   },
   {
     name: "search",
     path: "/search",
-    component: () => import('./search-BNzivysw.mjs').then((m) => m.default || m)
+    component: () => import('./search-B0lbh_mE.mjs').then((m) => m.default || m)
   }
 ];
 const _wrapIf = (component, props, slots) => {
@@ -1048,226 +1016,94 @@ const validate = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
     }
   });
 });
-const manifest_45route_45rule = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
-  {
-    return;
-  }
-});
-const globalMiddleware = [
-  validate,
-  manifest_45route_45rule
-];
-const namedMiddleware = {
-  admin: () => import('./admin-Bt0CaJ_S.mjs'),
-  auth: () => import('./auth-C9domR2F.mjs'),
-  b2b: () => import('./b2b-Cz_0tZNI.mjs'),
-  production: () => import('./production-DVYpooC-.mjs'),
-  staff: () => import('./staff-Bzsr4f0Z.mjs')
+function useRequestEvent(nuxtApp = useNuxtApp()) {
+  var _a;
+  return (_a = nuxtApp.ssrContext) == null ? void 0 : _a.event;
+}
+const CookieDefaults = {
+  path: "/",
+  watch: true,
+  decode: (val) => destr(decodeURIComponent(val)),
+  encode: (val) => encodeURIComponent(typeof val === "string" ? val : JSON.stringify(val))
 };
-const plugin$1 = /* @__PURE__ */ defineNuxtPlugin({
-  name: "nuxt:router",
-  enforce: "pre",
-  async setup(nuxtApp) {
-    var _a, _b, _c;
-    let __temp, __restore;
-    let routerBase = (/* @__PURE__ */ useRuntimeConfig()).app.baseURL;
-    if (routerOptions.hashMode && !routerBase.includes("#")) {
-      routerBase += "#";
-    }
-    const history = ((_a = routerOptions.history) == null ? void 0 : _a.call(routerOptions, routerBase)) ?? createMemoryHistory(routerBase);
-    const routes = routerOptions.routes ? ([__temp, __restore] = executeAsync(() => routerOptions.routes(_routes)), __temp = await __temp, __restore(), __temp) ?? _routes : _routes;
-    let startPosition;
-    const router = createRouter({
-      ...routerOptions,
-      scrollBehavior: (to, from, savedPosition) => {
-        if (from === START_LOCATION) {
-          startPosition = savedPosition;
-          return;
-        }
-        if (routerOptions.scrollBehavior) {
-          router.options.scrollBehavior = routerOptions.scrollBehavior;
-          if ("scrollRestoration" in (void 0).history) {
-            const unsub = router.beforeEach(() => {
-              unsub();
-              (void 0).history.scrollRestoration = "manual";
-            });
-          }
-          return routerOptions.scrollBehavior(to, START_LOCATION, startPosition || savedPosition);
-        }
-      },
-      history,
-      routes
-    });
-    nuxtApp.vueApp.use(router);
-    const previousRoute = shallowRef(router.currentRoute.value);
-    router.afterEach((_to, from) => {
-      previousRoute.value = from;
-    });
-    Object.defineProperty(nuxtApp.vueApp.config.globalProperties, "previousRoute", {
-      get: () => previousRoute.value
-    });
-    const initialURL = nuxtApp.ssrContext.url;
-    const _route = shallowRef(router.currentRoute.value);
-    const syncCurrentRoute = () => {
-      _route.value = router.currentRoute.value;
-    };
-    nuxtApp.hook("page:finish", syncCurrentRoute);
-    router.afterEach((to, from) => {
-      var _a2, _b2, _c2, _d;
-      if (((_b2 = (_a2 = to.matched[0]) == null ? void 0 : _a2.components) == null ? void 0 : _b2.default) === ((_d = (_c2 = from.matched[0]) == null ? void 0 : _c2.components) == null ? void 0 : _d.default)) {
-        syncCurrentRoute();
-      }
-    });
-    const route = {};
-    for (const key in _route.value) {
-      Object.defineProperty(route, key, {
-        get: () => _route.value[key]
-      });
-    }
-    nuxtApp._route = shallowReactive(route);
-    nuxtApp._middleware = nuxtApp._middleware || {
-      global: [],
-      named: {}
-    };
-    useError();
-    if (!((_b = nuxtApp.ssrContext) == null ? void 0 : _b.islandContext)) {
-      router.afterEach(async (to, _from, failure) => {
-        delete nuxtApp._processingMiddleware;
-        if (failure) {
-          await nuxtApp.callHook("page:loading:end");
-        }
-        if ((failure == null ? void 0 : failure.type) === 4) {
-          return;
-        }
-        if (to.matched.length === 0) {
-          await nuxtApp.runWithContext(() => showError(createError$1({
-            statusCode: 404,
-            fatal: false,
-            statusMessage: `Page not found: ${to.fullPath}`,
-            data: {
-              path: to.fullPath
-            }
-          })));
-        } else if (to.redirectedFrom && to.fullPath !== initialURL) {
-          await nuxtApp.runWithContext(() => navigateTo(to.fullPath || "/"));
-        }
-      });
-    }
-    try {
-      if (true) {
-        ;
-        [__temp, __restore] = executeAsync(() => router.push(initialURL)), await __temp, __restore();
-        ;
-      }
-      ;
-      [__temp, __restore] = executeAsync(() => router.isReady()), await __temp, __restore();
-      ;
-    } catch (error2) {
-      [__temp, __restore] = executeAsync(() => nuxtApp.runWithContext(() => showError(error2))), await __temp, __restore();
-    }
-    const resolvedInitialRoute = router.currentRoute.value;
-    syncCurrentRoute();
-    if ((_c = nuxtApp.ssrContext) == null ? void 0 : _c.islandContext) {
-      return { provide: { router } };
-    }
-    const initialLayout = nuxtApp.payload.state._layout;
-    router.beforeEach(async (to, from) => {
-      var _a2, _b2;
-      await nuxtApp.callHook("page:loading:start");
-      to.meta = reactive(to.meta);
-      if (nuxtApp.isHydrating && initialLayout && !isReadonly(to.meta.layout)) {
-        to.meta.layout = initialLayout;
-      }
-      nuxtApp._processingMiddleware = true;
-      if (!((_a2 = nuxtApp.ssrContext) == null ? void 0 : _a2.islandContext)) {
-        const middlewareEntries = /* @__PURE__ */ new Set([...globalMiddleware, ...nuxtApp._middleware.global]);
-        for (const component of to.matched) {
-          const componentMiddleware = component.meta.middleware;
-          if (!componentMiddleware) {
-            continue;
-          }
-          for (const entry2 of toArray(componentMiddleware)) {
-            middlewareEntries.add(entry2);
-          }
-        }
-        {
-          const routeRules = await nuxtApp.runWithContext(() => getRouteRules(to.path));
-          if (routeRules.appMiddleware) {
-            for (const key in routeRules.appMiddleware) {
-              if (routeRules.appMiddleware[key]) {
-                middlewareEntries.add(key);
-              } else {
-                middlewareEntries.delete(key);
-              }
-            }
-          }
-        }
-        for (const entry2 of middlewareEntries) {
-          const middleware = typeof entry2 === "string" ? nuxtApp._middleware.named[entry2] || await ((_b2 = namedMiddleware[entry2]) == null ? void 0 : _b2.call(namedMiddleware).then((r) => r.default || r)) : entry2;
-          if (!middleware) {
-            throw new Error(`Unknown route middleware: '${entry2}'.`);
-          }
-          const result = await nuxtApp.runWithContext(() => middleware(to, from));
-          {
-            if (result === false || result instanceof Error) {
-              const error2 = result || createError$1({
-                statusCode: 404,
-                statusMessage: `Page Not Found: ${initialURL}`
-              });
-              await nuxtApp.runWithContext(() => showError(error2));
-              return false;
-            }
-          }
-          if (result === true) {
-            continue;
-          }
-          if (result || result === false) {
-            return result;
-          }
-        }
-      }
-    });
-    router.onError(async () => {
-      delete nuxtApp._processingMiddleware;
-      await nuxtApp.callHook("page:loading:end");
-    });
-    nuxtApp.hooks.hookOnce("app:created", async () => {
-      try {
-        if ("name" in resolvedInitialRoute) {
-          resolvedInitialRoute.name = void 0;
-        }
-        await router.replace({
-          ...resolvedInitialRoute,
-          force: true
-        });
-        router.options.scrollBehavior = routerOptions.scrollBehavior;
-      } catch (error2) {
-        await nuxtApp.runWithContext(() => showError(error2));
-      }
-    });
-    return { provide: { router } };
+function useCookie(name, _opts) {
+  var _a;
+  const opts = { ...CookieDefaults, ..._opts };
+  opts.filter ?? (opts.filter = (key) => key === name);
+  const cookies = readRawCookies(opts) || {};
+  let delay;
+  if (opts.maxAge !== void 0) {
+    delay = opts.maxAge * 1e3;
+  } else if (opts.expires) {
+    delay = opts.expires.getTime() - Date.now();
   }
-});
+  const hasExpired = delay !== void 0 && delay <= 0;
+  const cookieValue = klona(hasExpired ? void 0 : cookies[name] ?? ((_a = opts.default) == null ? void 0 : _a.call(opts)));
+  const cookie = ref(cookieValue);
+  {
+    const nuxtApp = useNuxtApp();
+    const writeFinalCookieValue = () => {
+      if (opts.readonly || isEqual(cookie.value, cookies[name])) {
+        return;
+      }
+      nuxtApp._cookies || (nuxtApp._cookies = {});
+      if (name in nuxtApp._cookies) {
+        if (isEqual(cookie.value, nuxtApp._cookies[name])) {
+          return;
+        }
+      }
+      nuxtApp._cookies[name] = cookie.value;
+      writeServerCookie(useRequestEvent(nuxtApp), name, cookie.value, opts);
+    };
+    const unhook = nuxtApp.hooks.hookOnce("app:rendered", writeFinalCookieValue);
+    nuxtApp.hooks.hookOnce("app:error", () => {
+      unhook();
+      return writeFinalCookieValue();
+    });
+  }
+  return cookie;
+}
+function readRawCookies(opts = {}) {
+  {
+    return parse(getRequestHeader(useRequestEvent(), "cookie") || "", opts);
+  }
+}
+function writeServerCookie(event, name, value, opts = {}) {
+  if (event) {
+    if (value !== null && value !== void 0) {
+      return setCookie(event, name, value, opts);
+    }
+    if (getCookie(event, name) !== void 0) {
+      return deleteCookie(event, name, opts);
+    }
+  }
+}
 function definePayloadReducer(name, reduce) {
   {
     useNuxtApp().ssrContext._payloadReducers[name] = reduce;
   }
 }
-const reducers = {
-  NuxtError: (data) => isNuxtError(data) && data.toJSON(),
-  EmptyShallowRef: (data) => isRef(data) && isShallow(data) && !data.value && (typeof data.value === "bigint" ? "0n" : JSON.stringify(data.value) || "_"),
-  EmptyRef: (data) => isRef(data) && !data.value && (typeof data.value === "bigint" ? "0n" : JSON.stringify(data.value) || "_"),
-  ShallowRef: (data) => isRef(data) && isShallow(data) && data.value,
-  ShallowReactive: (data) => isReactive(data) && isShallow(data) && toRaw(data),
-  Ref: (data) => isRef(data) && data.value,
-  Reactive: (data) => isReactive(data) && toRaw(data)
-};
-const revive_payload_server_eJ33V7gbc6 = /* @__PURE__ */ defineNuxtPlugin({
-  name: "nuxt:revive-payload:server",
-  setup() {
-    for (const reducer in reducers) {
-      definePayloadReducer(reducer, reducers[reducer]);
-    }
+const clientOnlySymbol = Symbol.for("nuxt:client-only");
+const __nuxt_component_2 = defineComponent({
+  name: "ClientOnly",
+  inheritAttrs: false,
+  props: ["fallback", "placeholder", "placeholderTag", "fallbackTag"],
+  setup(_, { slots, attrs }) {
+    const mounted = ref(false);
+    provide(clientOnlySymbol, true);
+    return (props) => {
+      var _a;
+      if (mounted.value) {
+        return (_a = slots.default) == null ? void 0 : _a.call(slots);
+      }
+      const slot = slots.fallback || slots.placeholder;
+      if (slot) {
+        return slot();
+      }
+      const fallbackStr = props.fallback || props.placeholder || "";
+      const fallbackTag = props.fallbackTag || props.placeholderTag || "span";
+      return createElementBlock(fallbackTag, attrs, fallbackStr);
+    };
   }
 });
 /*!
@@ -1620,27 +1456,396 @@ function defineStore(idOrOptions, setup, setupOptions) {
   useStore.$id = id;
   return useStore;
 }
-const clientOnlySymbol = Symbol.for("nuxt:client-only");
-const __nuxt_component_2 = defineComponent({
-  name: "ClientOnly",
-  inheritAttrs: false,
-  props: ["fallback", "placeholder", "placeholderTag", "fallbackTag"],
-  setup(_, { slots, attrs }) {
-    const mounted = ref(false);
-    provide(clientOnlySymbol, true);
-    return (props) => {
+const TOKEN_COOKIE_KEY = "dvsouvenir_auth_token";
+function getErrorCode$1(error) {
+  var _a, _b;
+  return Number(
+    (error == null ? void 0 : error.status) || (error == null ? void 0 : error.statusCode) || ((_a = error == null ? void 0 : error.response) == null ? void 0 : _a.status) || ((_b = error == null ? void 0 : error.data) == null ? void 0 : _b.statusCode) || 0
+  );
+}
+const useAuthStore = /* @__PURE__ */ defineStore("auth", {
+  state: () => ({
+    user: null,
+    accessToken: null,
+    initialized: false,
+    storeContext: null
+  }),
+  getters: {
+    isAuthenticated: (state) => !!state.accessToken
+  },
+  actions: {
+    initFromStorage() {
+      this.bootstrap();
+    },
+    bootstrap() {
+      if (this.initialized) return;
+      const tokenCookie = useCookie(TOKEN_COOKIE_KEY, {
+        sameSite: "lax",
+        secure: false
+      });
+      let restoredToken = tokenCookie.value ?? null;
+      let restoredUser = null;
+      this.accessToken = restoredToken;
+      this.user = restoredUser;
+      if (this.accessToken) {
+        tokenCookie.value = this.accessToken;
+      }
+      this.initialized = true;
+    },
+    persist() {
+      const tokenCookie = useCookie(TOKEN_COOKIE_KEY, {
+        sameSite: "lax",
+        secure: false
+      });
+      if (!this.accessToken) {
+        tokenCookie.value = null;
+        return;
+      }
+      tokenCookie.value = this.accessToken;
+    },
+    setSession(payload) {
+      this.user = payload.user;
+      this.accessToken = payload.accessToken;
+      this.persist();
+    },
+    clearSession() {
+      this.user = null;
+      this.accessToken = null;
+      this.storeContext = null;
+      this.persist();
+    },
+    async login(email, password) {
+      const config = /* @__PURE__ */ useRuntimeConfig();
+      const apiBaseUrl = config.apiBaseUrl;
+      const { accessToken, user } = await $fetch("/api/auth/login", {
+        method: "POST",
+        baseURL: apiBaseUrl,
+        body: { email, password }
+      });
+      this.setSession({ accessToken, user });
+      if ((user == null ? void 0 : user.role) === "store") {
+        try {
+          await this.fetchStoreContext();
+        } catch {
+        }
+      }
+    },
+    async register(name, email, password) {
+      const config = /* @__PURE__ */ useRuntimeConfig();
+      const apiBaseUrl = config.apiBaseUrl;
+      const { accessToken, user } = await $fetch("/api/auth/register", {
+        method: "POST",
+        baseURL: apiBaseUrl,
+        body: { name, email, password }
+      });
+      this.setSession({ accessToken, user });
+    },
+    async fetchMe() {
       var _a;
-      if (mounted.value) {
-        return (_a = slots.default) == null ? void 0 : _a.call(slots);
+      if (!this.accessToken) return;
+      const config = /* @__PURE__ */ useRuntimeConfig();
+      const apiBaseUrl = config.apiBaseUrl;
+      const { user } = await $fetch("/api/auth/me", {
+        baseURL: apiBaseUrl,
+        headers: {
+          Authorization: `Bearer ${this.accessToken}`
+        }
+      });
+      this.user = user;
+      if (((_a = this.user) == null ? void 0 : _a.role) === "store") {
+        try {
+          await this.fetchStoreContext();
+        } catch {
+        }
+      } else {
+        this.storeContext = null;
       }
-      const slot = slots.fallback || slots.placeholder;
-      if (slot) {
-        return slot();
+      this.persist();
+    },
+    async ensureUser(options) {
+      this.bootstrap();
+      if (!this.accessToken) {
+        return false;
       }
-      const fallbackStr = props.fallback || props.placeholder || "";
-      const fallbackTag = props.fallbackTag || props.placeholderTag || "span";
-      return createElementBlock(fallbackTag, attrs, fallbackStr);
+      if (!(options == null ? void 0 : options.force) && this.user) {
+        return true;
+      }
+      try {
+        await this.fetchMe();
+        return !!this.user;
+      } catch (error) {
+        const code = getErrorCode$1(error);
+        if (code === 401) {
+          this.clearSession();
+        }
+        throw error;
+      }
+    },
+    async fetchStoreContext() {
+      var _a, _b, _c;
+      if (!this.accessToken) return;
+      const config = /* @__PURE__ */ useRuntimeConfig();
+      const apiBaseUrl = config.apiBaseUrl;
+      const data = await $fetch("/api/b2b/me", {
+        baseURL: apiBaseUrl,
+        headers: {
+          Authorization: `Bearer ${this.accessToken}`
+        }
+      });
+      const discountPercent = Number(((_a = data == null ? void 0 : data.storeProfile) == null ? void 0 : _a.discountPercent) ?? 0);
+      const status = ((_b = data == null ? void 0 : data.storeProfile) == null ? void 0 : _b.status) || "lead";
+      const moderationNote = ((_c = data == null ? void 0 : data.storeProfile) == null ? void 0 : _c.moderationNote) || null;
+      this.storeContext = { discountPercent, status, moderationNote };
+    },
+    logout() {
+      this.clearSession();
+    }
+  }
+});
+function getErrorCode(error) {
+  var _a, _b;
+  return Number(
+    (error == null ? void 0 : error.status) || (error == null ? void 0 : error.statusCode) || ((_a = error == null ? void 0 : error.response) == null ? void 0 : _a.status) || ((_b = error == null ? void 0 : error.data) == null ? void 0 : _b.statusCode) || 0
+  );
+}
+const auth_45global = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
+  let __temp, __restore;
+  if (to.path === "/login") return;
+  const authStore = useAuthStore();
+  authStore.bootstrap();
+  if (!authStore.accessToken) {
+    return;
+  }
+  if (!authStore.user) {
+    try {
+      ;
+      [__temp, __restore] = executeAsync(() => authStore.ensureUser()), await __temp, __restore();
+      ;
+    } catch (error) {
+      const code = getErrorCode(error);
+      if (code === 401) {
+        return navigateTo("/login");
+      }
+    }
+  }
+});
+const manifest_45route_45rule = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
+  {
+    return;
+  }
+});
+const globalMiddleware = [
+  validate,
+  auth_45global,
+  manifest_45route_45rule
+];
+const namedMiddleware = {
+  admin: () => import('./admin-CtlvE_Lk.mjs'),
+  auth: () => import('./auth-QxvsKszn.mjs'),
+  b2b: () => import('./b2b-DEYCRFNz.mjs'),
+  "entry-redirect": () => import('./entry-redirect-Bqlj-gXf.mjs'),
+  production: () => import('./production-CX9fFdyE.mjs'),
+  staff: () => import('./staff-iSvzPGfa.mjs')
+};
+const plugin$1 = /* @__PURE__ */ defineNuxtPlugin({
+  name: "nuxt:router",
+  enforce: "pre",
+  async setup(nuxtApp) {
+    var _a, _b, _c;
+    let __temp, __restore;
+    let routerBase = (/* @__PURE__ */ useRuntimeConfig()).app.baseURL;
+    if (routerOptions.hashMode && !routerBase.includes("#")) {
+      routerBase += "#";
+    }
+    const history = ((_a = routerOptions.history) == null ? void 0 : _a.call(routerOptions, routerBase)) ?? createMemoryHistory(routerBase);
+    const routes = routerOptions.routes ? ([__temp, __restore] = executeAsync(() => routerOptions.routes(_routes)), __temp = await __temp, __restore(), __temp) ?? _routes : _routes;
+    let startPosition;
+    const router = createRouter({
+      ...routerOptions,
+      scrollBehavior: (to, from, savedPosition) => {
+        if (from === START_LOCATION) {
+          startPosition = savedPosition;
+          return;
+        }
+        if (routerOptions.scrollBehavior) {
+          router.options.scrollBehavior = routerOptions.scrollBehavior;
+          if ("scrollRestoration" in (void 0).history) {
+            const unsub = router.beforeEach(() => {
+              unsub();
+              (void 0).history.scrollRestoration = "manual";
+            });
+          }
+          return routerOptions.scrollBehavior(to, START_LOCATION, startPosition || savedPosition);
+        }
+      },
+      history,
+      routes
+    });
+    nuxtApp.vueApp.use(router);
+    const previousRoute = shallowRef(router.currentRoute.value);
+    router.afterEach((_to, from) => {
+      previousRoute.value = from;
+    });
+    Object.defineProperty(nuxtApp.vueApp.config.globalProperties, "previousRoute", {
+      get: () => previousRoute.value
+    });
+    const initialURL = nuxtApp.ssrContext.url;
+    const _route = shallowRef(router.currentRoute.value);
+    const syncCurrentRoute = () => {
+      _route.value = router.currentRoute.value;
     };
+    nuxtApp.hook("page:finish", syncCurrentRoute);
+    router.afterEach((to, from) => {
+      var _a2, _b2, _c2, _d;
+      if (((_b2 = (_a2 = to.matched[0]) == null ? void 0 : _a2.components) == null ? void 0 : _b2.default) === ((_d = (_c2 = from.matched[0]) == null ? void 0 : _c2.components) == null ? void 0 : _d.default)) {
+        syncCurrentRoute();
+      }
+    });
+    const route = {};
+    for (const key in _route.value) {
+      Object.defineProperty(route, key, {
+        get: () => _route.value[key]
+      });
+    }
+    nuxtApp._route = shallowReactive(route);
+    nuxtApp._middleware = nuxtApp._middleware || {
+      global: [],
+      named: {}
+    };
+    useError();
+    if (!((_b = nuxtApp.ssrContext) == null ? void 0 : _b.islandContext)) {
+      router.afterEach(async (to, _from, failure) => {
+        delete nuxtApp._processingMiddleware;
+        if (failure) {
+          await nuxtApp.callHook("page:loading:end");
+        }
+        if ((failure == null ? void 0 : failure.type) === 4) {
+          return;
+        }
+        if (to.matched.length === 0) {
+          await nuxtApp.runWithContext(() => showError(createError$1({
+            statusCode: 404,
+            fatal: false,
+            statusMessage: `Page not found: ${to.fullPath}`,
+            data: {
+              path: to.fullPath
+            }
+          })));
+        } else if (to.redirectedFrom && to.fullPath !== initialURL) {
+          await nuxtApp.runWithContext(() => navigateTo(to.fullPath || "/"));
+        }
+      });
+    }
+    try {
+      if (true) {
+        ;
+        [__temp, __restore] = executeAsync(() => router.push(initialURL)), await __temp, __restore();
+        ;
+      }
+      ;
+      [__temp, __restore] = executeAsync(() => router.isReady()), await __temp, __restore();
+      ;
+    } catch (error2) {
+      [__temp, __restore] = executeAsync(() => nuxtApp.runWithContext(() => showError(error2))), await __temp, __restore();
+    }
+    const resolvedInitialRoute = router.currentRoute.value;
+    syncCurrentRoute();
+    if ((_c = nuxtApp.ssrContext) == null ? void 0 : _c.islandContext) {
+      return { provide: { router } };
+    }
+    const initialLayout = nuxtApp.payload.state._layout;
+    router.beforeEach(async (to, from) => {
+      var _a2, _b2;
+      await nuxtApp.callHook("page:loading:start");
+      to.meta = reactive(to.meta);
+      if (nuxtApp.isHydrating && initialLayout && !isReadonly(to.meta.layout)) {
+        to.meta.layout = initialLayout;
+      }
+      nuxtApp._processingMiddleware = true;
+      if (!((_a2 = nuxtApp.ssrContext) == null ? void 0 : _a2.islandContext)) {
+        const middlewareEntries = /* @__PURE__ */ new Set([...globalMiddleware, ...nuxtApp._middleware.global]);
+        for (const component of to.matched) {
+          const componentMiddleware = component.meta.middleware;
+          if (!componentMiddleware) {
+            continue;
+          }
+          for (const entry2 of toArray(componentMiddleware)) {
+            middlewareEntries.add(entry2);
+          }
+        }
+        {
+          const routeRules = await nuxtApp.runWithContext(() => getRouteRules(to.path));
+          if (routeRules.appMiddleware) {
+            for (const key in routeRules.appMiddleware) {
+              if (routeRules.appMiddleware[key]) {
+                middlewareEntries.add(key);
+              } else {
+                middlewareEntries.delete(key);
+              }
+            }
+          }
+        }
+        for (const entry2 of middlewareEntries) {
+          const middleware = typeof entry2 === "string" ? nuxtApp._middleware.named[entry2] || await ((_b2 = namedMiddleware[entry2]) == null ? void 0 : _b2.call(namedMiddleware).then((r) => r.default || r)) : entry2;
+          if (!middleware) {
+            throw new Error(`Unknown route middleware: '${entry2}'.`);
+          }
+          const result = await nuxtApp.runWithContext(() => middleware(to, from));
+          {
+            if (result === false || result instanceof Error) {
+              const error2 = result || createError$1({
+                statusCode: 404,
+                statusMessage: `Page Not Found: ${initialURL}`
+              });
+              await nuxtApp.runWithContext(() => showError(error2));
+              return false;
+            }
+          }
+          if (result === true) {
+            continue;
+          }
+          if (result || result === false) {
+            return result;
+          }
+        }
+      }
+    });
+    router.onError(async () => {
+      delete nuxtApp._processingMiddleware;
+      await nuxtApp.callHook("page:loading:end");
+    });
+    nuxtApp.hooks.hookOnce("app:created", async () => {
+      try {
+        if ("name" in resolvedInitialRoute) {
+          resolvedInitialRoute.name = void 0;
+        }
+        await router.replace({
+          ...resolvedInitialRoute,
+          force: true
+        });
+        router.options.scrollBehavior = routerOptions.scrollBehavior;
+      } catch (error2) {
+        await nuxtApp.runWithContext(() => showError(error2));
+      }
+    });
+    return { provide: { router } };
+  }
+});
+const reducers = {
+  NuxtError: (data) => isNuxtError(data) && data.toJSON(),
+  EmptyShallowRef: (data) => isRef(data) && isShallow(data) && !data.value && (typeof data.value === "bigint" ? "0n" : JSON.stringify(data.value) || "_"),
+  EmptyRef: (data) => isRef(data) && !data.value && (typeof data.value === "bigint" ? "0n" : JSON.stringify(data.value) || "_"),
+  ShallowRef: (data) => isRef(data) && isShallow(data) && data.value,
+  ShallowReactive: (data) => isReactive(data) && isShallow(data) && toRaw(data),
+  Ref: (data) => isRef(data) && data.value,
+  Reactive: (data) => isReactive(data) && toRaw(data)
+};
+const revive_payload_server_eJ33V7gbc6 = /* @__PURE__ */ defineNuxtPlugin({
+  name: "nuxt:revive-payload:server",
+  setup() {
+    for (const reducer in reducers) {
+      definePayloadReducer(reducer, reducers[reducer]);
+    }
   }
 });
 const plugin = /* @__PURE__ */ defineNuxtPlugin({
@@ -1684,10 +1889,10 @@ const plugins = [
   pwa_icons_plugin_LnrhIJeMG7
 ];
 const layouts = {
-  admin: () => import('./admin-BBfKSStl.mjs').then((m) => m.default || m),
-  b2b: () => import('./b2b-DnPJ6Fy8.mjs').then((m) => m.default || m),
-  default: () => import('./default-CpewCEqc.mjs').then((m) => m.default || m),
-  production: () => import('./production-C4-BKJ-I.mjs').then((m) => m.default || m)
+  admin: () => import('./admin-D7ngOR4_.mjs').then((m) => m.default || m),
+  b2b: () => import('./b2b-hKv1K5qj.mjs').then((m) => m.default || m),
+  default: () => import('./default-CICV_0US.mjs').then((m) => m.default || m),
+  production: () => import('./production-DMW5Q27L.mjs').then((m) => m.default || m)
 };
 const LayoutLoader = defineComponent({
   name: "LayoutLoader",
@@ -1943,10 +2148,28 @@ function _sfc_ssrRender(_ctx, _push, _parent, _attrs) {
   _push(ssrRenderComponent(_component_NuxtLayout, _attrs, {
     default: withCtx((_, _push2, _parent2, _scopeId) => {
       if (_push2) {
-        _push2(ssrRenderComponent(_component_NuxtPage, null, null, _parent2, _scopeId));
+        ssrRenderSuspense(_push2, {
+          default: () => {
+            _push2(ssrRenderComponent(_component_NuxtPage, null, null, _parent2, _scopeId));
+          },
+          fallback: () => {
+            _push2(`<div class="flex items-center justify-center min-h-screen"${_scopeId}><span class="text-lg text-gray-400 animate-pulse"${_scopeId}>Загрузка...</span></div>`);
+          },
+          _: 1
+        });
       } else {
         return [
-          createVNode(_component_NuxtPage)
+          (openBlock(), createBlock(Suspense, null, {
+            default: withCtx(() => [
+              createVNode(_component_NuxtPage)
+            ]),
+            fallback: withCtx(() => [
+              createVNode("div", { class: "flex items-center justify-center min-h-screen" }, [
+                createVNode("span", { class: "text-lg text-gray-400 animate-pulse" }, "Загрузка...")
+              ])
+            ]),
+            _: 1
+          }))
         ];
       }
     }),
@@ -2183,5 +2406,5 @@ let entry;
 }
 const entry_default = (ssrContext) => entry(ssrContext);
 
-export { _sfc_main$2 as _, _export_sfc as a, useRoute as b, useRouter as c, useNuxtApp as d, entry_default as default, nuxtLinkDefaults as e, defineStore as f, resolveUnrefHeadInput as g, asyncDataDefaults as h, injectHead as i, createError as j, __nuxt_component_2 as k, defineNuxtRouteMiddleware as l, executeAsync as m, navigateTo as n, __nuxt_component_1 as o, resolveRouteObject as r, useRuntimeConfig as u };
+export { _sfc_main$2 as _, useRuntimeConfig as a, _export_sfc as b, useRoute as c, useRouter as d, entry_default as default, useNuxtApp as e, nuxtLinkDefaults as f, resolveUnrefHeadInput as g, asyncDataDefaults as h, injectHead as i, createError as j, defineStore as k, __nuxt_component_2 as l, defineNuxtRouteMiddleware as m, navigateTo as n, executeAsync as o, __nuxt_component_1 as p, resolveRouteObject as r, useAuthStore as u };
 //# sourceMappingURL=server.mjs.map

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '~/stores/auth'
 import { useToast } from '~/composables/useToast'
+import { resolveMediaUrl } from '~/utils/media-url'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
@@ -1068,11 +1069,7 @@ async function setProductActive(p: any, isActive: boolean) {
 }
 
 function imageUrl(url: string) {
-  if (!url) return ''
-  // абсолютный превью-URL
-  if (url.startsWith('http')) return url
-  const normalized = url.startsWith('/') ? url : `/${url}`
-  return `${apiBaseUrl}${normalized}`
+  return resolveMediaUrl(url, String(apiBaseUrl || ''))
 }
 
 function productThumb(p: any): string {

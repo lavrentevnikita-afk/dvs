@@ -7,3 +7,5 @@ logs/
 frontend/.nuxt/
 frontend/.output/
 backend/uploads/
+deploy/env/*.env
+deploy/backups/

@@ -182,6 +182,7 @@ npm run build
 
 - Технические документы находятся в папке `docs/`.
 - Начать обзор Архитектуры и быстрый вход — [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md).
+- Production запуск и операционная обвязка — [docs/PRODUCTION_RUNBOOK.md](docs/PRODUCTION_RUNBOOK.md).
 
 ---
 
