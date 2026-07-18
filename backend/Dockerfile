@@ -18,4 +18,4 @@ COPY --from=build /app/dist ./dist
 RUN mkdir -p uploads logs && chown -R node:node uploads logs
 EXPOSE 4000
 USER node
-CMD ["node", "dist/main.js"]
+CMD ["node", "dist/src/main.js"]
