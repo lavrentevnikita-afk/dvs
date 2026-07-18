@@ -58,8 +58,8 @@ archived!: boolean
 @Column({ type: 'timestamp with time zone', default: () => 'CURRENT_TIMESTAMP' })
   createdAt!: Date
 
-  @ManyToOne(() => Category, (category) => category.products, { eager: true })
-  category!: Category
+  @ManyToOne(() => Category, (category) => category.products, { eager: true, nullable: true })
+  category: Category | null = null
 
   @OneToMany(() => ProductImage, (image) => image.product, { cascade: true, eager: true })
   images!: ProductImage[]

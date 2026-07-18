@@ -16,7 +16,11 @@ const active = ref(0)
 const isOpen = ref(false)
 const zoomed = ref(false)
 
-const list = computed(() => (Array.isArray(props.images) ? props.images : []).map((i) => ({ ...i, url: normalize(String(i.url || '')) })))
+const list = computed(() => {
+  const src = Array.isArray(props.images) ? [...props.images] : []
+  src.sort((a: any, b: any) => (Number(a?.sortOrder) || 0) - (Number(b?.sortOrder) || 0) || Number(a?.id || 0) - Number(b?.id || 0))
+  return src.map((i) => ({ ...i, url: normalize(String(i.url || '')) }))
+})
 
 const mainUrl = computed(() => {
   if (!list.value.length) return null

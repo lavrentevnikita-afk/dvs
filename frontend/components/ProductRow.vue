@@ -2,7 +2,7 @@
 // Backward-compatible wrapper: keep old <ProductRow> usage,
 // but render the unified ProductCard in "list" view.
 
-const props = defineProps<{
+defineProps<{
   product: any
   mode?: 'retail' | 'b2b'
   prefetch?: boolean

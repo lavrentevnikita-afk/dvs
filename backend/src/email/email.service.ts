@@ -1,6 +1,9 @@
 import { Injectable, Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import { MailerService } from '@nestjs-modules/mailer'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import Handlebars from 'handlebars'
+import nodemailer, { Transporter } from 'nodemailer'
 import { User } from '../users/user.entity'
 import { Order } from '../orders/order.entity'
 
@@ -8,12 +11,38 @@ import { Order } from '../orders/order.entity'
 export class EmailService {
   private readonly logger = new Logger(EmailService.name)
   private readonly frontendUrl: string
+  private readonly from: string
+  private readonly transporter: Transporter
 
-  constructor(
-    private readonly mailerService: MailerService,
-    private readonly configService: ConfigService,
-  ) {
-    this.frontendUrl = this.configService.get<string>('FRONTEND_URL') || 'http://localhost:3000'
+  constructor(config: ConfigService) {
+    this.frontendUrl = config.get<string>('FRONTEND_URL') || 'http://localhost:3000'
+    this.from = config.get<string>('SMTP_FROM') || '"Suvlavka" <noreply@suvlavka.com>'
+    const port = Number(config.get<string>('SMTP_PORT') || 587)
+    this.transporter = nodemailer.createTransport({
+      host: config.get<string>('SMTP_HOST') || 'smtp.gmail.com',
+      port,
+      secure: port === 465,
+      auth: {
+        user: config.get<string>('SMTP_USER'),
+        pass: config.get<string>('SMTP_PASSWORD'),
+      },
+    })
+  }
+
+  private async sendTemplate(options: {
+    to: string
+    subject: string
+    template: string
+    context: Record<string, unknown>
+  }): Promise<void> {
+    const source = await readFile(join(__dirname, 'templates', `${options.template}.hbs`), 'utf8')
+    const html = Handlebars.compile(source, { strict: true })(options.context)
+    await this.transporter.sendMail({
+      from: this.from,
+      to: options.to,
+      subject: options.subject,
+      html,
+    })
   }
 
   /**
@@ -21,7 +50,7 @@ export class EmailService {
    */
   async sendWelcome(user: User): Promise<void> {
     try {
-      await this.mailerService.sendMail({
+      await this.sendTemplate({
         to: user.email,
         subject: 'Добро пожаловать в Suvlavka!',
         template: 'welcome',
@@ -55,7 +84,7 @@ export class EmailService {
         }),
       }))
 
-      await this.mailerService.sendMail({
+      await this.sendTemplate({
         to: order.email,
         subject: `Заказ #${order.id} успешно создан`,
         template: 'order-created',
@@ -91,7 +120,7 @@ export class EmailService {
         cancelled: 'Отменен',
       }
 
-      await this.mailerService.sendMail({
+      await this.sendTemplate({
         to: order.email,
         subject: `Заказ #${order.id}: статус изменен`,
         template: 'order-status-changed',
@@ -116,7 +145,7 @@ export class EmailService {
     try {
       const resetLink = `${process.env.FRONTEND_URL || 'http://localhost:3000'}/reset-password?token=${token}`
 
-      await this.mailerService.sendMail({
+      await this.sendTemplate({
         to: email,
         subject: 'Восстановление пароля',
         template: 'password-reset',

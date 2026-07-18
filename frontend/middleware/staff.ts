@@ -1,12 +1,10 @@
 import { useAuthStore } from '~/stores/auth'
+import { getHttpStatus } from '~/utils/app-error'
 
 // Доступ: manager и admin
 export default defineNuxtRouteMiddleware(async () => {
   const auth = useAuthStore()
   auth.bootstrap()
-
-  const getErrorCode = (error: any) =>
-    Number(error?.status || error?.statusCode || error?.response?.status || error?.data?.statusCode || 0)
 
   if (!auth.isAuthenticated) {
     return navigateTo('/login')
@@ -16,7 +14,7 @@ export default defineNuxtRouteMiddleware(async () => {
     try {
       await auth.ensureUser()
     } catch (e: any) {
-      const code = getErrorCode(e)
+      const code = getHttpStatus(e)
       if (code === 401) {
         return navigateTo('/login')
       }

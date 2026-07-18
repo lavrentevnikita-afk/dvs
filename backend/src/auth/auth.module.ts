@@ -1,9 +1,8 @@
 import { Module, forwardRef } from '@nestjs/common'
-import { JwtModule } from '@nestjs/jwt'
+import { JwtModule, JwtModuleOptions } from '@nestjs/jwt'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { UsersModule } from '../users/users.module'
-// ...existing code...
 import { PasswordReset } from './entities/password-reset.entity'
 import { AuthService } from './auth.service'
 import { AuthController } from './auth.controller'
@@ -14,15 +13,18 @@ import { RolesGuard } from './roles.guard'
 @Module({
   imports: [
     TypeOrmModule.forFeature([PasswordReset]),
-    forwardRef(() => UsersModule), // <--- важно
-  // ...existing code...
+    forwardRef(() => UsersModule),
     ConfigModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        secret: config.get<string>('JWT_SECRET') || 'dev_jwt_secret_change_me',
-        signOptions: { expiresIn: config.get<string>('JWT_EXPIRES_IN') || '7d' },
+      useFactory: (config: ConfigService): JwtModuleOptions => ({
+        secret: config.getOrThrow<string>('JWT_SECRET'),
+        signOptions: {
+          expiresIn: (config.get<string>('JWT_EXPIRES_IN') || '7d') as NonNullable<
+            JwtModuleOptions['signOptions']
+          >['expiresIn'],
+        },
       }),
     }),
   ],

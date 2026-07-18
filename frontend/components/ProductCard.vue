@@ -28,7 +28,11 @@ function normalize(url: string) {
 
 const view = computed(() => props.view ?? 'medium')
 
-const gallery = computed(() => (Array.isArray(props.product?.images) ? props.product.images : []).map((i: any) => ({ ...i, url: normalize(String(i?.url || '')) })))
+const gallery = computed(() => {
+  const list = Array.isArray(props.product?.images) ? [...props.product.images] : []
+  list.sort((a: any, b: any) => (Number(a?.sortOrder) || 0) - (Number(b?.sortOrder) || 0) || Number(a?.id || 0) - Number(b?.id || 0))
+  return list.map((i: any) => ({ ...i, url: normalize(String(i?.url || '')) }))
+})
 const activeImg = ref(0)
 
 // "Scrub" style image switcher: move cursor across the image to change photo.
@@ -76,7 +80,6 @@ const isB2B = computed(() =>
   (props.mode === 'b2b') || route.path.startsWith('/b2b') || auth.user?.role === 'store'
 )
 
-const ctxMode = computed(() => (isB2B.value ? 'b2b' : 'retail') as const)
 const to = computed(() => `/product/${props.product?.id}`)
 
 const retailPrice = computed(() => props.product?.retailPrice ?? props.product?.price)
@@ -196,16 +199,6 @@ const titleClass = computed(() => {
   return 'text-[14px] font-medium text-gray-900 line-clamp-2'
 })
 
-const priceClass = computed(() => {
-  if (view.value === 'large') return 'text-lg font-semibold text-gray-900'
-  if (view.value === 'medium') return 'text-base font-semibold text-gray-900'
-  return 'text-base font-semibold text-gray-900'
-})
-
-function StarRow() {
-  // no-op: placeholder for template-only use
-  return null as any
-}
 </script>
 
 <template>

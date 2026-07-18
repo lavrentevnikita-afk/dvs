@@ -1,12 +1,11 @@
 import 'reflect-metadata'
 import { NestFactory } from '@nestjs/core'
 import { ValidationPipe } from '@nestjs/common'
-// import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger'
 import { AppModule } from './app.module'
 import * as express from 'express'
 import { join } from 'path'
 import * as fs from 'fs'
-// import * as helmet from 'helmet'
+import helmet from 'helmet'
 import { RequestIdMiddleware } from './shared/http/request-id.middleware'
 import { AllExceptionsFilter } from './shared/errors/all-exceptions.filter'
 import { winstonConfig } from './shared/config/winston.config'
@@ -17,7 +16,7 @@ async function bootstrap() {
 
   // CORS configuration
   const allowedOrigins = process.env.CORS_ORIGINS
-    ? process.env.CORS_ORIGINS.split(',')
+    ? process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean)
     : ['http://localhost:3000', 'http://localhost:4000']
 
   const app = await NestFactory.create(AppModule, {
@@ -30,11 +29,8 @@ async function bootstrap() {
     },
   })
 
-  // Security headers with Helmet
-  // app.use(helmet({
-  //   contentSecurityPolicy: process.env.NODE_ENV === 'production' ? undefined : false,
-  //   crossOriginEmbedderPolicy: false,
-  // }))
+  app.getHttpAdapter().getInstance().set('trust proxy', 1)
+  app.use(helmet())
 
   // Request correlation
   app.use(new RequestIdMiddleware().use)
@@ -67,35 +63,15 @@ async function bootstrap() {
     }),
   )
 
-  // Swagger API Documentation
-  // if (process.env.NODE_ENV !== 'production') {
-  //   const config = new DocumentBuilder()
-  //     .setTitle('Souvenir Shop API')
-  //     .setDescription('API documentation for Souvenir Shop e-commerce platform')
-  //     .setVersion('0.4.0')
-  //     .addBearerAuth()
-  //     .addTag('auth', 'Authentication endpoints')
-  //     .addTag('catalog', 'Product catalog and categories')
-  //     .addTag('b2b', 'B2B store management')
-  //     .addTag('orders', 'Order management')
-  //     .addTag('cart', 'Shopping cart')
-  //     .addTag('admin', 'Admin panel')
-  //     .build()
-  //   
-  //   const document = SwaggerModule.createDocument(app, config)
-  //   SwaggerModule.setup('api/docs', app, document, {
-  //     customSiteTitle: 'Souvenir Shop API',
-  //     customCss: '.swagger-ui .topbar { display: none }',
-  //   })
-  // }
-
   const port = process.env.PORT || 4000
   await app.listen(port)
   
   logger.log(`🚀 Souvenir Shop backend is running on http://localhost:${port}`)
   logger.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`)
   logger.log(`💾 Database: ${process.env.POSTGRES_HOST}:${process.env.POSTGRES_PORT}`)
-  logger.log(`🔴 Redis: ${process.env.REDIS_HOST || 'localhost'}:${process.env.REDIS_PORT || '6379'}`)
 }
 
-bootstrap()
+bootstrap().catch((error) => {
+  console.error('Backend bootstrap failed', error)
+  process.exitCode = 1
+})

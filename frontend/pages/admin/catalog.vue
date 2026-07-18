@@ -292,6 +292,7 @@ const SPEC_FIELDS: SpecField[] = [
   // ĞÑĞ¾Ğ±ĞµĞ½Ğ½Ğ¾ÑÑ‚Ğ¸
   { group: 'ĞÑĞ¾Ğ±ĞµĞ½Ğ½Ğ¾ÑÑ‚Ğ¸', key: 'ĞĞ°Ğ±Ğ¾Ñ€', label: 'ĞĞ°Ğ±Ğ¾Ñ€', type: 'select', options: ['Ğ”Ğ°', 'ĞĞµÑ‚'] },
   { group: 'ĞÑĞ¾Ğ±ĞµĞ½Ğ½Ğ¾ÑÑ‚Ğ¸', key: 'Ğ¦Ğ²ĞµÑ‚', label: 'Ğ¦Ğ²ĞµÑ‚', placeholder: 'Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€: Ğ¡ĞµÑ€Ñ‹Ğ¹' },
+  { group: 'ĞÑĞ¾Ğ±ĞµĞ½Ğ½Ğ¾ÑÑ‚Ğ¸', key: 'ĞĞ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ Ğ±Ğ»Ğ¾ĞºĞ° Ñ†Ğ²ĞµÑ‚Ğ°', label: 'ĞĞ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ Ğ±Ğ»Ğ¾ĞºĞ° Ñ†Ğ²ĞµÑ‚Ğ°', placeholder: 'Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€: Ğ¦Ğ²ĞµÑ‚ ĞºĞ¾Ñ€Ğ¿ÑƒÑĞ°' },
   { group: 'ĞÑĞ¾Ğ±ĞµĞ½Ğ½Ğ¾ÑÑ‚Ğ¸', key: 'ĞĞ±ÑŠÑ‘Ğ¼, Ğ»', label: 'ĞĞ±ÑŠÑ‘Ğ¼, Ğ»', placeholder: 'Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€: 0.43' },
   { group: 'ĞÑĞ¾Ğ±ĞµĞ½Ğ½Ğ¾ÑÑ‚Ğ¸', key: 'ĞĞ±ÑŠÑ‘Ğ¼, Ğ¼Ğ»', label: 'ĞĞ±ÑŠÑ‘Ğ¼, Ğ¼Ğ»', placeholder: 'Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€: 430' },
   { group: 'ĞÑĞ¾Ğ±ĞµĞ½Ğ½Ğ¾ÑÑ‚Ğ¸', key: 'Ğ’Ğ¸Ğ´ ÑƒĞ¿Ğ°ĞºĞ¾Ğ²ĞºĞ¸', label: 'Ğ’Ğ¸Ğ´ ÑƒĞ¿Ğ°ĞºĞ¾Ğ²ĞºĞ¸', placeholder: 'Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€: ĞŸĞ°ĞºĞµÑ‚' },
@@ -368,1711 +369,18 @@ function articleRegionByCity(city?: string | null) {
   if (!code) return '00'
   const cityRow = cities.value.find((c) => String(c.code || '').toUpperCase() === code)
   const fromCity = String(cityRow?.regionCode || '').trim()
-  if (fromCity) return fromCity
-  const whRow = warehouses.value.find((w) => String(w.code || '').toUpperCase() === code)
-  const fromWarehouse = String(whRow?.regionCode || '').trim()
-  return fromWarehouse || '00'
-}
-
-function formatArticle(regionCode: string, num: number) {
-  const reg = String(regionCode || '').trim() || '00'
-  return `${reg}-${String(Math.max(1, Math.trunc(num))).padStart(4, '0')}`
-}
-
-function fallbackAutoArticle(city?: string | null) {
-  const region = articleRegionByCity(city)
-  let maxNum = 0
-  const re = /^([^\-]+)-(\d+)$/
-  for (const p of products.value || []) {
-    const article = String(p?.article || '').trim()
-    const m = article.match(re)
-    if (!m) continue
-    if (String(m[1] || '').trim() !== region) continue
-    const n = Number(m[2])
-    if (Number.isFinite(n) && n > maxNum) maxNum = n
-  }
-  const next = formatArticle(region, maxNum + 1)
-  productForm.value.article = next
-  lastAutoArticle.value = next
-}
-
-async function fetchAutoArticle(city?: string | null) {
-  if (!auth.accessToken) return
-  // Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ¿Ñ€Ğ¸ ÑĞ¾Ğ·Ğ´Ğ°Ğ½Ğ¸Ğ¸ Ğ½Ğ¾Ğ²Ğ¾Ğ³Ğ¾ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°
-  if (productForm.value.id) return
-
-  // ĞµÑĞ»Ğ¸ Ğ¿Ğ¾Ğ»ÑŒĞ·Ğ¾Ğ²Ğ°Ñ‚ĞµĞ»ÑŒ ÑƒĞ¶Ğµ Ñ€ÑƒĞºĞ°Ğ¼Ğ¸ Ğ¿Ğ¾Ğ¼ĞµĞ½ÑĞ» Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ» â€” Ğ½Ğµ Ñ‚Ñ€Ğ¾Ğ³Ğ°ĞµĞ¼
-  const currentArticle = String(productForm.value.article || '').trim()
-  if (currentArticle && currentArticle !== lastAutoArticle.value) return
-
-  try {
-    const cityCode = String(city || '').trim().toUpperCase()
-    const res = await $fetch<any>('/api/admin/catalog/next-article', {
-      baseURL: apiBaseUrl,
-      headers: authHeaders(),
-      // city optional: ĞµÑĞ»Ğ¸ Ğ½Ğµ Ğ²Ñ‹Ğ±Ñ€Ğ°Ğ½ â€” Ğ²ÑÑ‘ Ñ€Ğ°Ğ²Ğ½Ğ¾ Ğ´Ğ°Ğ´Ğ¸Ğ¼ "00-xxxx"
-      query: cityCode ? { city: cityCode } : undefined,
-    })
-    if (res?.article) {
-      productForm.value.article = String(res.article)
-      lastAutoArticle.value = String(res.article)
-    } else {
-      fallbackAutoArticle(city)
-    }
-  } catch {
-    fallbackAutoArticle(city)
-  }
-}
-
-watch(
-  () => productForm.value.city,
-  async (city) => {
-    await fetchAutoArticle(city)
-  },
-)
-
-// ĞĞ²Ñ‚Ğ¾Ğ²Ñ‹Ğ±Ğ¾Ñ€ Ñ‚Ğ¸Ğ¿Ğ° Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ° Ğ¿Ğ¾ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ğ¸ (Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ "Ğ—Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸" Ğ½Ğµ Ğ¿Ñ€ĞµĞ²Ñ€Ğ°Ñ‰Ğ°Ğ»Ğ¸ÑÑŒ Ğ² finished)
-watch(
-  () => productForm.value.categoryId,
-  (cid) => {
-    // Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ¿Ñ€Ğ¸ ÑĞ¾Ğ·Ğ´Ğ°Ğ½Ğ¸Ğ¸ Ğ½Ğ¾Ğ²Ğ¾Ğ³Ğ¾ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°
-    if (productForm.value.id) return
-    const currentKind = (productForm.value.kind === 'blank' || productForm.value.kind === 'finished') ? productForm.value.kind : 'finished'
-    // ĞµÑĞ»Ğ¸ Ğ¿Ğ¾Ğ»ÑŒĞ·Ğ¾Ğ²Ğ°Ñ‚ĞµĞ»ÑŒ ÑƒĞ¶Ğµ ÑĞ²Ğ½Ğ¾ Ğ²Ñ‹Ğ±Ñ€Ğ°Ğ» Ñ‚Ğ¸Ğ¿ â€” Ğ½Ğµ Ñ‚Ñ€Ğ¾Ğ³Ğ°ĞµĞ¼
-    if (lastAutoKind.value && currentKind !== lastAutoKind.value) return
-    const cat = categories.value.find((c: any) => Number(c?.id) === Number(cid))
-    const name = String(cat?.name || '').toLowerCase()
-    const nextKind: 'blank' | 'finished' = name.includes('Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²') ? 'blank' : 'finished'
-    productForm.value.kind = nextKind
-    lastAutoKind.value = nextKind
-  },
-)
-
-function authHeaders() {
-  return auth.accessToken ? { Authorization: `Bearer ${auth.accessToken}` } : {}
-}
-
-async function loadCategories() {
-  if (!auth.accessToken) return
-  const res = await $fetch<any>('/api/admin/catalog/categories', {
-    baseURL: apiBaseUrl,
-    headers: authHeaders(),
-  })
-  categories.value = Array.isArray(res?.categories) ? res.categories : []
-}
-
-async function loadProducts() {
-  if (!auth.accessToken) return
-  loading.value = true
-  error.value = null
-  try {
-    const res = await $fetch<any>('/api/admin/catalog/products', {
-      baseURL: apiBaseUrl,
-      headers: authHeaders(),
-      query: {
-        q: q.value || undefined,
-        categoryId: categoryId.value === '' ? undefined : categoryId.value,
-        issue: issueFilter.value || undefined,
-        city: cityFilter.value || undefined,
-        kind: kindFilter.value || undefined,
-        showArchived: showArchived.value ? 'true' : undefined,
-        limit: 100,
-      },
-    })
-    products.value = Array.isArray(res?.products) ? res.products : []
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ‚Ğ°Ğ»Ğ¾Ğ³'
-  } finally {
-    loading.value = false
-  }
-}
-
-async function loadProductHistory(productId: number) {
-  if (!auth.accessToken) return
-  historyLoading.value = true
-  historyError.value = null
-  try {
-    const res = await $fetch<any>(`/api/admin/catalog/products/${productId}/history`, {
-      baseURL: apiBaseUrl,
-      headers: authHeaders(),
-    })
-    productHistory.value = Array.isArray(res?.events) ? res.events : []
-  } catch (e: any) {
-    historyError.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·Ğ¸Ñ‚ÑŒ Ğ¸ÑÑ‚Ğ¾Ñ€Ğ¸Ñ'
-    productHistory.value = []
-  } finally {
-    historyLoading.value = false
-  }
-}
-
-function issuesOf(p: any): string[] {
-  return Array.isArray(p?.issues) ? p.issues : []
-}
-
-function hasIssue(p: any, issue: string) {
-  return issuesOf(p).includes(issue)
-}
-
-async function reloadAll() {
-  loading.value = true
-  error.value = null
-  try {
-    await loadCategories()
-    await loadProducts()
-    await loadWarehouses()
-    await loadCities()
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·Ğ¸Ñ‚ÑŒ Ğ´Ğ°Ğ½Ğ½Ñ‹Ğµ'
-  } finally {
-    loading.value = false
-  }
-}
-
-async function loadCities() {
-  if (!auth.accessToken) return
-  try {
-    const res = await $fetch<any>('/api/ops/cities', {
-      baseURL: apiBaseUrl,
-      headers: authHeaders(),
-    })
-    cities.value = Array.isArray(res?.cities) ? res.cities : []
-  } catch {
-    cities.value = []
-  }
-}
-
-async function loadWarehouses() {
-  if (!auth.accessToken) return
-  try {
-    const res = await $fetch<any>('/api/ops/warehouses', {
-      baseURL: apiBaseUrl,
-      headers: authHeaders(),
-    })
-    warehouses.value = Array.isArray(res?.warehouses) ? res.warehouses : []
-  } catch {
-    warehouses.value = []
-  }
-}
-
-async function saveCity() {
-  if (!auth.accessToken) return
-  error.value = null
-  const payload = {
-    code: String(cityForm.value.code || '').trim().toUpperCase(),
-    regionCode: String(cityForm.value.regionCode || '').trim(),
-    name: String(cityForm.value.name || '').trim(),
-  }
-  if (!payload.code) {
-    error.value = 'Ğ£ĞºĞ°Ğ¶Ğ¸Ñ‚Ğµ ĞºĞ¾Ğ´ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ°'
-    return
-  }
-  try {
-    const res = await $fetch<any>('/api/ops/cities', {
-      baseURL: apiBaseUrl,
-      method: 'POST',
-      headers: authHeaders(),
-      body: payload,
-    })
-    if (res?.ok === false) {
-      error.value = res?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ Ğ³Ğ¾Ñ€Ğ¾Ğ´'
-    }
-    cityForm.value = { code: '', regionCode: '', name: '' }
-    await loadCities()
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ Ğ³Ğ¾Ñ€Ğ¾Ğ´'
-  }
-}
-
-async function deleteCity(code: string) {
-  if (!auth.accessToken) return
-  if (!confirm(`Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ Ğ³Ğ¾Ñ€Ğ¾Ğ´ ${code}?`)) return
-  error.value = null
-  try {
-    const res = await $fetch<any>(`/api/ops/cities/${encodeURIComponent(code)}`, {
-      baseURL: apiBaseUrl,
-      method: 'DELETE',
-      headers: authHeaders(),
-    })
-    if (res?.ok === false) {
-      error.value = res?.message || 'ĞĞµĞ»ÑŒĞ·Ñ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ Ğ³Ğ¾Ñ€Ğ¾Ğ´'
-      return
-    }
-    await loadCities()
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ Ğ³Ğ¾Ñ€Ğ¾Ğ´'
-  }
-}
-
-function resetCatForm() {
-  catForm.value = { slug: '', name: '', description: '', imageUrl: '', parentId: null, sortOrder: 0, isActive: true }
-}
-
-function editCategory(c: any) {
-  catForm.value = {
-    id: c.id,
-    slug: String(c.slug || ''),
-    name: String(c.name || ''),
-    description: c.description ? String(c.description) : '',
-    imageUrl: c.imageUrl ? String(c.imageUrl) : '',
-    parentId: c.parent?.id ?? null,
-    sortOrder: Number(c.sortOrder ?? 0),
-    isActive: c.isActive !== false,
-  }
-  tab.value = 'categories'
-}
-
-async function saveCategory() {
-  if (!auth.accessToken) return
-  error.value = null
-  const payload: any = {
-    slug: String(catForm.value.slug || '').trim(),
-    name: String(catForm.value.name || '').trim(),
-    description: String(catForm.value.description || '').trim() || undefined,
-    imageUrl: String(catForm.value.imageUrl || '').trim() || undefined,
-    parentId: catForm.value.parentId ?? null,
-    sortOrder: Number(catForm.value.sortOrder ?? 0) || 0,
-    isActive: catForm.value.isActive !== false,
-  }
-  try {
-    if (catForm.value.id) {
-      await $fetch<any>(`/api/admin/catalog/categories/${catForm.value.id}`, {
-        baseURL: apiBaseUrl,
-        method: 'PATCH',
-        headers: authHeaders(),
-        body: payload,
-      })
-    } else {
-      await $fetch<any>('/api/admin/catalog/categories', {
-        baseURL: apiBaseUrl,
-        method: 'POST',
-        headers: authHeaders(),
-        body: payload,
-      })
-    }
-    resetCatForm()
-    await loadCategories()
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ'
-  }
-}
-
-async function deleteCategory(id: number) {
-  if (!auth.accessToken) return
-  if (!confirm('Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ?')) return
-  error.value = null
-  try {
-    const res = await $fetch<any>(`/api/admin/catalog/categories/${id}`, {
-      baseURL: apiBaseUrl,
-      method: 'DELETE',
-      headers: authHeaders(),
-    })
-    if (res?.ok === false) {
-      error.value = res?.message || 'ĞĞµĞ»ÑŒĞ·Ñ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ'
-      return
-    }
-    await loadCategories()
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ'
-  }
-}
-
-function resetProductForm() {
-  lastAutoArticle.value = ''
-  productImages.value = []
-  productForm.value = {
-    id: undefined,
-    slug: '',
-    name: '',
-    article: '',
-    price: '0.00',
-    weight: '',
-    categoryId: categories.value?.[0]?.id || '',
-    city: '',
-    isAvailable: true,
-    isActive: true,
-    kind: 'finished',
-    description: '',
-  }
-  resetSpecForm()
-
-  // reset BOM state
-  bomItems.value = []
-  bomError.value = null
-}
-
-function openNewProductModal() {
-  resetProductForm()
-  createMoreInModal.value = false
-  showProductModal.value = true
-  // ĞµÑĞ»Ğ¸ Ğ³Ğ¾Ñ€Ğ¾Ğ´ ĞµÑ‰Ñ‘ Ğ½Ğµ Ğ²Ñ‹Ğ±Ñ€Ğ°Ğ½ â€” Ğ²ÑÑ‘ Ñ€Ğ°Ğ²Ğ½Ğ¾ Ğ¿Ğ¾Ğ´ÑÑ‚Ğ°Ğ²Ğ¸Ğ¼ 00-xxxx
-  // (Ğ¸ Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ» Ğ¿Ğ¾ÑĞ²Ğ»ÑĞ»ÑÑ ÑÑ€Ğ°Ğ·Ñƒ Ğ¿Ğ¾ÑĞ»Ğµ Ğ¾Ñ‚ĞºÑ€Ñ‹Ñ‚Ğ¸Ñ Ğ¼Ğ¾Ğ´Ğ°Ğ»ĞºĞ¸)
-  fetchAutoArticle(productForm.value.city)
-}
-
-function editProduct(p: any) {
-  productImages.value = Array.isArray(p?.images) ? p.images : []
-  productForm.value = {
-    id: p.id,
-    slug: String(p.slug || ''),
-    name: String(p.name || ''),
-    article: String(p.article || ''),
-    price: String(p.price || '0.00'),
-    weight: (p.weight === null || p.weight === undefined) ? '' : String(p.weight),
-    categoryId: p.category?.id || '',
-    city: p.city ? String(p.city) : '',
-    isAvailable: !!p.isAvailable,
-    isActive: p.isActive !== false,
-    kind: (p.kind === 'blank' || p.kind === 'finished') ? p.kind : 'finished',
-    description: p.description ? String(p.description) : '',
-  }
-
-  // preload specs into form (unknown keys are ignored)
-  const s = (p?.specs && typeof p.specs === 'object') ? p.specs : {}
-  const next: Record<string, string> = {}
-  for (const f of SPEC_FIELDS) next[f.key] = s?.[f.key] ? String(s[f.key]) : ''
-  specForm.value = next
-  tab.value = 'products'
-  createMoreInModal.value = false
-  showProductModal.value = true
-}
-
-async function loadBlankProducts(search = '') {
-  if (!auth.accessToken) return
-  blanksLoading.value = true
-  try {
-    const res = await $fetch<any>('/api/admin/catalog/products', {
-      baseURL: apiBaseUrl,
-      method: 'GET',
-      headers: authHeaders(),
-      query: {
-        limit: 200,
-        page: 1,
-        q: String(search || '').trim() || undefined,
-        kind: 'blank',
-      } as any,
-    })
-    blankProducts.value = Array.isArray(res?.products) ? res.products : []
-  } catch {
-    blankProducts.value = []
-  } finally {
-    blanksLoading.value = false
-  }
-}
-
-async function loadBomForCurrentProduct() {
-  const pid = Number(productForm.value?.id)
-  bomError.value = null
-  if (!auth.accessToken) return
-  if (!pid) {
-    bomItems.value = []
-    return
-  }
-  bomLoading.value = true
-  try {
-    const res = await $fetch<any>(`/api/admin/catalog/products/${pid}/bom`, {
-      baseURL: apiBaseUrl,
-      method: 'GET',
-      headers: authHeaders(),
-    })
-    const items = Array.isArray(res?.items) ? res.items : []
-    bomItems.value = items.map((x: any) => ({ componentProductId: Number(x.componentProductId), qty: Number(x.qty ?? 1) }))
-  } catch (e: any) {
-    bomError.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·Ğ¸Ñ‚ÑŒ Ñ€ĞµÑ†ĞµĞ¿Ñ‚'
-    bomItems.value = []
-  } finally {
-    bomLoading.value = false
-  }
-}
-
-function addBomRow() {
-  bomItems.value = [...bomItems.value, { componentProductId: 0, qty: 1 }]
-}
-
-function removeBomRow(idx: number) {
-  bomItems.value = bomItems.value.filter((_, i) => i !== idx)
-}
-
-async function saveBomForCurrentProduct() {
-  const pid = Number(productForm.value?.id)
-  if (!auth.accessToken) return
-  if (!pid) return
-  // recipe is only for finished products
-  if (productForm.value.kind !== 'finished') return
-
-  const payload = (bomItems.value || [])
-    .map((x) => ({ componentProductId: Number(x.componentProductId), qty: Number(x.qty ?? 1) }))
-    .filter((x) => Number.isFinite(x.componentProductId) && x.componentProductId > 0 && Number.isFinite(x.qty) && x.qty > 0)
-
-  await $fetch<any>(`/api/admin/catalog/products/${pid}/bom`, {
-    baseURL: apiBaseUrl,
-    method: 'PUT',
-    headers: authHeaders(),
-    body: payload,
-  })
-}
-
-async function saveProduct() {
-  if (!auth.accessToken) return
-  error.value = null
-  const payload: any = {
-    slug: String(productForm.value.slug || '').trim(),
-    name: String(productForm.value.name || '').trim(),
-    article: String(productForm.value.article || '').trim(),
-    price: String(productForm.value.price || '').trim(),
-    weight:
-      productForm.value.weight === '' || productForm.value.weight === null || productForm.value.weight === undefined
-        ? undefined
-        : Number(String(productForm.value.weight).replace(',', '.')),
-    categoryId: Number(productForm.value.categoryId),
-    city: String(productForm.value.city || '').trim() || undefined,
-    isAvailable: !!productForm.value.isAvailable,
-    isActive: productForm.value.isActive !== false,
-    kind: productForm.value.kind,
-    description: String(productForm.value.description || '').trim() || undefined,
-  }
-
-  // specs: store only filled values so they don't show up on product page when empty
-  const specs: Record<string, string> = {}
-  for (const f of SPEC_FIELDS) {
-    const raw = String(specForm.value?.[f.key] ?? '').trim()
-    if (raw) specs[f.key] = raw
-  }
-  payload.specs = Object.keys(specs).length ? specs : null
-
-  try {
-    if (productForm.value.id) {
-      await $fetch<any>(`/api/admin/catalog/products/${productForm.value.id}`, {
-        baseURL: apiBaseUrl,
-        method: 'PATCH',
-        headers: authHeaders(),
-        body: payload,
-      })
-
-      // save BOM (only for finished goods)
-      try {
-        await saveBomForCurrentProduct()
-      } catch (e: any) {
-        bomError.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ Ñ€ĞµÑ†ĞµĞ¿Ñ‚'
-      }
-      await loadProducts()
-      showProductModal.value = false
-    } else {
-      const res = await $fetch<any>('/api/admin/catalog/products', {
-        baseURL: apiBaseUrl,
-        method: 'POST',
-        headers: authHeaders(),
-        body: payload,
-      })
-
-      // ĞµÑĞ»Ğ¸ Ñ…Ğ¾Ñ‚Ğ¸Ğ¼ Ğ±Ñ‹ÑÑ‚Ñ€Ğ¾ ÑĞ¾Ğ·Ğ´Ğ°Ğ²Ğ°Ñ‚ÑŒ Ğ½ĞµÑĞºĞ¾Ğ»ÑŒĞºĞ¾ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ¾Ğ² â€” Ğ¾Ñ‡Ğ¸Ñ‰Ğ°ĞµĞ¼ Ñ„Ğ¾Ñ€Ğ¼Ñƒ, Ğ¸Ğ½Ğ°Ñ‡Ğµ Ğ¾ÑÑ‚Ğ°Ğ²Ğ»ÑĞµĞ¼ Ğ¾Ñ‚ĞºÑ€Ñ‹Ñ‚Ğ¾Ğ¹ Ğ´Ğ»Ñ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ¸ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½Ğ¾Ğº
-      if (createMoreInModal.value) {
-        resetProductForm()
-      } else {
-        const created = res?.product
-        if (created?.id) {
-          // Ğ¾Ñ‚ĞºÑ€Ñ‹Ñ‚ÑŒ ÑĞ¾Ğ·Ğ´Ğ°Ğ½Ğ½Ñ‹Ğ¹ Ñ‚Ğ¾Ğ²Ğ°Ñ€ Ğ² Ñ‚Ğ¾Ğ¹ Ğ¶Ğµ Ğ¼Ğ¾Ğ´Ğ°Ğ»ĞºĞµ, Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ¼Ğ¾Ğ¶Ğ½Ğ¾ Ğ±Ñ‹Ğ»Ğ¾ ÑÑ€Ğ°Ğ·Ñƒ Ğ·Ğ°Ğ»Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºĞ¸
-          productForm.value.id = created.id
-
-          // save BOM for the newly created finished product
-          if (productForm.value.kind === 'finished') {
-            try {
-              await saveBomForCurrentProduct()
-            } catch (e: any) {
-              bomError.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ Ñ€ĞµÑ†ĞµĞ¿Ñ‚'
-            }
-          }
-        }
-      }
-      await loadProducts()
-    }
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€'
-  }
-}
-
-function buildPreviewDraftProduct() {
-  const c = productForm.value.categoryId ? categoryById.value[Number(productForm.value.categoryId)] : null
-  const images = orderedProductImages.value.map((x: any, idx: number) => ({
-    id: x.id ?? `tmp_${idx}`,
-    url: x.url,
-    sortOrder: Number(x.sortOrder ?? idx),
-  }))
-
-  // specs: only filled
-  const specs: Record<string, string> = {}
-  for (const f of SPEC_FIELDS) {
-    const raw = String(specForm.value?.[f.key] ?? '').trim()
-    if (raw) specs[f.key] = raw
-  }
-
-  const priceNum = Number(String(productForm.value.price || '').replace(',', '.'))
-
-  return {
-    id: productForm.value.id ?? 0,
-    slug: String(productForm.value.slug || '').trim(),
-    name: String(productForm.value.name || '').trim() || '(Ğ±ĞµĞ· Ğ½Ğ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ñ)',
-    article: String(productForm.value.article || '').trim(),
-    price: Number.isFinite(priceNum) ? priceNum : null,
-    retailPrice: Number.isFinite(priceNum) ? priceNum : null,
-    wholesalePrice: null,
-    isAvailable: !!productForm.value.isAvailable,
-    isActive: productForm.value.isActive !== false,
-    kind: productForm.value.kind,
-    description: String(productForm.value.description || '').trim(),
-    category: c
-      ? { id: c.id, name: c.name, slug: c.slug, parent: c.parent ? { id: c.parent.id, name: c.parent.name, slug: c.parent.slug } : null }
-      : null,
-    images,
-    specs: Object.keys(specs).length ? specs : null,
-  }
-}
-
-function openProductPreview() {
-  try {
-    // no navigation: render client template in a modal to avoid auth redirects
-    showPreviewModal.value = true
-  } catch {
-    toast({ type: 'error', title: 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ¾Ñ‚ĞºÑ€Ñ‹Ñ‚ÑŒ Ğ¿Ñ€ĞµĞ´Ğ¿Ñ€Ğ¾ÑĞ¼Ğ¾Ñ‚Ñ€' })
-  }
-}
-
-const previewDraft = computed(() => {
-  try {
-    return buildPreviewDraftProduct()
-  } catch {
-    return null
-  }
-})
-
-const FIELD_LABELS: Record<string, string> = {
-  name: 'ĞĞ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ',
-  slug: 'Slug',
-  article: 'ĞÑ€Ñ‚Ğ¸ĞºÑƒĞ»',
-  price: 'Ğ¦ĞµĞ½Ğ°',
-  weight: 'Ğ’ĞµÑ',
-  city: 'Ğ“Ğ¾Ñ€Ğ¾Ğ´',
-  categoryId: 'ĞšĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ',
-  isAvailable: 'Ğ”Ğ¾ÑÑ‚ÑƒĞ¿ĞµĞ½',
-  isActive: 'ĞĞºÑ‚Ğ¸Ğ²ĞµĞ½',
-  kind: 'Ğ¢Ğ¸Ğ¿',
-  description: 'ĞĞ¿Ğ¸ÑĞ°Ğ½Ğ¸Ğµ',
-  specs: 'Ğ¥Ğ°Ñ€Ğ°ĞºÑ‚ĞµÑ€Ğ¸ÑÑ‚Ğ¸ĞºĞ¸',
-}
-
-function formatHistoryValue(v: any) {
-  if (v === null || v === undefined) return 'â€”'
-  if (typeof v === 'boolean') return v ? 'Ğ´Ğ°' : 'Ğ½ĞµÑ‚'
-  if (typeof v === 'object') return JSON.stringify(v)
-  return String(v)
-}
-
-async function archiveProduct(id: number) {
-  if (!auth.accessToken) return
-  if (!confirm('ĞÑ‚Ğ¿Ñ€Ğ°Ğ²Ğ¸Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€ Ğ² Ğ°Ñ€Ñ…Ğ¸Ğ²?')) return
-  error.value = null
-  try {
-    await $fetch<any>(`/api/admin/catalog/products/${id}`, {
-      baseURL: apiBaseUrl,
-      method: 'DELETE',
-      headers: authHeaders(),
-    })
-    await loadProducts()
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€'
-  }
-}
-
-async function unarchiveProduct(id: number) {
-  if (!auth.accessToken) return
-  if (!confirm('Ğ’Ğ¾ÑÑÑ‚Ğ°Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€ Ğ¸Ğ· Ğ°Ñ€Ñ…Ğ¸Ğ²Ğ°?')) return
-  error.value = null
-  try {
-    await $fetch<any>(`/api/admin/catalog/products/${id}`, {
-      baseURL: apiBaseUrl,
-      method: 'PATCH',
-      headers: authHeaders(),
-      body: { archived: false },
-    })
-    await loadProducts()
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ²Ğ¾ÑÑÑ‚Ğ°Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€'
-  }
-}
-
-
-
-async function cloneProduct(p: any) {
-  // legacy direct clone kept for backward compatibility, but UI now uses a modal
-  openCloneModal(p)
-}
-
-function openCloneModal(p: any) {
-  cloneSourceProduct.value = p
-  // sensible defaults for serial products
-  cloneFields.value = {
-    name: true,
-    price: true,
-    weight: true,
-    city: true,
-    categoryId: true,
-    isAvailable: true,
-    kind: true,
-    description: true,
-    specs: true,
-  }
-  cloneIncludeImages.value = true
-  showCloneModal.value = true
-}
-
-async function confirmClone() {
-  if (!auth.accessToken) return
-  const src = cloneSourceProduct.value
-  if (!src?.id) return
-  error.value = null
-  try {
-    const fields = Object.entries(cloneFields.value)
-      .filter(([, v]) => !!v)
-      .map(([k]) => k)
-    const res = await $fetch<any>(`/api/admin/catalog/products/${src.id}/clone`, {
-      baseURL: apiBaseUrl,
-      method: 'POST',
-      headers: authHeaders(),
-      body: { fields, includeImages: cloneIncludeImages.value },
-    })
-    showCloneModal.value = false
-    cloneSourceProduct.value = null
-    await loadProducts()
-    if (res?.product) {
-      toast({ type: 'success', title: 'ĞšĞ»Ğ¾Ğ½ ÑĞ¾Ğ·Ğ´Ğ°Ğ½', message: 'Ğ¢Ğ¾Ğ²Ğ°Ñ€ ÑĞ¾Ğ·Ğ´Ğ°Ğ½ ĞºĞ°Ğº Ñ‡ĞµÑ€Ğ½Ğ¾Ğ²Ğ¸Ğº (ÑĞºÑ€Ñ‹Ñ‚) â€” Ğ¼Ğ¾Ğ¶Ğ½Ğ¾ ÑÑ€Ğ°Ğ·Ñƒ Ñ€ĞµĞ´Ğ°ĞºÑ‚Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ.' })
-      editProduct(res.product)
-    }
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ĞºĞ»Ğ¾Ğ½Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€'
-    toast({ type: 'error', title: 'ĞÑˆĞ¸Ğ±ĞºĞ°', message: error.value || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ĞºĞ»Ğ¾Ğ½Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ' })
-  }
-}
-
-async function setProductActive(p: any, isActive: boolean) {
-  if (!auth.accessToken) return
-  error.value = null
-  try {
-    await $fetch<any>(`/api/admin/catalog/products/${p.id}`, {
-      baseURL: apiBaseUrl,
-      method: 'PATCH',
-      headers: authHeaders(),
-      body: { isActive },
-    })
-    await loadProducts()
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ¾Ğ±Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€'
-  }
-}
-
-function imageUrl(url: string) {
-  return resolveMediaUrl(url, String(apiBaseUrl || ''))
-}
-
-function productThumb(p: any): string {
-  const img = Array.isArray(p?.images) ? p.images[0] : null
-  const url = img?.url ? String(img.url) : ''
-  return url ? imageUrl(url) : ''
-}
-
-// ----------------------
-// Images: drag&drop upload + reorder + delete + replace
-// ----------------------
-const draggingImageIndex = ref<number | null>(null)
-
-const orderedProductImages = computed(() => {
-  const list = Array.isArray(productImages.value) ? [...productImages.value] : []
-  list.sort((a: any, b: any) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0) || Number(a.id || 0) - Number(b.id || 0))
-  return list
-})
-
-async function refreshCurrentProductImages(productId: number) {
-  const current = products.value.find((p) => Number(p.id) === Number(productId))
-  if (current) productImages.value = Array.isArray((current as any).images) ? (current as any).images : []
-}
-
-async function persistImageOrder(productId: number) {
-  if (!auth.accessToken) return
-  const list = orderedProductImages.value
-  try {
-    // write sequential sortOrder
-    await Promise.all(
-      list.map((img: any, idx: number) =>
-        $fetch<any>(`/api/admin/catalog/images/${img.id}`, {
-          baseURL: apiBaseUrl,
-          method: 'PATCH',
-          headers: authHeaders(),
-          body: { sortOrder: idx },
-        }),
-      ),
-    )
-    await loadProducts()
-    await refreshCurrentProductImages(productId)
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ Ğ¿Ğ¾Ñ€ÑĞ´Ğ¾Ğº ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½Ğ¾Ğº'
-  }
-}
-
-function onImageDragStart(idx: number) {
-  draggingImageIndex.value = idx
-}
-
-async function onImageDrop(productId: number, targetIdx: number) {
-  const from = draggingImageIndex.value
-  draggingImageIndex.value = null
-  if (from === null || from === targetIdx) return
-  const next = [...orderedProductImages.value]
-  const [moved] = next.splice(from, 1)
-  next.splice(targetIdx, 0, moved)
-  // keep local order immediately
-  productImages.value = next
-  await persistImageOrder(productId)
-}
-
-async function deleteImage(productId: number, img: any) {
-  if (!auth.accessToken) return
-  if (!confirm('Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºÑƒ?')) return
-  try {
-    await $fetch<any>(`/api/admin/catalog/images/${img.id}`, {
-      baseURL: apiBaseUrl,
-      method: 'DELETE',
-      headers: authHeaders(),
-    })
-    await loadProducts()
-    await refreshCurrentProductImages(productId)
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºÑƒ'
-  }
-}
-
-async function replaceImage(productId: number, oldImg: any, file?: File) {
-  if (!auth.accessToken) return
-  if (!file) return
-  try {
-    const beforeIds = new Set(orderedProductImages.value.map((x: any) => Number(x.id)))
-    await uploadImages(productId, [file])
-    // after uploadImages we reload products + refresh images
-    const after = orderedProductImages.value
-    const newImg = after.find((x: any) => x?.id && !beforeIds.has(Number(x.id)))
-    if (!newImg?.id) {
-      error.value = 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ¾Ğ¿Ñ€ĞµĞ´ĞµĞ»Ğ¸Ñ‚ÑŒ Ğ½Ğ¾Ğ²ÑƒÑ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºÑƒ Ğ¿Ğ¾ÑĞ»Ğµ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ¸'
-      return
-    }
-    await $fetch<any>(`/api/admin/catalog/images/${newImg.id}`, {
-      baseURL: apiBaseUrl,
-      method: 'PATCH',
-      headers: authHeaders(),
-      body: { sortOrder: Number(oldImg.sortOrder) || 0 },
-    })
-    await $fetch<any>(`/api/admin/catalog/images/${oldImg.id}`, {
-      baseURL: apiBaseUrl,
-      method: 'DELETE',
-      headers: authHeaders(),
-    })
-    await loadProducts()
-    await refreshCurrentProductImages(productId)
-    await persistImageOrder(productId)
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ·Ğ°Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºÑƒ'
-  }
-}
-
-function onDropUpload(productId: number, e: DragEvent) {
-  if (!productId) return
-  const files = e.dataTransfer?.files
-  if (files && files.length) uploadImages(productId, files)
-}
-
-async function uploadImages(productId: number, files: FileList | File[]) {
-  if (!auth.accessToken) return
-  fileUploading.value[productId] = true
-  error.value = null
-  try {
-    const list = Array.isArray(files) ? files : Array.from(files || [])
-    for (const file of list) {
-      const fd = new FormData()
-      fd.append('file', file)
-      await $fetch<any>(`/api/admin/catalog/products/${productId}/images`, {
-        baseURL: apiBaseUrl,
-        method: 'POST',
-        headers: authHeaders(),
-        body: fd,
-      })
-    }
-    await loadProducts()
-    await refreshCurrentProductImages(productId)
-  } catch (e: any) {
-    error.value = e?.data?.message || 'ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·Ğ¸Ñ‚ÑŒ Ğ¸Ğ·Ğ¾Ğ±Ñ€Ğ°Ğ¶ĞµĞ½Ğ¸Ğµ'
-  } finally {
-    fileUploading.value[productId] = false
-  }
-}
-
-watch(showProductModal, (open) => {
-  if (!open) {
-    productModalTab.value = 'edit'
-    showPreviewModal.value = false
-    productHistory.value = []
-    historyError.value = null
-    historyLoading.value = false
-    bomItems.value = []
-    bomError.value = null
-    return
-  }
-  // opening modal
-  productModalTab.value = 'edit'
-  // preload blanks list for BOM selector
-  if (!blankProducts.value?.length) {
-    loadBlankProducts(blanksQ.value)
-  }
-  // load bom if editing existing product
-  loadBomForCurrentProduct()
-})
-
-watch(productModalTab, async (t) => {
-  if (t !== 'history') return
-  const pid = Number(productForm.value?.id)
-  if (!pid) {
-    productHistory.value = []
-    historyError.value = 'Ğ˜ÑÑ‚Ğ¾Ñ€Ğ¸Ñ Ğ´Ğ¾ÑÑ‚ÑƒĞ¿Ğ½Ğ° Ğ¿Ğ¾ÑĞ»Ğµ ÑĞ¾Ñ…Ñ€Ğ°Ğ½ĞµĞ½Ğ¸Ñ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°'
-    return
-  }
-  await loadProductHistory(pid)
-})
-
-onMounted(async () => {
-  await reloadAll()
-  resetProductForm()
-})
-</script>
-
-<template>
-  <section class="space-y-6">
-    <!-- Header -->
-    <AdminPageHeader 
-      title="ĞšĞ°Ñ‚Ğ°Ğ»Ğ¾Ğ³" 
-      description="ĞšĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ğ¸, Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹, Ñ†ĞµĞ½Ñ‹ Ğ¸ Ğ¸Ğ·Ğ¾Ğ±Ñ€Ğ°Ğ¶ĞµĞ½Ğ¸Ñ (Ğ»Ğ¾ĞºĞ°Ğ»ÑŒĞ½Ğ¾Ğµ Ñ…Ñ€Ğ°Ğ½Ğ¸Ğ»Ğ¸Ñ‰Ğµ)" 
-      icon="ğŸ“š"
-    >
-      <template #actions>
-        <AdminButton @click="reloadAll">ĞĞ±Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑŒ</AdminButton>
-      </template>
-    </AdminPageHeader>
-
-    <div v-if="error" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
-      <span>âŒ</span>
-      {{ error }}
-    </div>
-
-    <!-- Tab Pills -->
-    <div class="bg-slate-100 p-1 rounded-xl inline-flex gap-1">
-      <button
-        class="px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
-        :class="tab === 'products' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-900'"
-        @click="tab = 'products'"
-      >
-        ğŸ“¦ Ğ¢Ğ¾Ğ²Ğ°Ñ€Ñ‹
-      </button>
-      <button
-        class="px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
-        :class="tab === 'categories' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-900'"
-        @click="tab = 'categories'"
-      >
-        ğŸ—‚ï¸ ĞšĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ğ¸
-      </button>
-      <button
-        class="px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
-        :class="tab === 'cities' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-900'"
-        @click="tab = 'cities'"
-      >
-        ğŸ™ï¸ Ğ“Ğ¾Ñ€Ğ¾Ğ´Ğ°
-      </button>
-    </div>
-
-    <!-- Products -->
-    <div v-if="tab === 'products'" class="space-y-4">
-      <AdminCard>
-        <div class="flex flex-col lg:flex-row lg:items-center gap-3">
-          <AdminInput v-model="q" class="flex-1" placeholder="Ğ¿Ğ¾Ğ¸ÑĞº: Ğ½Ğ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ / Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ» / slug" icon="search" @keydown.enter="loadProducts" />
-          <AdminSelect v-model="categoryId" :options="[{ value: '', label: 'Ğ’ÑĞµ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ğ¸' }, ...categoryOptions.map(c => ({ value: c.id, label: (c.level === 1 ? 'â€” ' : '') + c.name }))]" @update:modelValue="loadProducts" />
-          <AdminSelect v-model="issueFilter" :options="[{ value: '', label: 'Ğ’ÑĞµ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹' }, { value: 'no_price', label: 'Ğ‘ĞµĞ· Ñ†ĞµĞ½Ñ‹' }, { value: 'no_image', label: 'Ğ‘ĞµĞ· Ñ„Ğ¾Ñ‚Ğ¾' }, { value: 'no_category', label: 'Ğ‘ĞµĞ· ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ğ¸' }]" @update:modelValue="loadProducts" />
-          <AdminSelect v-model="cityFilter" :options="[{ value: '', label: 'Ğ’ÑĞµ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ°' }, ...cities.map(c => ({ value: c.code, label: `${c.name || c.code} (${c.code})` }))]" @update:modelValue="loadProducts" />
-          <AdminSelect v-model="kindFilter" :options="[{ value: '', label: 'Ğ¢Ğ¸Ğ¿: Ğ²ÑĞµ' }, { value: 'blank', label: 'Ğ—Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ°' }, { value: 'finished', label: 'Ğ“Ğ¾Ñ‚Ğ¾Ğ²Ñ‹Ğ¹' }]" @update:modelValue="loadProducts" />
-          <label class="flex items-center gap-2 text-sm text-slate-700 select-none whitespace-nowrap">
-            <input type="checkbox" v-model="showArchived" @change="loadProducts" class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" />
-            ĞŸĞ¾ĞºĞ°Ğ·Ñ‹Ğ²Ğ°Ñ‚ÑŒ Ğ°Ñ€Ñ…Ğ¸Ğ²
-          </label>
-          <AdminButton @click="loadProducts">ĞĞ°Ğ¹Ñ‚Ğ¸</AdminButton>
-          <AdminButton variant="primary" @click="openNewProductModal">ĞĞ¾Ğ²Ñ‹Ğ¹ Ñ‚Ğ¾Ğ²Ğ°Ñ€</AdminButton>
-        </div>
-      </AdminCard>
-
-      <div v-if="loading" class="flex items-center justify-center py-12">
-        <div class="flex items-center gap-3 text-slate-500">
-          <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-          </svg>
-          <span>Ğ—Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ°â€¦</span>
-        </div>
-      </div>
-
-      <AdminCard v-else :padding="false">
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
-              <tr>
-                <th class="text-left font-semibold px-5 py-3.5">SKU/Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ»</th>
-                <th class="text-left font-semibold px-5 py-3.5">Ğ¤Ğ¾Ñ‚Ğ¾</th>
-                <th class="text-left font-semibold px-5 py-3.5">ĞĞ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ</th>
-                <th class="text-left font-semibold px-5 py-3.5">ĞšĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ</th>
-                <th class="text-right font-semibold px-5 py-3.5">Ğ¦ĞµĞ½Ğ°</th>
-                <th class="text-left font-semibold px-5 py-3.5">Ğ’Ğ¸Ğ´</th>
-                <th class="text-left font-semibold px-5 py-3.5">Ğ”Ğ¾ÑÑ‚ÑƒĞ¿ĞµĞ½</th>
-                <th class="text-left font-semibold px-5 py-3.5">ĞĞºÑ‚Ğ¸Ğ²ĞµĞ½</th>
-                <th class="text-right font-semibold px-5 py-3.5">ĞÑÑ‚Ğ°Ñ‚Ğ¾Ğº</th>
-                <th class="text-right font-semibold px-5 py-3.5">Ğ”ĞµĞ¹ÑÑ‚Ğ²Ğ¸Ñ</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="p in products" :key="p.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
-                <td class="px-5 py-4 font-mono text-xs text-slate-600">{{ p.article }}</td>
-                <td class="px-5 py-4">
-                  <div class="h-10 w-10 rounded-lg border border-slate-200 bg-slate-100 overflow-hidden">
-                    <img v-if="productThumb(p)" :src="productThumb(p)" alt="" class="h-full w-full object-cover" loading="lazy" />
-                  </div>
-                </td>
-                <td class="px-5 py-4">
-                  <div class="font-semibold text-slate-900">{{ p.name }}</div>
-                  <div class="text-[11px] text-slate-500">{{ p.slug }}</div>
-                  <div v-if="Array.isArray(p.issues) && p.issues.length" class="mt-1 flex flex-wrap gap-1">
-                    <span v-if="p.issues.includes('no_price')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] border border-red-200 bg-red-50 text-red-800">ğŸ”´ Ğ½ĞµÑ‚ Ñ†ĞµĞ½Ñ‹</span>
-                        <span v-if="p.issues.includes('no_image')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] border border-amber-200 bg-amber-50 text-amber-800">ğŸŸ¡ Ğ½ĞµÑ‚ Ñ„Ğ¾Ñ‚Ğ¾</span>
-                        <span v-if="p.issues.includes('no_category')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] border border-sky-200 bg-sky-50 text-sky-800">ğŸ”µ Ğ½ĞµÑ‚ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ğ¸</span>
-                      </div>
-                    </td>
-                    <!-- category (inline editable) -->
-                    <td class="px-4 py-3">
-                      <div
-                        class="inline-flex items-center gap-2 rounded-lg px-2 py-1"
-                        :class="changedCells[cellKey(p.id, 'categoryId')] ? 'bg-emerald-50' : ''"
-                      >
-                        <template v-if="editingCell?.id === p.id && editingCell.field === 'categoryId'">
-                          <select
-                            v-model="editingValue"
-                            class="px-2 py-1 rounded-lg border border-gray-200 bg-white text-xs"
-                            @change="onEditBlur"
-                            @blur="onEditBlur"
-                            @keydown="onEditKeydown"
-                          >
-                            <option value="">â€”</option>
-                            <option v-for="c in categoryOptions" :key="c.id" :value="c.id" :disabled="c.isRoot">
-                              {{ c.level === 1 ? 'â€” ' : '' }}{{ c.name }}
-                            </option>
-                          </select>
-                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="saveEditClick">âœ”</button>
-                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="cancelEditClick">âœ–</button>
-                        </template>
-                        <button
-                          v-else
-                          class="text-left hover:underline underline-offset-4 text-sm"
-                          title="ĞĞ°Ğ¶Ğ¼Ğ¸, Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ¸Ğ·Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ"
-                          @click="startEdit(p, 'categoryId')"
-                        >
-                          {{ p.category?.name || 'â€”' }}
-                        </button>
-                      </div>
-                    </td>
-
-                    <!-- price (inline editable) -->
-                    <td class="px-4 py-3 text-right tabular-nums">
-                      <div
-                        class="inline-flex items-center justify-end gap-2 rounded-lg px-2 py-1"
-                        :class="changedCells[cellKey(p.id, 'price')] ? 'bg-emerald-50' : ''"
-                      >
-                        <template v-if="editingCell?.id === p.id && editingCell.field === 'price'">
-                          <input
-                            v-model="editingValue"
-                            class="w-24 px-2 py-1 rounded-lg border border-gray-200 text-xs text-right"
-                            inputmode="decimal"
-                            @blur="onEditBlur"
-                            @keydown="onEditKeydown"
-                          />
-                          <span class="text-xs text-gray-500">â‚½</span>
-                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="saveEditClick">âœ”</button>
-                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="cancelEditClick">âœ–</button>
-                        </template>
-                        <button
-                          v-else
-                          class="hover:underline underline-offset-4"
-                          title="ĞĞ°Ğ¶Ğ¼Ğ¸, Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ¸Ğ·Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ"
-                          @click="startEdit(p, 'price')"
-                        >
-                          {{ p.price }} â‚½
-                        </button>
-                      </div>
-                    </td>
-                    <td class="px-4 py-3">
-                      <span class="inline-flex items-center px-2 py-1 rounded-lg text-xs border"
-                        :class="p.kind === 'blank' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'">
-                        {{ p.kind === 'blank' ? 'Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ°' : 'Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ñ‹Ğ¹ Ñ‚Ğ¾Ğ²Ğ°Ñ€' }}
-                      </span>
-                    </td>
-
-                    <!-- availability (inline editable) -->
-                    <td class="px-4 py-3">
-                      <div
-                        class="inline-flex items-center gap-2 rounded-lg px-2 py-1"
-                        :class="changedCells[cellKey(p.id, 'isAvailable')] ? 'bg-emerald-50' : ''"
-                      >
-                        <template v-if="editingCell?.id === p.id && editingCell.field === 'isAvailable'">
-                          <select
-                            v-model="editingValue"
-                            class="px-2 py-1 rounded-lg border border-gray-200 bg-white text-xs"
-                            @change="onEditBlur"
-                            @blur="onEditBlur"
-                            @keydown="onEditKeydown"
-                          >
-                            <option :value="true">Ğ² Ğ½Ğ°Ğ»Ğ¸Ñ‡Ğ¸Ğ¸</option>
-                            <option :value="false">Ğ½ĞµÑ‚</option>
-                          </select>
-                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="saveEditClick">âœ”</button>
-                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="cancelEditClick">âœ–</button>
-                        </template>
-                        <button
-                          v-else
-                          class="inline-flex items-center px-2 py-1 rounded-lg text-xs border hover:opacity-90"
-                          :class="p.isAvailable ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-gray-100 text-gray-600 border-gray-200'"
-                          title="ĞĞ°Ğ¶Ğ¼Ğ¸, Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ¸Ğ·Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ"
-                          @click="startEdit(p, 'isAvailable')"
-                        >
-                          {{ p.isAvailable ? 'Ğ² Ğ½Ğ°Ğ»Ğ¸Ñ‡Ğ¸Ğ¸' : 'Ğ½ĞµÑ‚' }}
-                        </button>
-                      </div>
-                    </td>
-
-                    <td class="px-4 py-3">
-                      <div
-                        class="inline-flex items-center gap-2 rounded-lg px-2 py-1"
-                        :class="changedCells[cellKey(p.id, 'isActive')] ? 'bg-emerald-50' : ''"
-                      >
-                        <template v-if="editingCell?.id === p.id && editingCell.field === 'isActive'">
-                          <select
-                            v-model="editingValue"
-                            class="px-2 py-1 rounded-lg border border-gray-200 bg-white text-xs"
-                            @change="onEditBlur"
-                            @blur="onEditBlur"
-                            @keydown="onEditKeydown"
-                          >
-                            <option :value="true">Ğ°ĞºÑ‚Ğ¸Ğ²ĞµĞ½</option>
-                            <option :value="false">ÑĞºÑ€Ñ‹Ñ‚</option>
-                          </select>
-                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="saveEditClick">âœ”</button>
-                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="cancelEditClick">âœ–</button>
-                        </template>
-                        <button
-                          v-else
-                          class="inline-flex items-center px-2 py-1 rounded-lg text-xs border hover:opacity-90"
-                          :class="p.isActive !== false ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-100 text-gray-600 border-gray-200'"
-                          title="ĞĞ°Ğ¶Ğ¼Ğ¸, Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ¸Ğ·Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ"
-                          @click="startEdit(p, 'isActive')"
-                        >
-                          {{ p.isActive !== false ? 'Ğ°ĞºÑ‚Ğ¸Ğ²ĞµĞ½' : 'ÑĞºÑ€Ñ‹Ñ‚' }}
-                        </button>
-                      </div>
-                    </td>
-                    <td class="px-4 py-3 text-right tabular-nums">
-                      <span v-if="p.kind === 'finished'">{{ p.stockQty ?? 0 }}</span>
-                      <span v-else class="text-gray-400">â€”</span>
-                    </td>
-                    <td class="px-4 py-3 text-right">
-                      <div class="inline-flex items-center gap-2">
-                        <button class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="editProduct(p)">
-                          Ğ ĞµĞ´Ğ°ĞºÑ‚Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ
-                        </button>
-                        <button class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="cloneProduct(p)">
-                          ĞšĞ¾Ğ¿Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ
-                        </button>
-                        <button
-                          v-if="p.isActive !== false"
-                          class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
-                          @click="setProductActive(p, false)"
-                        >
-                          Ğ’Ñ‹ĞºĞ»ÑÑ‡Ğ¸Ñ‚ÑŒ
-                        </button>
-                        <button
-                          v-else
-                          class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
-                          @click="setProductActive(p, true)"
-                        >
-                          Ğ’ĞºĞ»ÑÑ‡Ğ¸Ñ‚ÑŒ
-                        </button>
-
-<button
-  v-if="!p.archived"
-  class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
-  @click="archiveProduct(p.id)"
->
-  Ğ’ Ğ°Ñ€Ñ…Ğ¸Ğ²
-</button>
-<button
-  v-else
-  class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
-  @click="unarchiveProduct(p.id)"
->
-  Ğ˜Ğ· Ğ°Ñ€Ñ…Ğ¸Ğ²Ğ°
-</button>
-
-                      </div>
-                    </td>
-                  </tr>
-                  <tr v-if="products.length === 0" class="border-t border-slate-100">
-                    <td colspan="10" class="px-5 py-12 text-center text-slate-500">
-                      <div class="text-4xl mb-2">ğŸ“¦</div>
-                      <div>Ğ¢Ğ¾Ğ²Ğ°Ñ€Ñ‹ Ğ½Ğµ Ğ½Ğ°Ğ¹Ğ´ĞµĞ½Ñ‹</div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </AdminCard>
-      </div>
-
-      <!-- Product modal (create/edit) -->
-      <!-- Clone modal -->
-      <div v-if="showCloneModal" class="fixed inset-0 z-[1100] flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/30" @click="showCloneModal = false"></div>
-        <div class="relative w-full max-w-2xl rounded-2xl border border-gray-200 bg-white shadow-xl overflow-hidden">
-          <div class="flex items-start justify-between gap-3 p-4 border-b border-gray-100">
-            <div>
-              <div class="text-sm font-semibold">ĞšĞ»Ğ¾Ğ½Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€</div>
-              <div class="text-xs text-gray-500">
-                Ğ¡Ğ¾Ğ·Ğ´Ğ°ÑÑ‚ÑÑ Ğ½Ğ¾Ğ²Ñ‹Ğ¹ Ñ‚Ğ¾Ğ²Ğ°Ñ€-Ñ‡ĞµÑ€Ğ½Ğ¾Ğ²Ğ¸Ğº (ÑĞºÑ€Ñ‹Ñ‚). Slug Ğ¸ Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ» Ğ³ĞµĞ½ĞµÑ€Ğ¸Ñ€ÑƒÑÑ‚ÑÑ Ğ·Ğ°Ğ½Ğ¾Ğ²Ğ¾.
-              </div>
-              <div v-if="cloneSourceProduct" class="text-xs text-gray-600 mt-1">
-                Ğ˜ÑÑ‚Ğ¾Ñ‡Ğ½Ğ¸Ğº: <span class="font-medium">{{ cloneSourceProduct.name }}</span> ({{ cloneSourceProduct.article }})
-              </div>
-            </div>
-            <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="showCloneModal = false">Ğ—Ğ°ĞºÑ€Ñ‹Ñ‚ÑŒ</button>
-          </div>
-
-          <div class="p-4 space-y-4">
-            <div class="rounded-2xl border border-gray-200 p-4">
-              <div class="text-sm font-semibold">ĞšĞ°ĞºĞ¸Ğµ Ğ¿Ğ¾Ğ»Ñ ĞºĞ¾Ğ¿Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ</div>
-              <div class="text-xs text-gray-500 mt-1">ĞšĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ Ğ¾Ğ±ÑĞ·Ğ°Ñ‚ĞµĞ»ÑŒĞ½Ğ° â€” Ğ±ÑƒĞ´ĞµÑ‚ ÑĞºĞ¾Ğ¿Ğ¸Ñ€Ğ¾Ğ²Ğ°Ğ½Ğ° Ğ² Ğ»ÑĞ±Ğ¾Ğ¼ ÑĞ»ÑƒÑ‡Ğ°Ğµ.</div>
-
-              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-                <label v-for="k in ['name','price','weight','city','isAvailable','kind','description','specs']" :key="k" class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200">
-                  <input type="checkbox" v-model="cloneFields[k]" />
-                  <span>{{ FIELD_LABELS[k] || k }}</span>
-                </label>
-                <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 opacity-80">
-                  <input type="checkbox" checked disabled />
-                  <span>{{ FIELD_LABELS.categoryId }}</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-gray-200 p-4">
-              <label class="flex items-center gap-2 text-sm">
-                <input type="checkbox" v-model="cloneIncludeImages" />
-                <span>ĞšĞ¾Ğ¿Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ Ñ„Ğ¾Ñ‚Ğ¾ (ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ Ğ¿Ğ¾Ñ€ÑĞ´Ğ¾Ğº)</span>
-              </label>
-              <div class="text-xs text-gray-500 mt-1">Ğ¤Ğ¾Ñ‚Ğ¾ ĞºĞ¾Ğ¿Ğ¸Ñ€ÑƒÑÑ‚ÑÑ ĞºĞ°Ğº Ğ·Ğ°Ğ¿Ğ¸ÑĞ¸ (URL Ñ‚Ğ¾Ñ‚ Ğ¶Ğµ), Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ±Ñ‹Ğ»Ğ¾ Ğ±Ñ‹ÑÑ‚Ñ€Ğ¾.</div>
-            </div>
-
-            <div class="flex items-center justify-end gap-2">
-              <button class="px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-100 text-sm" type="button" @click="showCloneModal = false">ĞÑ‚Ğ¼ĞµĞ½Ğ°</button>
-              <button class="px-3 py-2 rounded-xl bg-black text-white hover:opacity-90 text-sm" type="button" @click="confirmClone">ĞšĞ»Ğ¾Ğ½Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div v-if="showProductModal" class="fixed inset-0 z-[1100] flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/30" @click="showProductModal = false"></div>
-        <div class="relative w-full max-w-5xl rounded-2xl border border-gray-200 bg-white shadow-xl overflow-hidden">
-          <div class="flex items-start justify-between gap-3 p-4 border-b border-gray-100">
-            <div>
-              <div class="text-sm font-semibold">{{ productForm.id ? 'Ğ ĞµĞ´Ğ°ĞºÑ‚Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€' : 'ĞĞ¾Ğ²Ñ‹Ğ¹ Ñ‚Ğ¾Ğ²Ğ°Ñ€' }}</div>
-              <div class="text-xs text-gray-500">Ğ’ÑĞµ Ğ¿Ğ¾Ğ»Ñ Ğ¸ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ° ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½Ğ¾Ğº â€” Ğ·Ğ´ĞµÑÑŒ Ğ¶Ğµ. UI ĞºĞ°Ñ‚Ğ°Ğ»Ğ¾Ğ³Ğ° Ñ‚ĞµĞ¿ĞµÑ€ÑŒ Ğ±ĞµĞ· Ğ±Ğ¾ĞºĞ¾Ğ²Ğ¾Ğ¹ Ñ„Ğ¾Ñ€Ğ¼Ñ‹.</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button
-                class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
-                type="button"
-                @click="openProductPreview"
-              >
-                ĞŸÑ€ĞµĞ´Ğ¿Ñ€Ğ¾ÑĞ¼Ğ¾Ñ‚Ñ€
-              </button>
-              <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="resetProductForm">Ğ¡Ğ±Ñ€Ğ¾Ñ</button>
-              <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="showProductModal = false">Ğ—Ğ°ĞºÑ€Ñ‹Ñ‚ÑŒ</button>
-            </div>
-          </div>
-
-          <div class="px-4 pt-3 border-b border-gray-100">
-            <div class="inline-flex items-center rounded-xl border border-gray-200 bg-gray-50 p-1 text-xs">
-              <button
-                type="button"
-                class="px-3 py-1.5 rounded-lg"
-                :class="productModalTab === 'edit' ? 'bg-white border border-gray-200 shadow-sm' : 'hover:bg-gray-100'"
-                @click="productModalTab = 'edit'"
-              >
-                Ğ”Ğ°Ğ½Ğ½Ñ‹Ğµ
-              </button>
-              <button
-                type="button"
-                class="px-3 py-1.5 rounded-lg"
-                :class="productModalTab === 'history' ? 'bg-white border border-gray-200 shadow-sm' : 'hover:bg-gray-100'"
-                @click="productModalTab = 'history'"
-              >
-                Ğ˜ÑÑ‚Ğ¾Ñ€Ğ¸Ñ
-              </button>
-            </div>
-          </div>
-
-          <div v-if="productModalTab === 'edit'" class="max-h-[75vh] overflow-y-auto p-4 space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div class="grid grid-cols-2 gap-2">
-                <input v-model="productForm.slug" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="slug" />
-                <input v-model="productForm.article" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ»" />
-              </div>
-              <input v-model="productForm.name" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="Ğ½Ğ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ" />
-              <div class="grid grid-cols-2 gap-2">
-                <input v-model="productForm.price" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="Ñ†ĞµĞ½Ğ° (Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€ 590.00)" />
-                <input v-model="productForm.weight" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="Ğ²ĞµÑ (ĞºĞ³), Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€ 0.5" />
-              </div>
-              <select v-model="productForm.categoryId" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
-                <option value="" disabled>ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ</option>
-                <option v-for="c in categoryOptions" :key="c.id" :value="c.id" :disabled="c.isRoot">
-                  {{ c.level === 1 ? 'â€” ' : '' }}{{ c.name }}
-                </option>
-              </select>
-              <select v-model="productForm.city" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
-                <option value="">Ğ³Ğ¾Ñ€Ğ¾Ğ´ (Ğ½Ğµ ÑƒĞºĞ°Ğ·Ğ°Ğ½)</option>
-                <option v-for="c in cities" :key="c.code" :value="c.code">{{ c.name || c.code }} ({{ c.code }})</option>
-              </select>
-              <select v-model="productForm.kind" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
-                <option value="finished">Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ñ‹Ğ¹ Ñ‚Ğ¾Ğ²Ğ°Ñ€</option>
-                <option value="blank">Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ°</option>
-              </select>
-              <label class="flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-gray-200">
-                <input type="checkbox" v-model="productForm.isActive" />
-                <span>ĞĞºÑ‚Ğ¸Ğ²ĞµĞ½</span>
-              </label>
-              <label class="flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-gray-200">
-                <input type="checkbox" v-model="productForm.isAvailable" />
-                <span>Ğ”Ğ¾ÑÑ‚ÑƒĞ¿ĞµĞ½ (Ğ² Ğ½Ğ°Ğ»Ğ¸Ñ‡Ğ¸Ğ¸)</span>
-              </label>
-              <label class="flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-gray-200">
-                <input type="checkbox" v-model="createMoreInModal" :disabled="!!productForm.id" />
-                <span>Ğ¡Ğ¾Ğ·Ğ´Ğ°Ñ‚ÑŒ ĞµÑ‰Ñ‘ (Ğ¿Ğ¾ÑĞ»Ğµ ÑĞ¾Ñ…Ñ€Ğ°Ğ½ĞµĞ½Ğ¸Ñ Ğ¾Ñ‡Ğ¸ÑÑ‚Ğ¸Ñ‚ÑŒ Ñ„Ğ¾Ñ€Ğ¼Ñƒ)</span>
-              </label>
-            </div>
-
-            <textarea v-model="productForm.description" class="px-3 py-2 rounded-xl border border-gray-200 text-sm min-h-[110px] w-full" placeholder="Ğ¾Ğ¿Ğ¸ÑĞ°Ğ½Ğ¸Ğµ" />
-
-            <!-- Production / BOM -->
-            <div class="rounded-2xl border border-gray-200 p-4">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="text-sm font-semibold">ĞŸÑ€Ğ¾Ğ¸Ğ·Ğ²Ğ¾Ğ´ÑÑ‚Ğ²Ğ¾ / Ğ—Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸</div>
-                  <div class="text-xs text-gray-500">Ğ ĞµÑ†ĞµĞ¿Ñ‚ (BOM): ĞºĞ°ĞºĞ¸Ğµ Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸ Ğ½ÑƒĞ¶Ğ½Ñ‹ Ğ½Ğ° 1 ĞµĞ´Ğ¸Ğ½Ğ¸Ñ†Ñƒ Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ğ¾Ğ³Ğ¾ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°.</div>
-                </div>
-                <div class="text-xs" :class="productForm.kind === 'finished' ? (bomItems.length ? 'text-emerald-700' : 'text-amber-700') : 'text-gray-500'">
-                  <template v-if="productForm.kind !== 'finished'">Ğ´Ğ¾ÑÑ‚ÑƒĞ¿Ğ½Ğ¾ Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ´Ğ»Ñ Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ğ¾Ğ³Ğ¾ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°</template>
-                  <template v-else>Ñ€ĞµÑ†ĞµĞ¿Ñ‚: {{ bomItems.length ? 'ĞµÑÑ‚ÑŒ' : 'Ğ½ĞµÑ‚' }}</template>
-                </div>
-              </div>
-
-              <div v-if="!productForm.id" class="mt-3 text-xs text-gray-500">Ğ¡Ğ½Ğ°Ñ‡Ğ°Ğ»Ğ° ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸ Ñ‚Ğ¾Ğ²Ğ°Ñ€, Ğ¿Ğ¾Ñ‚Ğ¾Ğ¼ Ğ¼Ğ¾Ğ¶Ğ½Ğ¾ Ğ¿Ñ€Ğ¸Ğ²ÑĞ·Ğ°Ñ‚ÑŒ Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸.</div>
-
-              <div v-else class="mt-3 space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <input
-                    v-model="blanksQ"
-                    class="px-3 py-2 rounded-xl border border-gray-200 text-sm w-full sm:max-w-[320px]"
-                    placeholder="Ğ¿Ğ¾Ğ¸ÑĞº Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ğ¾Ğº..."
-                    @input="() => loadBlankProducts(blanksQ)"
-                  />
-                  <div class="text-xs text-gray-500" v-if="blanksLoading">Ğ·Ğ°Ğ³Ñ€ÑƒĞ¶Ğ°Ñ...</div>
-                </div>
-
-                <div v-if="bomError" class="text-xs text-red-600">{{ bomError }}</div>
-                <div v-if="bomLoading" class="text-xs text-gray-500">Ğ—Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ° Ñ€ĞµÑ†ĞµĞ¿Ñ‚Ğ°...</div>
-
-                <div v-if="productForm.kind !== 'finished'" class="text-xs text-gray-500">
-                  Ğ­Ñ‚Ğ¾Ñ‚ Ñ‚Ğ¾Ğ²Ğ°Ñ€ Ğ¿Ğ¾Ğ¼ĞµÑ‡ĞµĞ½ ĞºĞ°Ğº Â«Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ°Â». Ğ ĞµÑ†ĞµĞ¿Ñ‚ Ğ·Ğ°Ğ´Ğ°Ñ‘Ñ‚ÑÑ Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ´Ğ»Ñ Â«Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ğ¾Ğ³Ğ¾ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°Â».
-                </div>
-
-                <div v-else class="space-y-2">
-                  <div v-if="!bomItems.length" class="text-xs text-gray-500">ĞŸĞ¾ĞºĞ° Ğ½ĞµÑ‚ Ğ¿Ğ¾Ğ·Ğ¸Ñ†Ğ¸Ğ¹. Ğ”Ğ¾Ğ±Ğ°Ğ²ÑŒ Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºÑƒ Ğ½Ğ¸Ğ¶Ğµ.</div>
-
-                  <div v-for="(row, idx) in bomItems" :key="idx" class="grid grid-cols-1 md:grid-cols-[1fr_120px_auto] gap-2">
-                    <select v-model.number="row.componentProductId" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
-                      <option :value="0" disabled>Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ°...</option>
-                      <option v-for="bp in blankProducts" :key="bp.id" :value="bp.id">
-                        {{ bp.name }} ({{ bp.article }})
-                      </option>
-                    </select>
-                    <input v-model.number="row.qty" type="number" min="0.0001" step="0.1" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="qty" />
-                    <button type="button" class="px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-100 text-sm" @click="removeBomRow(idx)">Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ</button>
-                  </div>
-
-                  <div class="flex items-center justify-between gap-2 pt-1">
-                    <button type="button" class="px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-100 text-sm" @click="addBomRow">
-                      + Ğ”Ğ¾Ğ±Ğ°Ğ²Ğ¸Ñ‚ÑŒ Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºÑƒ
-                    </button>
-                    <div class="text-xs text-gray-500">Ğ¡Ğ¾Ñ…Ñ€Ğ°Ğ½ÑĞµÑ‚ÑÑ Ğ²Ğ¼ĞµÑÑ‚Ğµ Ñ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ¾Ğ¼</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Images -->
-            <div class="rounded-2xl border border-gray-200 p-4">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="text-sm font-semibold">Ğ˜Ğ·Ğ¾Ğ±Ñ€Ğ°Ğ¶ĞµĞ½Ğ¸Ñ</div>
-                  <div class="text-xs text-gray-500">ĞœĞ¾Ğ¶Ğ½Ğ¾ Ğ´Ğ¾Ğ±Ğ°Ğ²Ğ¸Ñ‚ÑŒ Ğ½ĞµÑĞºĞ¾Ğ»ÑŒĞºĞ¾. ĞŸĞµÑ€Ğ²Ğ°Ñ â€” Ğ¸ÑĞ¿Ğ¾Ğ»ÑŒĞ·ÑƒĞµÑ‚ÑÑ ĞºĞ°Ğº Ğ¿Ñ€ĞµĞ²ÑŒÑ.</div>
-                </div>
-                <div class="text-xs text-gray-500" v-if="!productForm.id">Ğ¡Ğ½Ğ°Ñ‡Ğ°Ğ»Ğ° ÑĞ¾Ñ…Ñ€Ğ°Ğ½Ğ¸ Ñ‚Ğ¾Ğ²Ğ°Ñ€</div>
-              </div>
-              <div class="mt-3 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3">
-                <div
-                  class="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-600"
-                  :class="!productForm.id ? 'opacity-60' : 'hover:bg-gray-100'"
-                  @dragover.prevent
-                  @drop.prevent="(e:any) => productForm.id && onDropUpload(productForm.id, e)"
-                >
-                  <div class="font-medium text-gray-700">Drag & Drop ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºĞ¸ ÑÑĞ´Ğ°</div>
-                  <div class="text-xs text-gray-500 mt-1">Ğ¸Ğ»Ğ¸ Ğ²Ñ‹Ğ±ĞµÑ€Ğ¸ Ñ„Ğ°Ğ¹Ğ»Ñ‹ ĞºĞ½Ğ¾Ğ¿ĞºĞ¾Ğ¹ ÑĞ¿Ñ€Ğ°Ğ²Ğ°. ĞŸĞµÑ€Ğ²Ğ°Ñ ĞºĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºĞ° â€” Ğ¿Ñ€ĞµĞ²ÑŒÑ.</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    class="text-xs"
-                    :disabled="!productForm.id"
-                    @change="(e:any) => productForm.id && uploadImages(productForm.id, e.target.files)"
-                  />
-                </div>
-              </div>
-
-              <div v-if="orderedProductImages.length" class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
-                <div
-                  v-for="(img, idx) in orderedProductImages"
-                  :key="img.id || img.url"
-                  class="rounded-2xl border border-gray-200 bg-white overflow-hidden"
-                  draggable="true"
-                  @dragstart="onImageDragStart(idx)"
-                  @dragover.prevent
-                  @drop.prevent="() => productForm.id && onImageDrop(productForm.id, idx)"
-                >
-                  <div class="aspect-square bg-gray-50">
-                    <img :src="imageUrl(img.url)" class="h-full w-full object-cover" loading="lazy" />
-                  </div>
-                  <div class="p-2 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-[11px] text-gray-500">#{{ idx + 1 }}</span>
-                      <span v-if="idx === 0" class="text-[11px] px-2 py-0.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700">Ğ¿Ñ€ĞµĞ²ÑŒÑ</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                      <button
-                        class="px-2 py-1 rounded-xl border border-gray-200 hover:bg-gray-100 text-[11px]"
-                        type="button"
-                        @click="() => { const el = document.getElementById('replace-img-' + img.id) as HTMLInputElement | null; el?.click() }"
-                        :disabled="!productForm.id"
-                      >
-                        Ğ—Ğ°Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ
-                      </button>
-                      <button
-                        class="px-2 py-1 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-[11px]"
-                        type="button"
-                        @click="productForm.id && deleteImage(productForm.id, img)"
-                        :disabled="!productForm.id"
-                      >
-                        Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ
-                      </button>
-                    </div>
-                    <input
-                      :id="'replace-img-' + img.id"
-                      type="file"
-                      accept="image/*"
-                      class="hidden"
-                      @change="(e:any) => productForm.id && replaceImage(productForm.id, img, e.target.files?.[0])"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Specs -->
-            <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 space-y-3">
-              <div class="text-sm font-semibold">Ğ¥Ğ°Ñ€Ğ°ĞºÑ‚ĞµÑ€Ğ¸ÑÑ‚Ğ¸ĞºĞ¸ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°</div>
-              <div class="text-xs text-gray-500">ĞŸÑƒÑÑ‚Ñ‹Ğµ Ğ¿Ğ¾Ğ»Ñ Ğ½Ğ° ÑÑ‚Ñ€Ğ°Ğ½Ğ¸Ñ†Ğµ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ° Ğ½Ğµ Ğ¿Ğ¾ĞºĞ°Ğ·Ñ‹Ğ²Ğ°ÑÑ‚ÑÑ.</div>
-
-              <div v-for="group in Array.from(new Set(SPEC_FIELDS.map((x) => x.group)))" :key="group" class="rounded-xl bg-white border border-gray-200 p-3">
-                <div class="text-sm font-medium mb-2">{{ group }}</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <template v-for="f in SPEC_FIELDS.filter((x) => x.group === group)" :key="f.key">
-                    <div class="space-y-1">
-                      <div class="text-[11px] text-gray-600">{{ f.label }}</div>
-                      <select v-if="f.type === 'select'" v-model="specForm[f.key]" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
-                        <option value="">â€”</option>
-                        <option v-for="opt in (f.options || [])" :key="opt" :value="opt">{{ opt }}</option>
-                      </select>
-                      <input v-else v-model="specForm[f.key]" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" :placeholder="f.placeholder || ''" />
-                    </div>
-                  </template>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div v-else class="max-h-[75vh] overflow-y-auto p-4">
-            <div v-if="historyError" class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-              {{ historyError }}
-            </div>
-            <div v-else-if="historyLoading" class="text-sm text-gray-500">Ğ—Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ° Ğ¸ÑÑ‚Ğ¾Ñ€Ğ¸Ğ¸â€¦</div>
-            <div v-else>
-              <div v-if="!productHistory.length" class="text-sm text-gray-500">ĞŸĞ¾ĞºĞ° Ğ½ĞµÑ‚ Ğ¸Ğ·Ğ¼ĞµĞ½ĞµĞ½Ğ¸Ğ¹.</div>
-              <div v-else class="space-y-2">
-                <div
-                  v-for="ev in productHistory"
-                  :key="ev.id"
-                  class="rounded-2xl border border-gray-200 bg-white p-3"
-                >
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="text-xs text-gray-500">
-                      {{ new Date(ev.createdAt).toLocaleString() }}
-                      <span v-if="ev.user" class="text-gray-600">Â· {{ ev.user.name }}</span>
-                    </div>
-                    <div class="text-[11px] px-2 py-0.5 rounded-full border border-gray-200 bg-gray-50 text-gray-600">
-                      {{ ev.action }}
-                    </div>
-                  </div>
-                  <div class="mt-2 text-sm" v-if="ev?.meta?.field">
-                    <div class="font-medium text-gray-800">{{ FIELD_LABELS[ev.meta.field] || ev.meta.field }}</div>
-                    <div class="mt-1 text-xs text-gray-600 break-all">
-                      <span class="text-gray-500">{{ formatHistoryValue(ev.meta.from) }}</span>
-                      <span class="mx-1">â†’</span>
-                      <span class="text-gray-900">{{ formatHistoryValue(ev.meta.to) }}</span>
-                    </div>
-                  </div>
-                  <div class="mt-2 text-sm" v-else>
-                    <div class="text-xs text-gray-600 break-all">{{ JSON.stringify(ev.meta || {}) }}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div v-if="productModalTab === 'edit'" class="p-4 border-t border-gray-100">
-            <button class="w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-sm hover:opacity-90" @click="saveProduct">
-              Ğ¡Ğ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Preview modal (inside admin, no navigation) -->
-      <div v-if="showPreviewModal" class="fixed inset-0 z-[1200] flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/40" @click="showPreviewModal = false"></div>
-        <div class="relative w-full max-w-5xl rounded-2xl border border-gray-200 bg-white shadow-xl overflow-hidden">
-          <div class="flex items-start justify-between gap-3 p-4 border-b border-gray-100">
-            <div>
-              <div class="text-sm font-semibold flex items-center gap-2">
-                ĞŸÑ€ĞµĞ´Ğ¿Ñ€Ğ¾ÑĞ¼Ğ¾Ñ‚Ñ€
-                <span class="text-[11px] px-2 py-0.5 rounded-full border border-gray-200 bg-gray-50 text-gray-600">Ñ‡ĞµÑ€Ğ½Ğ¾Ğ²Ğ¸Ğº</span>
-              </div>
-              <div class="text-xs text-gray-500">Ğ ĞµĞ½Ğ´ĞµÑ€ Ğ¸Ğ· Ñ‚ĞµĞºÑƒÑ‰Ğ¸Ñ… Ğ´Ğ°Ğ½Ğ½Ñ‹Ñ… Ñ„Ğ¾Ñ€Ğ¼Ñ‹ (Ğ´Ğ°Ğ¶Ğµ Ğ½ĞµÑĞ¾Ñ…Ñ€Ğ°Ğ½Ñ‘Ğ½Ğ½Ñ‹Ñ…).</div>
-            </div>
-            <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" type="button" @click="showPreviewModal = false">Ğ—Ğ°ĞºÑ€Ñ‹Ñ‚ÑŒ</button>
-          </div>
-
-          <div class="max-h-[75vh] overflow-y-auto p-4" v-if="previewDraft">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div>
-                <ProductGallery :images="previewDraft.images || []" :alt="previewDraft.name" />
-              </div>
-              <div class="space-y-4">
-                <h2 class="text-2xl font-semibold">{{ previewDraft.name }}</h2>
-                <div class="text-sm text-gray-500">ĞÑ€Ñ‚Ğ¸ĞºÑƒĞ»: {{ previewDraft.article || 'â€”' }}</div>
-                <div class="flex items-center gap-3">
-                  <ProductAvailabilityBadge :isAvailable="!!previewDraft.isAvailable" />
-                  <span v-if="!previewDraft.isActive" class="text-[11px] px-2 py-0.5 rounded-full border border-amber-200 bg-amber-50 text-amber-800">Ğ½Ğµ Ğ¾Ğ¿ÑƒĞ±Ğ»Ğ¸ĞºĞ¾Ğ²Ğ°Ğ½</span>
-                </div>
-
-                <ProductPriceBlock
-                  :retailPrice="previewDraft.retailPrice ?? previewDraft.price ?? 0"
-                  :wholesalePrice="previewDraft.wholesalePrice ?? null"
-                />
-
-                <div v-if="previewDraft.description" class="prose prose-sm max-w-none">
-                  <p class="whitespace-pre-wrap">{{ previewDraft.description }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div v-else class="p-4 text-sm text-gray-500">ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ ÑĞ¾Ğ±Ñ€Ğ°Ñ‚ÑŒ Ğ´Ğ°Ğ½Ğ½Ñ‹Ğµ Ğ¿Ñ€ĞµĞ´Ğ¿Ñ€Ğ¾ÑĞ¼Ğ¾Ñ‚Ñ€Ğ°.</div>
-        </div>
-      </div>
-
-      <!-- Categories -->
-      <div v-if="tab === 'categories'" class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-4">
-        <div class="rounded-2xl border border-gray-200 bg-white p-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="text-sm font-semibold">{{ catForm.id ? 'Ğ ĞµĞ´Ğ°ĞºÑ‚Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ' : 'ĞĞ¾Ğ²Ğ°Ñ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ' }}</div>
-              <div class="text-xs text-gray-500">Ğ£Ğ´Ğ°Ğ»ĞµĞ½Ğ¸Ğµ Ğ±Ğ»Ğ¾ĞºĞ¸Ñ€ÑƒĞµÑ‚ÑÑ, ĞµÑĞ»Ğ¸ Ğ²Ğ½ÑƒÑ‚Ñ€Ğ¸ ĞµÑÑ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹.</div>
-            </div>
-            <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="resetCatForm">
-              Ğ¡Ğ±Ñ€Ğ¾Ñ
-            </button>
-          </div>
-
-          <div class="mt-4 space-y-3">
-            <input v-model="catForm.slug" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="slug" />
-            <input v-model="catForm.name" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="Ğ½Ğ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ" />
-
-            <div class="rounded-xl border border-gray-200 p-3">
-              <div class="flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-xs font-semibold text-gray-700">ĞšĞ°Ñ€Ñ‚Ğ¸Ğ½ĞºĞ° ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ğ¸</div>
-                  <div class="text-[11px] text-gray-500">Ğ—Ğ°Ğ³Ñ€ÑƒĞ¶Ğ°ĞµÑ‚ÑÑ Ğ»Ğ¾ĞºĞ°Ğ»ÑŒĞ½Ğ¾ Ğ² backend/uploads/static/categories</div>
-                </div>
-                <input type="file" accept="image/*" class="text-xs" @change="uploadCategoryImage" />
-              </div>
-              <div class="mt-2 flex items-center gap-3">
-                <div class="h-12 w-20 rounded-xl border border-gray-200 bg-gray-50 overflow-hidden">
-                  <img v-if="catForm.imageUrl" :src="imageUrl(catForm.imageUrl)" class="h-full w-full object-cover" />
-                </div>
-                <input v-model="catForm.imageUrl" class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs" placeholder="/uploads/static/categories/..." />
-              </div>
-            </div>
-            <select v-model="catForm.parentId" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
-              <option :value="null">Ğ Ğ¾Ğ´Ğ¸Ñ‚ĞµĞ»ÑŒÑĞºĞ°Ñ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ: Ğ½ĞµÑ‚ (ĞºĞ¾Ñ€Ğ½ĞµĞ²Ğ°Ñ)</option>
-              <option v-for="r in roots" :key="r.id" :value="r.id">Ğ Ğ¾Ğ´Ğ¸Ñ‚ĞµĞ»ÑŒ: {{ r.name }}</option>
-            </select>
-
-            <div class="grid grid-cols-2 gap-2">
-              <input v-model.number="catForm.sortOrder" type="number" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="Ğ¿Ğ¾Ñ€ÑĞ´Ğ¾Ğº" />
-              <label class="flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-gray-200">
-                <input type="checkbox" v-model="catForm.isActive" />
-                <span>ĞĞºÑ‚Ğ¸Ğ²Ğ½Ğ°</span>
-              </label>
-            </div>
-            <textarea v-model="catForm.description" class="px-3 py-2 rounded-xl border border-gray-200 text-sm min-h-[90px]" placeholder="Ğ¾Ğ¿Ğ¸ÑĞ°Ğ½Ğ¸Ğµ" />
-            <button class="w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-sm hover:opacity-90" @click="saveCategory">
-              Ğ¡Ğ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ
-            </button>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-gray-200 bg-white overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead class="bg-gray-50 text-xs text-gray-600">
-                <tr>
-                  <th class="text-left px-4 py-3">ĞšĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ</th>
-                  <th class="text-left px-4 py-3">Slug</th>
-                  <th class="text-right px-4 py-3">Ğ”ĞµĞ¹ÑÑ‚Ğ²Ğ¸Ñ</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="opt in categoryOptions" :key="opt.id" class="border-t border-gray-100">
-                  <td class="px-4 py-3">
-                    <div class="font-medium" :class="opt.level === 1 ? 'pl-4 text-gray-900' : ''">
-                      {{ opt.level === 1 ? 'â†³' : '' }} {{ categoryById[opt.id]?.name }}
-                    </div>
-                    <div class="text-xs text-gray-500" v-if="categoryById[opt.id]?.parent">
-                      ĞŸĞ¾Ğ´ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ: {{ categoryById[opt.id]?.parent?.name }}
-                    </div>
-                    <div class="text-xs text-gray-500" v-if="categoryById[opt.id]?.description">{{ categoryById[opt.id]?.description }}</div>
-                    <div class="text-[11px] text-gray-400" v-if="categoryById[opt.id]?.isActive === false">Ğ½ĞµĞ°ĞºÑ‚Ğ¸Ğ²Ğ½Ğ°</div>
-                  </td>
-                  <td class="px-4 py-3 font-mono text-xs text-gray-600">{{ categoryById[opt.id]?.slug }}</td>
-                  <td class="px-4 py-3 text-right">
-                    <div class="inline-flex gap-2">
-                      <button class="px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="editCategory(categoryById[opt.id])">
-                        Ğ ĞµĞ´Ğ°ĞºÑ‚Ğ¸Ñ€Ğ¾Ğ²Ğ°Ñ‚ÑŒ
-                      </button>
-                      <button class="px-3 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs" @click="deleteCategory(opt.id)">
-                        Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr v-if="categories.length === 0" class="border-t border-gray-100">
-                  <td colspan="3" class="px-4 py-8 text-center text-gray-500">ĞšĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ğ¹ Ğ½ĞµÑ‚</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cities -->
-      <div v-if="tab === 'cities'" class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-4">
-        <div class="rounded-2xl border border-gray-200 bg-white p-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="text-sm font-semibold">Ğ“Ğ¾Ñ€Ğ¾Ğ´Ğ°</div>
-              <div class="text-xs text-gray-500">Ğ­Ñ‚Ğ¸ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ° Ğ¸ÑĞ¿Ğ¾Ğ»ÑŒĞ·ÑƒÑÑ‚ÑÑ Ğ² Ğ²Ñ‹Ğ±Ğ¾Ñ€Ğµ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ° Ğ¸ Ğ² Ğ¿Ğ¾Ğ»Ğµ Â«Ğ³Ğ¾Ñ€Ğ¾Ğ´Â» Ñƒ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°.</div>
-            </div>
-          </div>
-
-          <div class="mt-4 space-y-2">
-            <div class="grid grid-cols-3 gap-2">
-              <input v-model="cityForm.code" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="BIR" />
-              <input v-model="cityForm.regionCode" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="79" />
-              <input v-model="cityForm.name" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="Ğ‘Ğ¸Ñ€Ğ¾Ğ±Ğ¸Ğ´Ğ¶Ğ°Ğ½" />
-            </div>
-            <button class="w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-sm hover:opacity-90" @click="saveCity">
-              Ğ”Ğ¾Ğ±Ğ°Ğ²Ğ¸Ñ‚ÑŒ / Ğ¾Ğ±Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑŒ
-            </button>
-            <div class="text-[11px] text-gray-500">Ğ’Ğ¸Ñ‚Ñ€Ğ¸Ğ½Ğµ Ğ½ÑƒĞ¶ĞµĞ½ Ğ¼Ğ¸Ğ½Ğ¸Ğ¼ÑƒĞ¼ Ğ¾Ğ´Ğ¸Ğ½ Ğ³Ğ¾Ñ€Ğ¾Ğ´ (ĞµÑĞ»Ğ¸ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ Ğ²ÑĞµ â€” Ğ±ÑƒĞ´ĞµÑ‚ ÑĞ¾Ğ·Ğ´Ğ°Ğ½ Ğ´ĞµÑ„Ğ¾Ğ»Ñ‚Ğ½Ñ‹Ğ¹).</div>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-gray-200 bg-white overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead class="bg-gray-50 text-xs text-gray-600">
-                <tr>
-                  <th class="text-left px-4 py-3">ĞšĞ¾Ğ´</th>
-                  <th class="text-left px-4 py-3">Ğ ĞµĞ³Ğ¸Ğ¾Ğ½</th>
-                  <th class="text-left px-4 py-3">ĞĞ°Ğ·Ğ²Ğ°Ğ½Ğ¸Ğµ</th>
-                  <th class="text-right px-4 py-3">Ğ”ĞµĞ¹ÑÑ‚Ğ²Ğ¸Ñ</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="c in cities" :key="c.code" class="border-t border-gray-100">
-                  <td class="px-4 py-3 font-mono text-xs text-gray-600">{{ c.code }}</td>
-                  <td class="px-4 py-3 font-mono text-xs text-gray-600">{{ c.regionCode || '' }}</td>
-                  <td class="px-4 py-3">
-                    <div class="font-medium">{{ c.name || c.code }}</div>
-                  </td>
-                  <td class="px-4 py-3 text-right">
-                    <button class="px-3 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs" @click="deleteCity(c.code)">
-                      Ğ£Ğ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ
-                    </button>
-                  </td>
-                </tr>
-
-                <tr v-if="cities.length === 0" class="border-t border-gray-100">
-                  <td colspan="4" class="px-4 py-8 text-center text-gray-500">Ğ“Ğ¾Ñ€Ğ¾Ğ´Ğ¾Ğ² Ğ½ĞµÑ‚</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section></template>
+  if (fromCity) return Û];öÚ$z{-®éÜj×w&÷W"6Æ73Ò'&÷VæFVB×†Â&r×v†—FR&÷&FW"&÷&FW"Öw&’Ó#Ó2#à¢ÆF—b6Æ73Ò'FW‡B×6ÒföçBÖÖVF—VÒÖ"Ó"#ç·²w&÷W×ÓÂöF—cà¢ÆF—b6Æ73Ò&w&–Bw&–BÖ6öÇ2Ó6Ó¦w&–BÖ6öÇ2Ó"vÓ"#à¢ÇFV×ÆFRbÖf÷#Ò&b–â5T5ôd”TÄE2æf–ÇFW"‚‡‚’Óâ‚æw&÷WÓÓÒw&÷W’"¦¶W“Ò&bæ¶W’#à¢ÆF—b6Æ73Ò'76R×’Ó#à¢ÆF—b6Æ73Ò'FW‡BÕ³…ÒFW‡BÖw&’Óc#ç·²bæÆ&VÂ×ÓÂöF—cà¢Ç6VÆV7BbÖ–cÒ&bçG—RÓÓÒw6VÆV7Br"bÖÖöFVÃÒ'7V4f÷&Õ¶bæ¶W•Ò"6Æ73Ò'rÖgVÆÂ‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#&r×v†—FRFW‡B×6Ò#à¢Æ÷F–öâfÇVSÒ"#î(	CÂö÷F–öãà¢Æ÷F–öâbÖf÷#Ò&÷B–â†bæ÷F–öç2ÇÂµÒ’"¦¶W“Ò&÷B"§fÇVSÒ&÷B#ç·²÷B×ÓÂö÷F–öãà¢Â÷6VÆV7Cà¢Æ–çWBbÖVÇ6RbÖÖöFVÃÒ'7V4f÷&Õ¶bæ¶W•Ò"6Æ73Ò'rÖgVÆÂ‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×6Ò"§Æ6V†öÆFW#Ò&bçÆ6V†öÆFW"ÇÂrr"óà¢ÂöF—cà¢Â÷FV×ÆFSà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà ¢ÆF—bbÖVÇ6R6Æ73Ò&Ö‚Ö‚Õ³sWf…Ò÷fW&fÆ÷r×’ÖWFòÓB#à¢ÆF—bbÖ–cÒ&†—7F÷'”W'&÷""6Æ73Ò'&÷VæFVB×†Â&÷&FW"&÷&FW"ÖÖ&W"Ó#&rÖÖ&W"ÓS‚ÓB’Ó2FW‡B×6ÒFW‡BÖÖ&W"Óƒ#à¢·²†—7F÷'”W'&÷"×Ğ¢ÂöF—cà¢ÆF—bbÖVÇ6RÖ–cÒ&†—7F÷'”ÆöF–ær"6Æ73Ò'FW‡B×6ÒFW‡BÖw&’ÓS#í	}==}­-í(
+cÂöF—cà¢ÆF—bbÖVÇ6Sà¢ÆF—bbÖ–cÒ"&öGV7D†—7F÷'’æÆVæwF‚"6Æ73Ò'FW‡B×6ÒFW‡BÖw&’ÓS#í	ıí­İ]"}Í]İ]İ’ãÂöF—cà¢ÆF—bbÖVÇ6R6Æ73Ò'76R×’Ó"#à¢ÆF—`¢bÖf÷#Ò&Wb–â&öGV7D†—7F÷'’ ¢¦¶W“Ò&Wbæ–B ¢6Æ73Ò'&÷VæFVBÓ'†Â&÷&FW"&÷&FW"Öw&’Ó#&r×v†—FRÓ2 ¢à¢ÆF—b6Æ73Ò&fÆW‚fÆW‚×w&—FV×2Ö6VçFW"§W7F–g’Ö&WGvVVâvÓ"#à¢ÆF—b6Æ73Ò'FW‡B×‡2FW‡BÖw&’ÓS#à¢·²æWrFFR†Wbæ7&VFVDB’çFôÆö6ÆU7G&–ær‚’×Ğ¢Ç7âbÖ–cÒ&WbçW6W""6Æ73Ò'FW‡BÖw&’Óc#ì+r·²WbçW6W"ææÖR×ÓÂ÷7ãà¢ÂöF—cà¢ÆF—b6Æ73Ò'FW‡BÕ³…Ò‚Ó"’ÓãR&÷VæFVBÖgVÆÂ&÷&FW"&÷&FW"Öw&’Ó#&rÖw&’ÓSFW‡BÖw&’Óc#à¢·²Wbæ7F–öâ×Ğ¢ÂöF—cà¢ÂöF—cà¢ÆF—b6Æ73Ò&×BÓ"FW‡B×6Ò"bÖ–cÒ&WcòæÖWFòæf–VÆB#à¢ÆF—b6Æ73Ò&föçBÖÖVF—VÒFW‡BÖw&’Óƒ#ç·²d”TÄEôÄ$TÅ5¶WbæÖWFæf–VÆEÒÇÂWbæÖWFæf–VÆB×ÓÂöF—cà¢ÆF—b6Æ73Ò&×BÓFW‡B×‡2FW‡BÖw&’Óc'&V²ÖÆÂ#à¢Ç7â6Æ73Ò'FW‡BÖw&’ÓS#ç·²f÷&ÖD†—7F÷'•fÇVR†WbæÖWFæg&öÒ’×ÓÂ÷7ãà¢Ç7â6Æ73Ò&×‚Ó#î(i#Â÷7ãà¢Ç7â6Æ73Ò'FW‡BÖw&’Ó“#ç·²f÷&ÖD†—7F÷'•fÇVR†WbæÖWFçFò’×ÓÂ÷7ãà¢ÂöF—cà¢ÂöF—cà¢ÆF—b6Æ73Ò&×BÓ"FW‡B×6Ò"bÖVÇ6Sà¢ÆF—b6Æ73Ò'FW‡B×‡2FW‡BÖw&’Óc'&V²ÖÆÂ#ç·²¥4ôâç7G&–æv–g’†WbæÖWFÇÂ·Ò’×ÓÂöF—cà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà ¢ÆF—bbÖ–cÒ'&öGV7DÖöFÅF"ÓÓÒvVF—Br"6Æ73Ò'ÓB&÷&FW"×B&÷&FW"Öw&’Ó#à¢Æ'WGFöâ6Æ73Ò'rÖgVÆÂ‚Ó2’Ó"&÷VæFVB×†Â&r×6·’ÓcFW‡B×v†—FRFW‡B×6Ò†÷fW#¦÷6—G’Ó“"6Æ–6³Ò'6fU&öGV7B#à¢
+í]İ-À¢Âö'WGFöãà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà ¢ÂÒÒ&Wf–WrÖöFÂ†–ç6–FRFÖ–âÂæòæf–vF–öâ’ÒÓà¢ÆF—bbÖ–cÒ'6†÷u&Wf–WtÖöFÂ"6Æ73Ò&f—†VB–ç6WBÓ¢Õ³#ÒfÆW‚—FV×2Ö6VçFW"§W7F–g’Ö6VçFW"ÓB#à¢ÆF—b6Æ73Ò&'6öÇWFR–ç6WBÓ&rÖ&Æ6²óC"6Æ–6³Ò'6†÷u&Wf–WtÖöFÂÒfÇ6R#ãÂöF—cà¢ÆF—b6Æ73Ò'&VÆF—fRrÖgVÆÂÖ‚×rÓW†Â&÷VæFVBÓ'†Â&÷&FW"&÷&FW"Öw&’Ó#&r×v†—FR6†F÷r×†Â÷fW&fÆ÷rÖ†–FFVâ#à¢ÆF—b6Æ73Ò&fÆW‚—FV×2×7F'B§W7F–g’Ö&WGvVVâvÓ2ÓB&÷&FW"Ö"&÷&FW"Öw&’Ó#à¢ÆF—cà¢ÆF—b6Æ73Ò'FW‡B×6ÒföçB×6VÖ–&öÆBfÆW‚—FV×2Ö6VçFW"vÓ"#à¢	ı]MıíÍí- ¢Ç7â6Æ73Ò'FW‡BÕ³…Ò‚Ó"’ÓãR&÷VæFVBÖgVÆÂ&÷&FW"&÷&FW"Öw&’Ó#&rÖw&’ÓSFW‡BÖw&’Óc#í}]İí-£Â÷7ãà¢ÂöF—cà¢ÆF—b6Æ73Ò'FW‡B×‡2FW‡BÖw&’ÓS#í
+]İM]r-]­=RMİİ½RMíÍ²MmRİ]í]İİİ½R’ãÂöF—cà¢ÂöF—cà¢Æ'WGFöâ6Æ73Ò'‚Ó"ãR’ÓãR&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#†÷fW#¦&rÖw&’ÓFW‡B×‡2"G—SÒ&'WGFöâ"6Æ–6³Ò'6†÷u&Wf–WtÖöFÂÒfÇ6R#í	}­½-ÃÂö'WGFöãà¢ÂöF—cà ¢ÆF—b6Æ73Ò&Ö‚Ö‚Õ³sWf…Ò÷fW&fÆ÷r×’ÖWFòÓB"bÖ–cÒ'&Wf–WtG&gB#à¢ÆF—b6Æ73Ò&w&–Bw&–BÖ6öÇ2ÓÆs¦w&–BÖ6öÇ2Ó"vÓb#à¢ÆF—cà¢Å&öGV7DvÆÆW'’¦–ÖvW3Ò'&Wf–WtG&gBæ–ÖvW2ÇÂµÒ"¦ÇCÒ'&Wf–WtG&gBææÖR"óà¢ÂöF—cà¢ÆF—b6Æ73Ò'76R×’ÓB#à¢Æƒ"6Æ73Ò'FW‡BÓ'†ÂföçB×6VÖ–&öÆB#ç·²&Wf–WtG&gBææÖR×ÓÂöƒ#à¢ÆF—b6Æ73Ò'FW‡B×6ÒFW‡BÖw&’ÓS#í	-­=³¢·²&Wf–WtG&gBæ'F–6ÆRÇÂ~(	Br×ÓÂöF—cà¢ÆF—b6Æ73Ò&fÆW‚—FV×2Ö6VçFW"vÓ2#à¢Å&öGV7Df–Æ&–Æ—G”&FvR¦—4f–Æ&ÆSÒ"&Wf–WtG&gBæ—4f–Æ&ÆR"óà¢Ç7âbÖ–cÒ"&Wf–WtG&gBæ—47F—fR"6Æ73Ò'FW‡BÕ³…Ò‚Ó"’ÓãR&÷VæFVBÖgVÆÂ&÷&FW"&÷&FW"ÖÖ&W"Ó#&rÖÖ&W"ÓSFW‡BÖÖ&W"Óƒ#íİRíı=½­í-ÓÂ÷7ãà¢ÂöF—cà ¢Å&öGV7E&–6T&Æö6°¢§&WF–Å&–6SÒ'&Wf–WtG&gBç&WF–Å&–6Róò&Wf–WtG&gBç&–6Róò ¢§v†öÆW6ÆU&–6SÒ'&Wf–WtG&gBçv†öÆW6ÆU&–6RóòçVÆÂ ¢óà ¢ÆF—bbÖ–cÒ'&Wf–WtG&gBæFW67&—F–öâ"6Æ73Ò'&÷6R&÷6R×6ÒÖ‚×rÖæöæR#à¢Ç6Æ73Ò'v†—FW76R×&R×w&#ç·²&Wf–WtG&gBæFW67&—F–öâ×ÓÂ÷à¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà ¢ÆF—bbÖVÇ6R6Æ73Ò'ÓBFW‡B×6ÒFW‡BÖw&’ÓS#í	İR=M½íÂí-ÂMİİ½Rı]MıíÍí-ãÂöF—cà¢ÂöF—cà¢ÂöF—cà ¢ÂÒÒ6FVv÷&–W2ÒÓà¢ÆF—bbÖ–cÒ'F"ÓÓÒv6FVv÷&–W2r"6Æ73Ò&w&–Bw&–BÖ6öÇ2ÓÆs¦w&–BÖ6öÇ2Õ³3ƒ…óg%ÒvÓB#à¢ÆF—b6Æ73Ò'&÷VæFVBÓ'†Â&÷&FW"&÷&FW"Öw&’Ó#&r×v†—FRÓB#à¢ÆF—b6Æ73Ò&fÆW‚—FV×2×7F'B§W7F–g’Ö&WGvVVâvÓ2#à¢ÆF—cà¢ÆF—b6Æ73Ò'FW‡B×6ÒföçB×6VÖ–&öÆB#ç·²6Df÷&Òæ–Bò}
+]M­-í--Â­-]=íâr¢}	İí-ò­-]=íòr×ÓÂöF—cà¢ÆF—b6Æ73Ò'FW‡B×‡2FW‡BÖw&’ÓS#í
+=M½]İR½í­=]-òÂ]½‚-İ=-‚]-Â-í-²ãÂöF—cà¢ÂöF—cà¢Æ'WGFöâ6Æ73Ò'‚Ó"ãR’ÓãR&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#†÷fW#¦&rÖw&’ÓFW‡B×‡2"6Æ–6³Ò'&W6WD6Df÷&Ò#à¢
+í¢Âö'WGFöãà¢ÂöF—cà ¢ÆF—b6Æ73Ò&×BÓB76R×’Ó2#à¢Æ–çWBbÖÖöFVÃÒ&6Df÷&Òç6ÇVr"6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×6Ò"Æ6V†öÆFW#Ò'6ÇVr"óà¢Æ–çWBbÖÖöFVÃÒ&6Df÷&ÒææÖR"6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×6Ò"Æ6V†öÆFW#Ò-İ}-İR"óà ¢ÆF—b6Æ73Ò'&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#Ó2#à¢ÆF—b6Æ73Ò&fÆW‚—FV×2Ö6VçFW"§W7F–g’Ö&WGvVVâvÓ2#à¢ÆF—cà¢ÆF—b6Æ73Ò'FW‡B×‡2föçB×6VÖ–&öÆBFW‡BÖw&’Ós#í	­-İ­­-]=íƒÂöF—cà¢ÆF—b6Æ73Ò'FW‡BÕ³…ÒFW‡BÖw&’ÓS#í	}==m]-ò½í­½Íİâ"&6¶VæB÷WÆöG2÷7FF–2ö6FVv÷&–W3ÂöF—cà¢ÂöF—cà¢Æ–çWBG—SÒ&f–ÆR"66WCÒ&–ÖvRò¢"6Æ73Ò'FW‡B×‡2"6†ævSÒ'WÆöD6FVv÷'”–ÖvR"óà¢ÂöF—cà¢ÆF—b6Æ73Ò&×BÓ"fÆW‚—FV×2Ö6VçFW"vÓ2#à¢ÆF—b6Æ73Ò&‚Ó"rÓ#&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#&rÖw&’ÓS÷fW&fÆ÷rÖ†–FFVâ#à¢Æ–ÖrbÖ–cÒ&6Df÷&Òæ–ÖvUW&Â"§7&3Ò&–ÖvUW&Â†6Df÷&Òæ–ÖvUW&Â’"6Æ73Ò&‚ÖgVÆÂrÖgVÆÂö&¦V7BÖ6÷fW""óà¢ÂöF—cà¢Æ–çWBbÖÖöFVÃÒ&6Df÷&Òæ–ÖvUW&Â"6Æ73Ò&fÆW‚Ó‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×‡2"Æ6V†öÆFW#Ò"÷WÆöG2÷7FF–2ö6FVv÷&–W2òâââ"óà¢ÂöF—cà¢ÂöF—cà¢Ç6VÆV7BbÖÖöFVÃÒ&6Df÷&Òç&VçD–B"6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#&r×v†—FRFW‡B×6Ò#à¢Æ÷F–öâ§fÇVSÒ&çVÆÂ#í
+íM-]½Í­ò­-]=íó¢İ]"­íİ]-ò“Âö÷F–öãà¢Æ÷F–öâbÖf÷#Ò'"–â&ö÷G2"¦¶W“Ò'"æ–B"§fÇVSÒ'"æ–B#í
+íM-]½Ã¢·²"ææÖR×ÓÂö÷F–öãà¢Â÷6VÆV7Cà ¢ÆF—b6Æ73Ò&w&–Bw&–BÖ6öÇ2Ó"vÓ"#à¢Æ–çWBbÖÖöFVÂæçVÖ&W#Ò&6Df÷&Òç6÷'D÷&FW""G—SÒ&çVÖ&W""6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×6Ò"Æ6V†öÆFW#Ò-ıíıMí¢"óà¢ÆÆ&VÂ6Æ73Ò&fÆW‚—FV×2Ö6VçFW"vÓ"FW‡B×6Ò‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó##à¢Æ–çWBG—SÒ&6†V6¶&÷‚"bÖÖöFVÃÒ&6Df÷&Òæ—47F—fR"óà¢Ç7ãí	­--İÂ÷7ãà¢ÂöÆ&VÃà¢ÂöF—cà¢ÇFW‡F&VbÖÖöFVÃÒ&6Df÷&ÒæFW67&—F–öâ"6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×6ÒÖ–âÖ‚Õ³“…Ò"Æ6V†öÆFW#Ò-íıİR"óà¢Æ'WGFöâ6Æ73Ò'rÖgVÆÂ‚Ó2’Ó"&÷VæFVB×†Â&r×6·’ÓcFW‡B×v†—FRFW‡B×6Ò†÷fW#¦÷6—G’Ó“"6Æ–6³Ò'6fT6FVv÷'’#à¢
+í]İ-À¢Âö'WGFöãà¢ÂöF—cà¢ÂöF—cà ¢ÆF—b6Æ73Ò'&÷VæFVBÓ'†Â&÷&FW"&÷&FW"Öw&’Ó#&r×v†—FR÷fW&fÆ÷rÖ†–FFVâ#à¢ÆF—b6Æ73Ò&÷fW&fÆ÷r×‚ÖWFò#à¢ÇF&ÆR6Æ73Ò'rÖgVÆÂFW‡B×6Ò#à¢ÇF†VB6Æ73Ò&&rÖw&’ÓSFW‡B×‡2FW‡BÖw&’Óc#à¢ÇG#à¢ÇF‚6Æ73Ò'FW‡BÖÆVgB‚ÓB’Ó2#í	­-]=íóÂ÷Fƒà¢ÇF‚6Æ73Ò'FW‡BÖÆVgB‚ÓB’Ó2#å6ÇVsÂ÷Fƒà¢ÇF‚6Æ73Ò'FW‡B×&–v‡B‚ÓB’Ó2#í	M]--óÂ÷Fƒà¢Â÷G#à¢Â÷F†VCà¢ÇF&öG“à¢ÇG"bÖf÷#Ò&÷B–â6FVv÷'”÷F–öç2"¦¶W“Ò&÷Bæ–B"6Æ73Ò&&÷&FW"×B&÷&FW"Öw&’Ó#à¢ÇFB6Æ73Ò'‚ÓB’Ó2#à¢ÆF—b6Æ73Ò&föçBÖÖVF—VÒ"¦6Æ73Ò&÷BæÆWfVÂÓÓÒòwÂÓBFW‡BÖw&’Ó“r¢rr#à¢·²÷BæÆWfVÂÓÓÒò~(k2r¢rr×Ò·²6FVv÷'”'”–E¶÷Bæ–EÓòææÖR×Ğ¢ÂöF—cà¢ÆF—b6Æ73Ò'FW‡B×‡2FW‡BÖw&’ÓS"bÖ–cÒ&6FVv÷'”'”–E¶÷Bæ–EÓòç&VçB#à¢	ıíM­-]=íó¢·²6FVv÷'”'”–E¶÷Bæ–EÓòç&VçCòææÖR×Ğ¢ÂöF—cà¢ÆF—b6Æ73Ò'FW‡B×‡2FW‡BÖw&’ÓS"bÖ–cÒ&6FVv÷'”'”–E¶÷Bæ–EÓòæFW67&—F–öâ#ç·²6FVv÷'”'”–E¶÷Bæ–EÓòæFW67&—F–öâ×ÓÂöF—cà¢ÆF—b6Æ73Ò'FW‡BÕ³…ÒFW‡BÖw&’ÓC"bÖ–cÒ&6FVv÷'”'”–E¶÷Bæ–EÓòæ—47F—fRÓÓÒfÇ6R#íİ]­--İÂöF—cà¢Â÷FCà¢ÇFB6Æ73Ò'‚ÓB’Ó2föçBÖÖöæòFW‡B×‡2FW‡BÖw&’Óc#ç·²6FVv÷'”'”–E¶÷Bæ–EÓòç6ÇVr×ÓÂ÷FCà¢ÇFB6Æ73Ò'‚ÓB’Ó2FW‡B×&–v‡B#à¢ÆF—b6Æ73Ò&–æÆ–æRÖfÆW‚vÓ"#à¢Æ'WGFöâ6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#†÷fW#¦&rÖw&’ÓFW‡B×‡2"6Æ–6³Ò&VF—D6FVv÷'’†6FVv÷'”'”–E¶÷Bæ–EÒ’#à¢
+]M­-í--À¢Âö'WGFöãà¢Æ'WGFöâ6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"×&VBÓ#FW‡B×&VBÓs†÷fW#¦&r×&VBÓSFW‡B×‡2"6Æ–6³Ò&FVÆWFT6FVv÷'’†÷Bæ–B’#à¢
+=M½-À¢Âö'WGFöãà¢ÂöF—cà¢Â÷FCà¢Â÷G#à ¢ÇG"bÖ–cÒ&6FVv÷&–W2æÆVæwF‚ÓÓÒ"6Æ73Ò&&÷&FW"×B&÷&FW"Öw&’Ó#à¢ÇFB6öÇ7ãÒ#2"6Æ73Ò'‚ÓB’Ó‚FW‡BÖ6VçFW"FW‡BÖw&’ÓS#í	­-]=í’İ]#Â÷FCà¢Â÷G#à¢Â÷F&öG“à¢Â÷F&ÆSà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà ¢ÂÒÒ6—F–W2ÒÓà¢ÆF—bbÖ–cÒ'F"ÓÓÒv6—F–W2r"6Æ73Ò&w&–Bw&–BÖ6öÇ2ÓÆs¦w&–BÖ6öÇ2Õ³3ƒ…óg%ÒvÓB#à¢ÆF—b6Æ73Ò'&÷VæFVBÓ'†Â&÷&FW"&÷&FW"Öw&’Ó#&r×v†—FRÓB#à¢ÆF—b6Æ73Ò&fÆW‚—FV×2×7F'B§W7F–g’Ö&WGvVVâvÓ2#à¢ÆF—cà¢ÆF—b6Æ73Ò'FW‡B×6ÒföçB×6VÖ–&öÆB#í	=ííMÂöF—cà¢ÆF—b6Æ73Ò'FW‡B×‡2FW‡BÖw&’ÓS#í
+İ-‚=ííMıí½Í}=í-ò"-½íR=ííM‚"ıí½R*½=ííL+²2-í-ãÂöF—cà¢ÂöF—cà¢ÂöF—cà ¢ÆF—b6Æ73Ò&×BÓB76R×’Ó"#à¢ÆF—b6Æ73Ò&w&–Bw&–BÖ6öÇ2Ó2vÓ"#à¢Æ–çWBbÖÖöFVÃÒ&6—G”f÷&Òæ6öFR"6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×6Ò"Æ6V†öÆFW#Ò$$•""óà¢Æ–çWBbÖÖöFVÃÒ&6—G”f÷&Òç&Vv–öä6öFR"6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×6Ò"Æ6V†öÆFW#Ò#s’"óà¢Æ–çWBbÖÖöFVÃÒ&6—G”f÷&ÒææÖR"6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"Öw&’Ó#FW‡B×6Ò"Æ6V†öÆFW#Ò-	íMmÒ"óà¢ÂöF—cà¢Æ'WGFöâ6Æ73Ò'rÖgVÆÂ‚Ó2’Ó"&÷VæFVB×†Â&r×6·’ÓcFW‡B×v†—FRFW‡B×6Ò†÷fW#¦÷6—G’Ó“"6Æ–6³Ò'6fT6—G’#à¢	Mí--Âòíİí--À¢Âö'WGFöãà¢ÆF—b6Æ73Ò'FW‡BÕ³…ÒFW‡BÖw&’ÓS#í	--İRİ=m]ÒÍİÍ=ÂíMÒ=ííB]½‚=M½-Â-R(	B=M]"í}MÒM]Mí½-İ½’’ãÂöF—cà¢ÂöF—cà¢ÂöF—cà ¢ÆF—b6Æ73Ò'&÷VæFVBÓ'†Â&÷&FW"&÷&FW"Öw&’Ó#&r×v†—FR÷fW&fÆ÷rÖ†–FFVâ#à¢ÆF—b6Æ73Ò&÷fW&fÆ÷r×‚ÖWFò#à¢ÇF&ÆR6Æ73Ò'rÖgVÆÂFW‡B×6Ò#à¢ÇF†VB6Æ73Ò&&rÖw&’ÓSFW‡B×‡2FW‡BÖw&’Óc#à¢ÇG#à¢ÇF‚6Æ73Ò'FW‡BÖÆVgB‚ÓB’Ó2#í	­íCÂ÷Fƒà¢ÇF‚6Æ73Ò'FW‡BÖÆVgB‚ÓB’Ó2#í
+]=íÓÂ÷Fƒà¢ÇF‚6Æ73Ò'FW‡BÖÆVgB‚ÓB’Ó2#í	İ}-İSÂ÷Fƒà¢ÇF‚6Æ73Ò'FW‡B×&–v‡B‚ÓB’Ó2#í	M]--óÂ÷Fƒà¢Â÷G#à¢Â÷F†VCà¢ÇF&öG“à¢ÇG"bÖf÷#Ò&2–â6—F–W2"¦¶W“Ò&2æ6öFR"6Æ73Ò&&÷&FW"×B&÷&FW"Öw&’Ó#à¢ÇFB6Æ73Ò'‚ÓB’Ó2föçBÖÖöæòFW‡B×‡2FW‡BÖw&’Óc#ç·²2æ6öFR×ÓÂ÷FCà¢ÇFB6Æ73Ò'‚ÓB’Ó2föçBÖÖöæòFW‡B×‡2FW‡BÖw&’Óc#ç·²2ç&Vv–öä6öFRÇÂrr×ÓÂ÷FCà¢ÇFB6Æ73Ò'‚ÓB’Ó2#à¢ÆF—b6Æ73Ò&föçBÖÖVF—VÒ#ç·²2ææÖRÇÂ2æ6öFR×ÓÂöF—cà¢Â÷FCà¢ÇFB6Æ73Ò'‚ÓB’Ó2FW‡B×&–v‡B#à¢Æ'WGFöâ6Æ73Ò'‚Ó2’Ó"&÷VæFVB×†Â&÷&FW"&÷&FW"×&VBÓ#FW‡B×&VBÓs†÷fW#¦&r×&VBÓSFW‡B×‡2"6Æ–6³Ò&FVÆWFT6—G’†2æ6öFR’#à¢
+=M½-À¢Âö'WGFöãà¢Â÷FCà¢Â÷G#à ¢ÇG"bÖ–cÒ&6—F–W2æÆVæwF‚ÓÓÒ"6Æ73Ò&&÷&FW"×B&÷&FW"Öw&’Ó#à¢ÇFB6öÇ7ãÒ#B"6Æ73Ò'‚ÓB’Ó‚FW‡BÖ6VçFW"FW‡BÖw&’ÓS#í	=ííMí"İ]#Â÷FCà¢Â÷G#à¢Â÷F&öG“à¢Â÷F&ÆSà¢ÂöF—cà¢ÂöF—cà¢ÂöF—cà¢Â÷6V7F–öããÂ÷FV×ÆFSà 

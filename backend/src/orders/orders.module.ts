@@ -11,12 +11,14 @@ import { StoreProfile } from '../b2b/store-profile.entity'
 import { Stock } from '../b2b/stock.entity'
 import { PricingService } from '../shared/pricing/pricing.service'
 import { PdfService } from '../shared/pdf.service'
+import { CatalogModule } from '../catalog/catalog.module'
 
 @Module({
   imports: [
     // OrdersService uses repositories for Order, Product and StoreProfile
     TypeOrmModule.forFeature([Order, Product, StoreProfile, Stock]),
     AuthModule,
+    CatalogModule,
   // ...existing code...
   ],
   controllers: [OrdersController, ManagerOrdersController],

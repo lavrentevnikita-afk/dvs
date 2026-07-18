@@ -25,6 +25,14 @@ const itemsPage = ref(1)
 const itemsPerPage = ref(20)
 const itemsTotal = ref(0)
 const itemsTotalPages = computed(() => Math.max(1, Math.ceil(itemsTotal.value / Math.max(1, itemsPerPage.value))))
+const categories = ref<Array<{ id: number; name: string }>>([])
+const itemsSearch = ref('')
+const itemsCategoryId = ref<number | ''>('')
+const rowState = ref<Record<number, { receiveQty: number; actualQty: number }>>({})
+const receiptModalOpen = ref(false)
+const receiptProductId = ref<number | ''>('')
+const receiptQty = ref<number>(0)
+const receiptNote = ref<string>('')
 
 const {
   loading,
@@ -33,6 +41,38 @@ const {
   clearCache: clearItemsCache,
 } = useAdminListFetch<{ items: any[]; total: number }>({ cacheTimeMs: 30_000 })
 const items = ref<any[]>([])
+
+function row(pid: number) {
+  if (!rowState.value[pid]) rowState.value[pid] = { receiveQty: 0, actualQty: 0 }
+  return rowState.value[pid]
+}
+
+function syncRowState() {
+  const next: Record<number, { receiveQty: number; actualQty: number }> = {}
+  for (const it of items.value) {
+    const pid = Number(it?.product?.id || 0)
+    if (!pid) continue
+    next[pid] = {
+      receiveQty: Math.max(0, Number(rowState.value[pid]?.receiveQty || 0)),
+      actualQty: Math.max(0, Number(it?.qty || 0)),
+    }
+  }
+  rowState.value = next
+}
+
+async function loadCategories() {
+  if (!auth.accessToken) return
+  try {
+    const res = await $fetch<any>('/api/admin/catalog/categories', {
+      baseURL: apiBaseUrl,
+      headers: { Authorization: `Bearer ${auth.accessToken}` },
+    })
+    const list = Array.isArray(res?.categories) ? res.categories : []
+    categories.value = list.map((x: any) => ({ id: Number(x.id), name: String(x.name || '') })).filter((x: any) => x.id > 0)
+  } catch {
+    categories.value = []
+  }
+}
 
 // --- Movements tab ---
 const mWarehouse = ref<string>(String(route.query.warehouse || 'BLANKS').toUpperCase())
@@ -90,6 +130,8 @@ async function loadItems() {
           warehouse: warehouse.value,
           deficitOnly: deficitOnly.value ? '1' : undefined,
           withReservedOnly: withReservedOnly.value ? '1' : undefined,
+          q: String(itemsSearch.value || '').trim() || undefined,
+          categoryId: itemsCategoryId.value === '' ? undefined : itemsCategoryId.value,
           page: itemsPage.value,
           perPage: itemsPerPage.value,
         },
@@ -104,6 +146,76 @@ async function loadItems() {
   if (!result) return
   items.value = result.items
   itemsTotal.value = result.total
+  syncRowState()
+}
+
+async function quickReceive(pid: number) {
+  if (!auth.accessToken) return
+  const qty = Number(row(pid).receiveQty || 0)
+  if (!Number.isFinite(qty) || qty <= 0) return
+  await $fetch('/api/ops/stocks/receive', {
+    baseURL: apiBaseUrl,
+    method: 'POST',
+    headers: { Authorization: `Bearer ${auth.accessToken}` },
+    body: {
+      warehouse: warehouse.value,
+      productId: pid,
+      qty,
+      note: 'admin_warehouse_quick_receive',
+    },
+  })
+  row(pid).receiveQty = 0
+  clearItemsCache()
+  await loadItems()
+}
+
+async function quickSetActual(pid: number, currentQty: number) {
+  if (!auth.accessToken) return
+  const actual = Number(row(pid).actualQty || 0)
+  if (!Number.isFinite(actual) || actual < 0) return
+  const delta = actual - Number(currentQty || 0)
+  if (!delta) return
+  await $fetch('/api/ops/stocks/adjust', {
+    baseURL: apiBaseUrl,
+    method: 'POST',
+    headers: { Authorization: `Bearer ${auth.accessToken}` },
+    body: {
+      warehouse: warehouse.value,
+      productId: pid,
+      qty: delta,
+      note: 'admin_warehouse_set_actual',
+    },
+  })
+  clearItemsCache()
+  await loadItems()
+}
+
+function openReceiptModal() {
+  receiptProductId.value = ''
+  receiptQty.value = 0
+  receiptNote.value = ''
+  receiptModalOpen.value = true
+}
+
+async function submitReceiptModal() {
+  if (!auth.accessToken) return
+  const pid = Number(receiptProductId.value)
+  const qty = Number(receiptQty.value || 0)
+  if (!pid || !Number.isFinite(qty) || qty <= 0) return
+  await $fetch('/api/ops/stocks/receive', {
+    baseURL: apiBaseUrl,
+    method: 'POST',
+    headers: { Authorization: `Bearer ${auth.accessToken}` },
+    body: {
+      warehouse: warehouse.value,
+      productId: pid,
+      qty,
+      note: String(receiptNote.value || '').trim() || 'admin_warehouse_modal_receive',
+    },
+  })
+  receiptModalOpen.value = false
+  clearItemsCache()
+  await loadItems()
 }
 
 function typeLabel(t: string) {
@@ -311,639 +423,12 @@ useAdminQuerySync(route, router, {
   },
   dateFrom: {
     ref: dateFrom,
-    defaultValue: '',
-  },
-  dateTo: {
-    ref: dateTo,
-    defaultValue: '',
-  },
-  productId: {
-    ref: productId,
-    defaultValue: '',
-  },
-  orderId: {
-    ref: orderId,
-    defaultValue: '',
-  },
-  workOrderId: {
-    ref: workOrderId,
-    defaultValue: '',
-  },
-  itemsPage: {
-    ref: itemsPage,
-    defaultValue: 1,
-    parse: (raw) => {
-      const value = Number(raw || 1)
-      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 1
-    },
-    serialize: (value) => (value > 1 ? String(value) : undefined),
-  },
-  itemsPerPage: {
-    ref: itemsPerPage,
-    defaultValue: 20,
-    parse: (raw) => {
-      const value = Number(raw || 20)
-      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 20
-    },
-    serialize: (value) => (value !== 20 ? String(value) : undefined),
-  },
-  movementsPage: {
-    ref: movementsPage,
-    defaultValue: 1,
-    parse: (raw) => {
-      const value = Number(raw || 1)
-      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 1
-    },
-    serialize: (value) => (value > 1 ? String(value) : undefined),
-  },
-  movementsPerPage: {
-    ref: movementsPerPage,
-    defaultValue: 20,
-    parse: (raw) => {
-      const value = Number(raw || 20)
-      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 20
-    },
-    serialize: (value) => (value !== 20 ? String(value) : undefined),
-  },
-})
-
-watch(warehouse, (value) => {
-  mWarehouse.value = value
-  invWarehouse.value = value
-})
-
-watch([deficitOnly, withReservedOnly, warehouse], () => {
-  if (tab.value !== 'items') return
-  const shouldReloadDirectly = itemsPage.value === 1
-  itemsPage.value = 1
-  clearItemsCache()
-  if (shouldReloadDirectly) loadItems()
-})
-
-watch([itemsPage, itemsPerPage], async () => {
-  if (tab.value !== 'items') return
-  await loadItems()
-})
-
-watch([dateFrom, dateTo, debouncedProductId, debouncedOrderId, debouncedWorkOrderId, mWarehouse], () => {
-  if (tab.value !== 'movements') return
-  const shouldReloadDirectly = movementsPage.value === 1
-  movementsPage.value = 1
-  if (shouldReloadDirectly) loadMovements()
-})
-
-watch([movementsPage, movementsPerPage], async () => {
-  if (tab.value !== 'movements') return
-  await loadMovements()
-})
-
-watch([warehouse, tab], async () => {
-  if (tab.value === 'items') await loadItems()
-})
-
-watch([mWarehouse, tab], async () => {
-  if (tab.value === 'movements') await loadMovements()
-})
-
-onMounted(async () => {
-  // normalize
-  if (!['BLANKS', 'FINISHED', 'DEFECT'].includes(warehouse.value)) warehouse.value = 'BLANKS'
-  if (!['BLANKS', 'FINISHED', 'DEFECT'].includes(mWarehouse.value)) mWarehouse.value = 'BLANKS'
-  if (!['BLANKS', 'FINISHED', 'DEFECT'].includes(invWarehouse.value)) invWarehouse.value = 'BLANKS'
-  if (!['items', 'movements', 'inventory'].includes(tab.value)) tab.value = 'items'
-  if (tab.value === 'items') await loadItems()
-  if (tab.value === 'movements') await loadMovements()
-  if (tab.value === 'inventory' && invSessionId.value) await loadInventory(invSessionId.value)
-})
-
-function setTab(t: Tab) {
-  tab.value = t
-  if (t === 'movements') mWarehouse.value = warehouse.value
-  if (t === 'inventory') invWarehouse.value = warehouse.value
-}
-
-function onWarehouseChanged() {
-  mWarehouse.value = warehouse.value
-  invWarehouse.value = warehouse.value
-  clearItemsCache()
-}
-
-function onMovementsWarehouseChanged() {
-  warehouse.value = mWarehouse.value
-  invWarehouse.value = mWarehouse.value
-}
-
-function onInvWarehouseChanged() {
-  warehouse.value = invWarehouse.value
-  mWarehouse.value = invWarehouse.value
-}
-</script>
-
-<template>
-  <section class="space-y-6">
-    <!-- Header -->
-    <AdminPageHeader 
-      title="Ğ¡ĞºĞ»Ğ°Ğ´" 
-      description="ĞÑÑ‚Ğ°Ñ‚ĞºĞ¸, Ğ´Ğ²Ğ¸Ğ¶ĞµĞ½Ğ¸Ñ Ğ¸ Ğ¸Ğ½Ğ²ĞµĞ½Ñ‚Ğ°Ñ€Ğ¸Ğ·Ğ°Ñ†Ğ¸Ñ" 
-      icon="ğŸ“¦"
-    />
-
-    <!-- Tabs -->
-    <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 w-full sm:w-fit overflow-x-auto">
-      <button
-        class="px-4 py-2 rounded-lg text-sm font-medium transition-all"
-        :class="tab === 'items' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'"
-        @click="setTab('items')"
-      >
-        Ğ¢Ğ¾Ğ²Ğ°Ñ€Ñ‹
-      </button>
-      <button
-        class="px-4 py-2 rounded-lg text-sm font-medium transition-all"
-        :class="tab === 'movements' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'"
-        @click="setTab('movements')"
-      >
-        Ğ”Ğ²Ğ¸Ğ¶ĞµĞ½Ğ¸Ñ
-      </button>
-      <button
-        class="px-4 py-2 rounded-lg text-sm font-medium transition-all"
-        :class="tab === 'inventory' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'"
-        @click="setTab('inventory')"
-      >
-        Ğ˜Ğ½Ğ²ĞµĞ½Ñ‚Ğ°Ñ€Ğ¸Ğ·Ğ°Ñ†Ğ¸Ñ
-      </button>
-    </div>
-
-    <!-- Items Tab -->
-    <template v-if="tab === 'items'">
-      <div class="sticky top-20 z-20">
-        <AdminCard>
-        <div class="flex flex-wrap items-end gap-4">
-          <div class="flex-1 min-w-[200px]">
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Ğ¡ĞºĞ»Ğ°Ğ´</label>
-            <AdminSelect 
-              v-model="warehouse" 
-              @change="onWarehouseChanged"
-              :options="[
-                { value: 'BLANKS', label: 'Ğ—Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸' },
-                { value: 'FINISHED', label: 'Ğ“Ğ¾Ñ‚Ğ¾Ğ²Ğ°Ñ Ğ¿Ñ€Ğ¾Ğ´ÑƒĞºÑ†Ğ¸Ñ' },
-                { value: 'DEFECT', label: 'Ğ‘Ñ€Ğ°Ğº' },
-              ]"
-            />
-          </div>
-
-          <label class="flex items-center gap-2 text-sm select-none px-4 py-2.5 rounded-xl border border-slate-200 bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition-colors">
-            <input v-model="deficitOnly" type="checkbox" class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" />
-            <span class="text-slate-700">Ğ”ĞµÑ„Ğ¸Ñ†Ğ¸Ñ‚</span>
-          </label>
-          <label class="flex items-center gap-2 text-sm select-none px-4 py-2.5 rounded-xl border border-slate-200 bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition-colors">
-            <input v-model="withReservedOnly" type="checkbox" class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" />
-            <span class="text-slate-700">Ğ¡ Ñ€ĞµĞ·ĞµÑ€Ğ²Ğ¾Ğ¼</span>
-          </label>
-
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">ĞĞ° ÑÑ‚Ñ€Ğ°Ğ½Ğ¸Ñ†Ğµ</label>
-            <AdminSelect
-              :model-value="itemsPerPage"
-              @update:modelValue="itemsPerPage = Number($event)"
-              :options="[
-                { value: 20, label: '20' },
-                { value: 50, label: '50' },
-                { value: 100, label: '100' },
-              ]"
-            />
-          </div>
-
-          <AdminButton @click="clearItemsCache(); loadItems()" :loading="loading" class="ml-auto">
-            ĞĞ±Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑŒ
-          </AdminButton>
-        </div>
-        </AdminCard>
-      </div>
-
-      <div v-if="error" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
-        <span>âŒ</span>
-        {{ error }}
-      </div>
-
-      <AdminCard :padding="false">
-        <div class="hidden md:block overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
-              <tr>
-                <th class="text-left px-5 py-3.5 font-semibold">Ğ¢Ğ¾Ğ²Ğ°Ñ€</th>
-                <th class="text-left px-5 py-3.5 font-semibold">SKU</th>
-                <th class="text-left px-5 py-3.5 font-semibold">Ğ¢Ğ¸Ğ¿</th>
-                <th class="text-right px-5 py-3.5 font-semibold">ĞšĞ¾Ğ»-Ğ²Ğ¾</th>
-                <th class="text-right px-5 py-3.5 font-semibold">Ğ ĞµĞ·ĞµÑ€Ğ²</th>
-                <th class="text-right px-5 py-3.5 font-semibold">Ğ¡Ğ²Ğ¾Ğ±Ğ¾Ğ´Ğ½Ğ¾</th>
-                <th v-if="warehouse === 'BLANKS'" class="text-left px-5 py-3.5 font-semibold">Ğ—Ğ°ĞºÑƒĞ¿ĞºĞ°</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-if="loading">
-                <td class="px-5 py-12 text-center text-slate-500" :colspan="warehouse === 'BLANKS' ? 7 : 6">
-                  <div class="flex items-center justify-center gap-3">
-                    <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                    </svg>
-                    <span>Ğ—Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ°â€¦</span>
-                  </div>
-                </td>
-              </tr>
-              <tr v-else-if="items.length === 0">
-                <td class="px-5 py-12 text-center text-slate-500" :colspan="warehouse === 'BLANKS' ? 7 : 6">
-                  <div class="text-4xl mb-2">ğŸ“¦</div>
-                  <div>Ğ¢Ğ¾Ğ²Ğ°Ñ€Ñ‹ Ğ½Ğµ Ğ½Ğ°Ğ¹Ğ´ĞµĞ½Ñ‹</div>
-                </td>
-              </tr>
-              <tr v-for="it in items" :key="it.product.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
-                <td class="px-5 py-4">
-                  <div class="font-semibold text-slate-900">{{ it.product.name }}</div>
-                  <div class="text-xs text-slate-500">ID: {{ it.product.id }} Â· {{ whLabel(warehouse) }}</div>
-                </td>
-                <td class="px-5 py-4 text-slate-600">{{ it.product.sku }}</td>
-                <td class="px-5 py-4 text-slate-600">{{ it.product.kind }}</td>
-                <td class="px-5 py-4 text-right font-medium text-slate-900">{{ it.qty }}</td>
-                <td class="px-5 py-4 text-right text-amber-600 font-medium">{{ it.reserved }}</td>
-                <td class="px-5 py-4 text-right font-bold text-slate-900">{{ it.free }}</td>
-                <td v-if="warehouse === 'BLANKS'" class="px-5 py-4">
-                  <AdminStatusBadge 
-                    :status="it.purchaseNeeded ? 'deficit' : 'ok'" 
-                    :map="{ 
-                      deficit: { label: 'ĞÑƒĞ¶Ğ½Ğ¾', color: 'amber' }, 
-                      ok: { label: 'ĞĞº', color: 'green' } 
-                    }"
-                  />
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="md:hidden divide-y divide-slate-100">
-          <div v-if="loading" class="px-5 py-12 text-center text-slate-500">
-            <div class="flex items-center justify-center gap-3">
-              <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-              </svg>
-              <span>Ğ—Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ°â€¦</span>
-            </div>
-          </div>
-          <div v-else-if="items.length === 0" class="px-5 py-12 text-center text-slate-500">
-            <div class="text-4xl mb-2">ğŸ“¦</div>
-            <div>Ğ¢Ğ¾Ğ²Ğ°Ñ€Ñ‹ Ğ½Ğµ Ğ½Ğ°Ğ¹Ğ´ĞµĞ½Ñ‹</div>
-          </div>
-          <div v-for="it in items" :key="it.product.id" class="p-4 space-y-2">
-            <div class="font-semibold text-slate-900">{{ it.product.name }}</div>
-            <div class="text-xs text-slate-500">ID: {{ it.product.id }} Â· SKU: {{ it.product.sku || 'â€”' }}</div>
-            <div class="text-xs text-slate-500">{{ whLabel(warehouse) }} Â· {{ it.product.kind || 'â€”' }}</div>
-            <div class="grid grid-cols-3 gap-2 text-sm">
-              <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
-                <div class="text-[11px] uppercase tracking-wide text-slate-500">ĞšĞ¾Ğ»-Ğ²Ğ¾</div>
-                <div class="font-semibold text-slate-900">{{ it.qty }}</div>
-              </div>
-              <div class="rounded-xl border border-amber-200 bg-amber-50/50 px-2 py-2 text-center">
-                <div class="text-[11px] uppercase tracking-wide text-amber-700">Ğ ĞµĞ·ĞµÑ€Ğ²</div>
-                <div class="font-semibold text-amber-700">{{ it.reserved }}</div>
-              </div>
-              <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
-                <div class="text-[11px] uppercase tracking-wide text-slate-500">Ğ¡Ğ²Ğ¾Ğ±Ğ¾Ğ´Ğ½Ğ¾</div>
-                <div class="font-bold text-slate-900">{{ it.free }}</div>
-              </div>
-            </div>
-            <div v-if="warehouse === 'BLANKS'" class="pt-1">
-              <AdminStatusBadge 
-                :status="it.purchaseNeeded ? 'deficit' : 'ok'" 
-                :map="{ 
-                  deficit: { label: 'ĞÑƒĞ¶Ğ½Ğ¾', color: 'amber' }, 
-                  ok: { label: 'ĞĞº', color: 'green' } 
-                }"
-              />
-            </div>
-          </div>
-        </div>
-      </AdminCard>
-
-      <AdminCard v-if="itemsTotalPages > 1">
-        <AdminPagination
-          v-model:page="itemsPage"
-          :total-pages="itemsTotalPages"
-          :total-items="itemsTotal"
-          :per-page="itemsPerPage"
-        />
-      </AdminCard>
-    </template>
-
-    <!-- Movements Tab -->
-    <template v-else-if="tab === 'movements'">
-      <div class="sticky top-20 z-20">
-        <AdminCard>
-        <div class="flex flex-wrap items-end gap-4">
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Ğ¡ĞºĞ»Ğ°Ğ´</label>
-            <AdminSelect 
-              v-model="mWarehouse" 
-              @change="onMovementsWarehouseChanged"
-              :options="[
-                { value: 'BLANKS', label: 'Ğ—Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸' },
-                { value: 'FINISHED', label: 'Ğ“Ğ¾Ñ‚Ğ¾Ğ²Ğ°Ñ Ğ¿Ñ€Ğ¾Ğ´ÑƒĞºÑ†Ğ¸Ñ' },
-                { value: 'DEFECT', label: 'Ğ‘Ñ€Ğ°Ğº' },
-              ]"
-            />
-          </div>
-
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Ğ”Ğ°Ñ‚Ğ° Ñ</label>
-            <AdminInput v-model="dateFrom" type="date" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Ğ”Ğ°Ñ‚Ğ° Ğ¿Ğ¾</label>
-            <AdminInput v-model="dateTo" type="date" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Product ID</label>
-            <AdminInput v-model="productId" placeholder="Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€ 12" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Ğ—Ğ°ĞºĞ°Ğ·</label>
-            <AdminInput v-model="orderId" placeholder="#" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">WO</label>
-            <AdminInput v-model="workOrderId" placeholder="#" />
-          </div>
-
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">ĞĞ° ÑÑ‚Ñ€Ğ°Ğ½Ğ¸Ñ†Ğµ</label>
-            <AdminSelect
-              :model-value="movementsPerPage"
-              @update:modelValue="movementsPerPage = Number($event)"
-              :options="[
-                { value: 20, label: '20' },
-                { value: 50, label: '50' },
-                { value: 100, label: '100' },
-              ]"
-            />
-          </div>
-
-          <AdminButton @click="loadMovements({ force: true })" :loading="movementsLoading" class="ml-auto">
-            ĞĞ±Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑŒ
-          </AdminButton>
-        </div>
-        </AdminCard>
-      </div>
-
-      <div v-if="movementsError" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
-        <span>âŒ</span>
-        {{ movementsError }}
-      </div>
-
-      <AdminCard :padding="false">
-        <div v-if="movementsLoading" class="px-5 py-12 text-center text-slate-500">
-          <div class="flex items-center justify-center gap-3">
-            <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-            </svg>
-            <span>Ğ—Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ°â€¦</span>
-          </div>
-        </div>
-        <div v-else-if="movements.length === 0" class="px-5 py-12 text-center text-slate-500">
-          <div class="text-4xl mb-2">ğŸ”„</div>
-          <div>Ğ”Ğ²Ğ¸Ğ¶ĞµĞ½Ğ¸Ñ Ğ½Ğµ Ğ½Ğ°Ğ¹Ğ´ĞµĞ½Ñ‹</div>
-        </div>
-
-        <div v-else class="divide-y divide-slate-100">
-          <div v-for="m in movements" :key="m.id" class="px-5 py-4 hover:bg-slate-50/70 transition-colors">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-xs font-medium" :class="typeBadgeClass(m.type)">
-                    {{ typeLabel(m.type) }}
-                  </span>
-                  <span class="font-bold text-slate-900">{{ m.qty }}</span>
-                  <span class="text-slate-400">Â·</span>
-                  <span class="font-medium text-slate-700 truncate">{{ m.product?.name || ('product#' + m.productId) }}</span>
-                  <span v-if="m.product?.article" class="text-xs text-slate-500">SKU: {{ m.product.article }}</span>
-                </div>
-
-                <div class="mt-2 text-xs text-slate-500 flex flex-wrap items-center gap-2">
-                  <span>{{ new Date(m.createdAt).toLocaleString() }}</span>
-                  <span class="text-slate-300">Â·</span>
-                  <span>{{ whLabel(m.warehouse) }}</span>
-                  <template v-if="m.orderId">
-                    <span class="text-slate-300">Â·</span>
-                    <NuxtLink class="text-slate-700 hover:underline" :to="{ path: '/admin/orders', query: { q: String(m.orderId) } }">
-                      Ğ—Ğ°ĞºĞ°Ğ· #{{ m.orderId }}
-                    </NuxtLink>
-                  </template>
-                  <template v-if="m.workOrderId">
-                    <span class="text-slate-300">Â·</span>
-                    <NuxtLink class="text-slate-700 hover:underline" :to="{ path: '/admin/production', query: { q: String(m.workOrderId) } }">
-                      WO #{{ m.workOrderId }}
-                    </NuxtLink>
-                  </template>
-                  <template v-if="m.user">
-                    <span class="text-slate-300">Â·</span>
-                    <span>by {{ m.user?.name || m.user?.email }}</span>
-                  </template>
-                  <template v-if="m.note">
-                    <span class="text-slate-300">Â·</span>
-                    <span class="truncate">{{ m.note }}</span>
-                  </template>
-                </div>
-              </div>
-
-              <div class="text-xs text-slate-400 whitespace-nowrap">#{{ m.id }}</div>
-            </div>
-          </div>
-        </div>
-      </AdminCard>
-
-      <AdminCard v-if="movementsTotalPages > 1">
-        <AdminPagination
-          v-model:page="movementsPage"
-          :total-pages="movementsTotalPages"
-          :total-items="movementsTotal"
-          :per-page="movementsPerPage"
-        />
-      </AdminCard>
-    </template>
-
-    <!-- Inventory Tab -->
-    <template v-else>
-      <div class="sticky top-20 z-20">
-        <AdminCard>
-        <div class="flex flex-wrap items-end gap-4">
-          <div>
-            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Ğ¡ĞºĞ»Ğ°Ğ´</label>
-            <AdminSelect 
-              v-model="invWarehouse" 
-              @change="onInvWarehouseChanged"
-              :options="[
-                { value: 'BLANKS', label: 'Ğ—Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸' },
-                { value: 'FINISHED', label: 'Ğ“Ğ¾Ñ‚Ğ¾Ğ²Ğ°Ñ Ğ¿Ñ€Ğ¾Ğ´ÑƒĞºÑ†Ğ¸Ñ' },
-                { value: 'DEFECT', label: 'Ğ‘Ñ€Ğ°Ğº' },
-              ]"
-            />
-          </div>
-
-          <AdminButton variant="primary" @click="createInventory" :loading="invLoading">
-            Ğ¡Ğ¾Ğ·Ğ´Ğ°Ñ‚ÑŒ Ğ¸Ğ½Ğ²ĞµĞ½Ñ‚Ğ°Ñ€Ğ¸Ğ·Ğ°Ñ†Ğ¸Ñ
-          </AdminButton>
-
-          <AdminButton v-if="invSessionId" @click="loadInventory(invSessionId)" :loading="invLoading">
-            ĞĞ±Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑŒ
-          </AdminButton>
-
-          <div v-if="inv" class="ml-auto flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-2 rounded-xl">
-            <span>Ğ¡ĞµÑÑĞ¸Ñ #{{ inv.id }}</span>
-            <AdminStatusBadge :status="inv.status" :map="{ draft: { label: 'Ğ§ĞµÑ€Ğ½Ğ¾Ğ²Ğ¸Ğº', color: 'amber' }, applied: { label: 'ĞŸÑ€Ğ¸Ğ¼ĞµĞ½ĞµĞ½Ğ¾', color: 'green' } }" />
-            <span>{{ whLabel(inv.warehouse?.code) }}</span>
-          </div>
-        </div>
-        </AdminCard>
-      </div>
-
-      <div v-if="invToast" class="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 flex items-center gap-2">
-        <span>âœ…</span>
-        {{ invToast }}
-      </div>
-      <div v-if="invError" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
-        <span>âŒ</span>
-        {{ invError }}
-      </div>
-
-      <div v-if="invWarnings.length" class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700 flex items-center gap-2">
-        <span>âš ï¸</span>
-        Ğ•ÑÑ‚ÑŒ Ğ¿Ğ¾Ğ·Ğ¸Ñ†Ğ¸Ğ¸, Ğ³Ğ´Ğµ <b>Ğ¤Ğ°ĞºÑ‚ &lt; Ğ ĞµĞ·ĞµÑ€Ğ²</b>: {{ invWarnings.length }}
-      </div>
-
-      <AdminCard :padding="false">
-        <div v-if="invLoading" class="px-5 py-12 text-center text-slate-500">
-          <div class="flex items-center justify-center gap-3">
-            <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-            </svg>
-            <span>Ğ—Ğ°Ğ³Ñ€ÑƒĞ·ĞºĞ°â€¦</span>
-          </div>
-        </div>
-        <div v-else-if="!invSessionId" class="px-5 py-12 text-center text-slate-500">
-          <div class="text-4xl mb-2">ğŸ“Š</div>
-          <div>Ğ¡Ğ¾Ğ·Ğ´Ğ°Ğ¹ ÑĞµÑÑĞ¸Ñ Ğ¸Ğ½Ğ²ĞµĞ½Ñ‚Ğ°Ñ€Ğ¸Ğ·Ğ°Ñ†Ğ¸Ğ¸ â€” ÑĞ¸ÑÑ‚ĞµĞ¼Ğ° ÑĞ´ĞµĞ»Ğ°ĞµÑ‚ snapshot Ğ¾ÑÑ‚Ğ°Ñ‚ĞºĞ¾Ğ²</div>
-        </div>
-        <div v-else>
-          <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-sm">
-            <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
-              <tr>
-                <th class="text-left px-5 py-3.5 font-semibold">Ğ¢Ğ¾Ğ²Ğ°Ñ€</th>
-                <th class="text-right px-5 py-3.5 font-semibold">Ğ¡Ğ¸ÑÑ‚ĞµĞ¼Ğ°</th>
-                <th class="text-right px-5 py-3.5 font-semibold">Ğ ĞµĞ·ĞµÑ€Ğ²</th>
-                <th class="text-right px-5 py-3.5 font-semibold">Ğ¤Ğ°ĞºÑ‚</th>
-                <th class="text-right px-5 py-3.5 font-semibold">Î”</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-if="invLines.length === 0">
-                <td class="px-5 py-12 text-center text-slate-500" colspan="5">
-                  <div class="text-4xl mb-2">ğŸ“Š</div>
-                  <div>ĞĞµÑ‚ Ğ¿Ğ¾Ğ·Ğ¸Ñ†Ğ¸Ğ¹</div>
-                </td>
-              </tr>
-              <tr
-                v-for="l in invLines"
-                :key="l.id"
-                class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors"
-                :class="l.warningFactLessThanReserved ? 'bg-amber-50/50' : ''"
-              >
-                <td class="px-5 py-4">
-                  <div class="font-semibold text-slate-900">{{ l.product?.name || ('product#' + l.productId) }}</div>
-                  <div class="text-xs text-slate-500">ID: {{ l.productId }} Â· SKU: {{ l.product?.sku }}</div>
-                </td>
-                <td class="px-5 py-4 text-right font-medium text-slate-700">{{ l.systemQty }}</td>
-                <td class="px-5 py-4 text-right text-amber-600 font-medium">{{ l.reserved }}</td>
-                <td class="px-5 py-4 text-right">
-                  <input
-                    v-model.number="l.factQty"
-                    type="number"
-                    min="0"
-                    class="border border-slate-200 rounded-lg px-3 py-2 w-24 text-right shadow-sm focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition-all"
-                    :disabled="inv?.status !== 'draft'"
-                  />
-                </td>
-                <td class="px-5 py-4 text-right font-bold" :class="Number(l.delta) < 0 ? 'text-red-600' : 'text-emerald-600'">
-                  {{ l.factQty == null ? 'â€”' : l.delta }}
-                </td>
-              </tr>
-            </tbody>
-            </table>
-          </div>
-
-          <div class="md:hidden divide-y divide-slate-100">
-            <div v-if="invLines.length === 0" class="px-5 py-12 text-center text-slate-500">
-              <div class="text-4xl mb-2">ğŸ“Š</div>
-              <div>ĞĞµÑ‚ Ğ¿Ğ¾Ğ·Ğ¸Ñ†Ğ¸Ğ¹</div>
-            </div>
-            <div
-              v-for="l in invLines"
-              :key="l.id"
-              class="p-4 space-y-2"
-              :class="l.warningFactLessThanReserved ? 'bg-amber-50/50' : ''"
-            >
-              <div class="font-semibold text-slate-900">{{ l.product?.name || ('product#' + l.productId) }}</div>
-              <div class="text-xs text-slate-500">ID: {{ l.productId }} Â· SKU: {{ l.product?.sku || 'â€”' }}</div>
-              <div class="grid grid-cols-3 gap-2 text-sm">
-                <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
-                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Ğ¡Ğ¸ÑÑ‚ĞµĞ¼Ğ°</div>
-                  <div class="font-semibold text-slate-900">{{ l.systemQty }}</div>
-                </div>
-                <div class="rounded-xl border border-amber-200 bg-amber-50/50 px-2 py-2 text-center">
-                  <div class="text-[11px] uppercase tracking-wide text-amber-700">Ğ ĞµĞ·ĞµÑ€Ğ²</div>
-                  <div class="font-semibold text-amber-700">{{ l.reserved }}</div>
-                </div>
-                <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
-                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Î”</div>
-                  <div class="font-bold" :class="Number(l.delta) < 0 ? 'text-red-600' : 'text-emerald-600'">
-                    {{ l.factQty == null ? 'â€”' : l.delta }}
-                  </div>
-                </div>
-              </div>
-              <div>
-                <label class="block text-[11px] uppercase tracking-wide text-slate-500 mb-1">Ğ¤Ğ°ĞºÑ‚</label>
-                <input
-                  v-model.number="l.factQty"
-                  type="number"
-                  min="0"
-                  class="border border-slate-200 rounded-lg px-3 py-2 w-full text-right shadow-sm focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition-all"
-                  :disabled="inv?.status !== 'draft'"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </AdminCard>
-
-      <div v-if="invSessionId" class="flex items-center gap-3">
-        <AdminButton @click="saveInventoryFacts" :loading="invSaveLoading" :disabled="inv?.status !== 'draft'">
-          ğŸ’¾ Ğ¡Ğ¾Ñ…Ñ€Ğ°Ğ½Ğ¸Ñ‚ÑŒ Ñ„Ğ°ĞºÑ‚
-        </AdminButton>
-
-        <AdminButton 
-          variant="primary"
-          @click="applyInventory" 
-          :loading="invApplyLoading" 
-          :disabled="inv?.status !== 'draft'"
-        >
-          âœ… ĞŸÑ€Ğ¸Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ Ñ€Ğ°ÑÑ…Ğ¾Ğ¶Ğ´ĞµĞ½Ğ¸Ñ
-        </AdminButton>
-
-        <div class="text-xs text-slate-500">
-          ĞœĞ°ÑÑ‚ĞµÑ€: ÑĞ¾Ğ·Ğ´Ğ°Ñ‚ÑŒ â†’ ÑĞ²ĞµÑ€Ğ¸Ñ‚ÑŒ Ñ„Ğ°ĞºÑ‚ â†’ Ğ¿Ñ€Ğ¸Ğ¼ĞµĞ½Ğ¸Ñ‚ÑŒ. Ğ”Ğ²Ğ¸Ğ¶ĞµĞ½Ğ¸Ñ Ğ¿Ğ¸ÑˆÑƒÑ‚ÑÑ ĞºĞ°Ğº <b>inventory_adjust</b>.
-        </div>
-      </div>
-    </template>
-  </section>
-</template>
+    defaç½¶‰ËkºwµçEÑ”ø((€€€€ğ„´´5½Ù•µ•¹ÑÌQ…ˆ€´´ø(€€€€ñÑ•µÁ±…Ñ”Øµ•±Í”µ¥˜ô‰Ñ…ˆ€ôôô€µ½Ù•µ•¹ÑÌœˆø(€€€€€€ñ‘¥Ø±…ÍÌô‰ÍÑ¥­äÑ½À´ÈÀè´ÈÀˆø(€€€€€€€€ñ‘µ¥¹…Éø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à™±•àµİÉ…À¥Ñ•µÌµ•¹…À´Ğˆø(€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀµˆ´Ä™½¹Ğµµ•‘¥Õ´ÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆûB‡BëBïBÃBĞğ½±…‰•°ø(€€€€€€€€€€€€ñ‘µ¥¹M•±•Ğ€(€€€€€€€€€€€€€Øµµ½‘•°ô‰µ]…É•¡½ÕÍ”ˆ€(€€€€€€€€€€€€€¡…¹”ô‰½¹5½Ù•µ•¹ÑÍ]…É•¡½ÕÍ•¡…¹•ˆ(€€€€€€€€€€€€€€é½ÁÑ¥½¹Ìô‰l(€€€€€€€€€€€€€€€ìÙ…±Õ”è€	19-Lœ°±…‰•°è€ŸB_BÃBÏBûFBûBËBëBàœô°(€€€€€€€€€€€€€€€ìÙ…±Õ”è€%9%M!œ°±…‰•°è€ŸBOBûFBûBËBÃF<ƒBÿFBûBÓFBëFBãF<œô°(€€€€€€€€€€€€€€€ìÙ…±Õ”è€Pœ°±…‰•°è€ŸBGFBÃBèœô°(€€€€€€€€€€€€€tˆ(€€€€€€€€€€€€¼ø(€€€€€€€€€€ğ½‘¥Øø((€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀµˆ´Ä™½¹Ğµµ•‘¥Õ´ÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆûBSBÃFBÀƒFğ½±…‰•°ø(€€€€€€€€€€€€ñ‘µ¥¹%¹ÁÕĞØµµ½‘•°ô‰‘…Ñ•É½´ˆÑåÁ”ô‰‘…Ñ”ˆ€¼ø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀµˆ´Ä™½¹Ğµµ•‘¥Õ´ÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆûBSBÃFBÀƒBÿBøğ½±…‰•°ø(€€€€€€€€€€€€ñ‘µ¥¹%¹ÁÕĞØµµ½‘•°ô‰‘…Ñ•Q¼ˆÑåÁ”ô‰‘…Ñ”ˆ€¼ø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀµˆ´Ä™½¹Ğµµ•‘¥Õ´ÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆùAÉ½‘ÕĞ%ğ½±…‰•°ø(€€€€€€€€€€€€ñ‘µ¥¹%¹ÁÕĞØµµ½‘•°ô‰ÁÉ½‘ÕÑ%ˆÁ±…•¡½±‘•Èô‹B÷BÃBÿFBãBóB×F €ÄÈˆ€¼ø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀµˆ´Ä™½¹Ğµµ•‘¥Õ´ÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆûB_BÃBëBÃBÜğ½±…‰•°ø(€€€€€€€€€€€€ñ‘µ¥¹%¹ÁÕĞØµµ½‘•°ô‰½É‘•É%ˆÁ±…•¡½±‘•ÈôˆŒˆ€¼ø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀµˆ´Ä™½¹Ğµµ•‘¥Õ´ÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆù]<ğ½±…‰•°ø(€€€€€€€€€€€€ñ‘µ¥¹%¹ÁÕĞØµµ½‘•°ô‰İ½É­=É‘•É%ˆÁ±…•¡½±‘•ÈôˆŒˆ€¼ø(€€€€€€€€€€ğ½‘¥Øø((€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀµˆ´Ä™½¹Ğµµ•‘¥Õ´ÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆûBwBÀƒFFFBÃB÷BãFBÔğ½±…‰•°ø(€€€€€€€€€€€€ñ‘µ¥¹M•±•Ğ(€€€€€€€€€€€€€€éµ½‘•°µÙ…±Õ”ô‰µ½Ù•µ•¹ÑÍA•ÉA…”ˆ(€€€€€€€€€€€€€ÕÁ‘…Ñ”éµ½‘•±Y…±Õ”ô‰µ½Ù•µ•¹ÑÍA•ÉA…”€ô9Õµ‰•È ‘•Ù•¹Ğ¤ˆ(€€€€€€€€€€€€€€é½ÁÑ¥½¹Ìô‰l(€€€€€€€€€€€€€€€ìÙ…±Õ”è€ÈÀ°±…‰•°è€œÈÀœô°(€€€€€€€€€€€€€€€ìÙ…±Õ”è€ÔÀ°±…‰•°è€œÔÀœô°(€€€€€€€€€€€€€€€ìÙ…±Õ”è€ÄÀÀ°±…‰•°è€œÄÀÀœô°(€€€€€€€€€€€€€tˆ(€€€€€€€€€€€€¼ø(€€€€€€€€€€ğ½‘¥Øø((€€€€€€€€€€ñ‘µ¥¹	ÕÑÑ½¸±¥¬ô‰±½…‘5½Ù•µ•¹ÑÌ¡ì™½É”èÑÉÕ”ô¤ˆ€é±½…‘¥¹œô‰µ½Ù•µ•¹ÑÍ1½…‘¥¹œˆ±…ÍÌô‰µ°µ…ÕÑ¼ˆø(€€€€€€€€€€€ƒB{BÇB÷BûBËBãFF0(€€€€€€€€€€ğ½‘µ¥¹	ÕÑÑ½¸ø(€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘µ¥¹…Éø(€€€€€€ğ½‘¥Øø((€€€€€€ñ‘¥ØØµ¥˜ô‰µ½Ù•µ•¹ÑÍÉÉ½Èˆ±…ÍÌô‰É½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÉ•´ÈÀÀ‰œµÉ•´ÔÀÁà´ĞÁä´ÌÑ•áĞµÍ´Ñ•áĞµÉ•´ÜÀÀ™±•à¥Ñ•µÌµ•¹Ñ•È…À´Èˆø(€€€€€€€€ñÍÁ…¸ûŠv0ğ½ÍÁ…¸ø(€€€€€€€íìµ½Ù•µ•¹ÑÍÉÉ½Èõô(€€€€€€ğ½‘¥Øø((€€€€€€ñ‘µ¥¹…É€éÁ…‘‘¥¹œô‰™…±Í”ˆø(€€€€€€€€ñ‘¥ØØµ¥˜ô‰µ½Ù•µ•¹ÑÍ1½…‘¥¹œˆ±…ÍÌô‰Áà´ÔÁä´ÄÈÑ•áĞµ•¹Ñ•ÈÑ•áĞµÍ±…Ñ”´ÔÀÀˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ•¹Ñ•È…À´Ìˆø(€€€€€€€€€€€€ñÍÙœ±…ÍÌô‰…¹¥µ…Ñ”µÍÁ¥¸Ü´Ô ´Ôˆ™¥±°ô‰¹½¹”ˆÙ¥•İ	½àôˆÀ€À€ÈĞ€ÈĞˆø(€€€€€€€€€€€€€€ñ¥É±”±…ÍÌô‰½Á…¥Ñä´ÈÔˆàôˆÄÈˆäôˆÄÈˆÈôˆÄÀˆÍÑÉ½­”ô‰ÕÉÉ•¹Ñ½±½ÈˆÍÑÉ½­”µİ¥‘Ñ ôˆĞˆøğ½¥É±”ø(€€€€€€€€€€€€€€ñÁ…Ñ ±…ÍÌô‰½Á…¥Ñä´ÜÔˆ™¥±°ô‰ÕÉÉ•¹Ñ½±½Èˆô‰4Ğ€ÄÉ„à€à€À€ÀÄà´áXÁÔ¸ÌÜÌ€À€À€Ô¸ÌÜÌ€À€ÄÉ Ñèˆøğ½Á…Ñ ø(€€€€€€€€€€€€ğ½ÍÙœø(€€€€€€€€€€€€ñÍÁ…¸ûB_BÃBÏFFBßBëBÃŠ˜ğ½ÍÁ…¸ø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€€€€€ñ‘¥ØØµ•±Í”µ¥˜ô‰µ½Ù•µ•¹ÑÌ¹±•¹Ñ €ôôô€Àˆ±…ÍÌô‰Áà´ÔÁä´ÄÈÑ•áĞµ•¹Ñ•ÈÑ•áĞµÍ±…Ñ”´ÔÀÀˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞ´Ñá°µˆ´ÈˆûÂ~Rğ½‘¥Øø(€€€€€€€€€€ñ‘¥ØûBSBËBãBÛB×B÷BãF<ƒB÷BÔƒB÷BÃBçBÓB×B÷F,ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø((€€€€€€€€ñ‘¥ØØµ•±Í”±…ÍÌô‰‘¥Ù¥‘”µä‘¥Ù¥‘”µÍ±…Ñ”´ÄÀÀˆø(€€€€€€€€€€ñ‘¥ØØµ™½Èô‰´¥¸µ½Ù•µ•¹ÑÌˆ€é­•äô‰´¹¥ˆ±…ÍÌô‰Áà´ÔÁä´Ğ¡½Ù•Èé‰œµÍ±…Ñ”´ÔÀ¼ÜÀÑÉ…¹Í¥Ñ¥½¸µ½±½ÉÌˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à¥Ñ•µÌµÍÑ…ÉĞ©ÕÍÑ¥™äµ‰•Ñİ••¸…À´Ìˆø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰µ¥¸µÜ´Àˆø(€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à¥Ñ•µÌµ•¹Ñ•È…À´È™±•àµİÉ…Àˆø(€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•ÈÁà´È¸ÔÁä´ÄÉ½Õ¹‘•µ±œ‰½É‘•ÈÑ•áĞµáÌ™½¹Ğµµ•‘¥Õ´ˆ€é±…ÍÌô‰ÑåÁ•	…‘•±…ÍÌ¡´¹ÑåÁ”¤ˆø(€€€€€€€€€€€€€€€€€€€íìÑåÁ•1…‰•°¡´¹ÑåÁ”¤õô(€€€€€€€€€€€€€€€€€€ğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰™½¹Ğµ‰½±Ñ•áĞµÍ±…Ñ”´äÀÀˆùíì´¹ÅÑäõôğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰Ñ•áĞµÍ±…Ñ”´ĞÀÀˆû
+Üğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰™½¹Ğµµ•‘¥Õ´Ñ•áĞµÍ±…Ñ”´ÜÀÀÑÉÕ¹…Ñ”ˆùíì´¹ÁÉ½‘ÕĞü¹¹…µ”ñğ€ ÁÉ½‘ÕĞŒœ€¬´¹ÁÉ½‘ÕÑ%¤õôğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ñÍÁ…¸Øµ¥˜ô‰´¹ÁÉ½‘ÕĞü¹…ÉÑ¥±”ˆ±…ÍÌô‰Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀˆùM-Tèíì´¹ÁÉ½‘ÕĞ¹…ÉÑ¥±”õôğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€ğ½‘¥Øø((€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰µĞ´ÈÑ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀ™±•à™±•àµİÉ…À¥Ñ•µÌµ•¹Ñ•È…À´Èˆø(€€€€€€€€€€€€€€€€€€ñÍÁ…¸ùíì¹•Ü…Ñ”¡´¹É•…Ñ•‘Ğ¤¹Ñ½1½…±•MÑÉ¥¹œ ¤õôğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰Ñ•áĞµÍ±…Ñ”´ÌÀÀˆû
+Üğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ñÍÁ…¸ùíìİ¡1…‰•°¡´¹İ…É•¡½ÕÍ”¤õôğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ñÑ•µÁ±…Ñ”Øµ¥˜ô‰´¹½É‘•É%ˆø(€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰Ñ•áĞµÍ±…Ñ”´ÌÀÀˆû
+Üğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€€€ñ9ÕáÑ1¥¹¬±…ÍÌô‰Ñ•áĞµÍ±…Ñ”´ÜÀÀ¡½Ù•ÈéÕ¹‘•É±¥¹”ˆ€éÑ¼ô‰ìÁ…Ñ è€œ½…‘µ¥¸½½É‘•ÉÌœ°ÅÕ•ÉäèìÄèMÑÉ¥¹œ¡´¹½É‘•É%¤ôôˆø(€€€€€€€€€€€€€€€€€€€€€ƒB_BÃBëBÃBÜ€íì´¹½É‘•É%õô(€€€€€€€€€€€€€€€€€€€€ğ½9ÕáÑ1¥¹¬ø(€€€€€€€€€€€€€€€€€€ğ½Ñ•µÁ±…Ñ”ø(€€€€€€€€€€€€€€€€€€ñÑ•µÁ±…Ñ”Øµ¥˜ô‰´¹İ½É­=É‘•É%ˆø(€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰Ñ•áĞµÍ±…Ñ”´ÌÀÀˆû
+Üğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€€€ñ9ÕáÑ1¥¹¬±…ÍÌô‰Ñ•áĞµÍ±…Ñ”´ÜÀÀ¡½Ù•ÈéÕ¹‘•É±¥¹”ˆ€éÑ¼ô‰ìÁ…Ñ è€œ½…‘µ¥¸½ÁÉ½‘ÕÑ¥½¸œ°ÅÕ•ÉäèìÄèMÑÉ¥¹œ¡´¹İ½É­=É‘•É%¤ôôˆø(€€€€€€€€€€€€€€€€€€€€€]<€íì´¹İ½É­=É‘•É%õô(€€€€€€€€€€€€€€€€€€€€ğ½9ÕáÑ1¥¹¬ø(€€€€€€€€€€€€€€€€€€ğ½Ñ•µÁ±…Ñ”ø(€€€€€€€€€€€€€€€€€€ñÑ•µÁ±…Ñ”Øµ¥˜ô‰´¹ÕÍ•Èˆø(€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰Ñ•áĞµÍ±…Ñ”´ÌÀÀˆû
+Üğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸ù‰äíì´¹ÕÍ•Èü¹¹…µ”ñğ´¹ÕÍ•Èü¹•µ…¥°õôğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ğ½Ñ•µÁ±…Ñ”ø(€€€€€€€€€€€€€€€€€€ñÑ•µÁ±…Ñ”Øµ¥˜ô‰´¹¹½Ñ”ˆø(€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰Ñ•áĞµÍ±…Ñ”´ÌÀÀˆû
+Üğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰ÑÉÕ¹…Ñ”ˆùíì´¹¹½Ñ”õôğ½ÍÁ…¸ø(€€€€€€€€€€€€€€€€€€ğ½Ñ•µÁ±…Ñ”ø(€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€ğ½‘¥Øø((€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ĞÀÀİ¡¥Ñ•ÍÁ…”µ¹½İÉ…Àˆøíì´¹¥õôğ½‘¥Øø(€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€€€ğ½‘µ¥¹…Éø((€€€€€€ñ‘µ¥¹…ÉØµ¥˜ô‰µ½Ù•µ•¹ÑÍQ½Ñ…±A…•Ì€ø€Äˆø(€€€€€€€€ñ‘µ¥¹A…¥¹…Ñ¥½¸(€€€€€€€€€Øµµ½‘•°éÁ…”ô‰µ½Ù•µ•¹ÑÍA…”ˆ(€€€€€€€€€€éÑ½Ñ…°µÁ…•Ìô‰µ½Ù•µ•¹ÑÍQ½Ñ…±A…•Ìˆ(€€€€€€€€€€éÑ½Ñ…°µ¥Ñ•µÌô‰µ½Ù•µ•¹ÑÍQ½Ñ…°ˆ(€€€€€€€€€€éÁ•ÈµÁ…”ô‰µ½Ù•µ•¹ÑÍA•ÉA…”ˆ(€€€€€€€€¼ø(€€€€€€ğ½‘µ¥¹…Éø(€€€€ğ½Ñ•µÁ±…Ñ”ø((€€€€ğ„´´%¹Ù•¹Ñ½ÉäQ…ˆ€´´ø(€€€€ñÑ•µÁ±…Ñ”Øµ•±Í”ø(€€€€€€ñ‘¥Ø±…ÍÌô‰ÍÑ¥­äÑ½À´ÈÀè´ÈÀˆø(€€€€€€€€ñ‘µ¥¹…Éø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à™±•àµİÉ…À¥Ñ•µÌµ•¹…À´Ğˆø(€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀµˆ´Ä™½¹Ğµµ•‘¥Õ´ÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆûB‡BëBïBÃBĞğ½±…‰•°ø(€€€€€€€€€€€€ñ‘µ¥¹M•±•Ğ€(€€€€€€€€€€€€€Øµµ½‘•°ô‰¥¹Ù]…É•¡½ÕÍ”ˆ€(€€€€€€€€€€€€€¡…¹”ô‰½¹%¹Ù]…É•¡½ÕÍ•¡…¹•ˆ(€€€€€€€€€€€€€€é½ÁÑ¥½¹Ìô‰l(€€€€€€€€€€€€€€€ìÙ…±Õ”è€	19-Lœ°±…‰•°è€ŸB_BÃBÏBûFBûBËBëBàœô°(€€€€€€€€€€€€€€€ìÙ…±Õ”è€%9%M!œ°±…‰•°è€ŸBOBûFBûBËBÃF<ƒBÿFBûBÓFBëFBãF<œô°(€€€€€€€€€€€€€€€ìÙ…±Õ”è€Pœ°±…‰•°è€ŸBGFBÃBèœô°(€€€€€€€€€€€€€tˆ(€€€€€€€€€€€€¼ø(€€€€€€€€€€ğ½‘¥Øø((€€€€€€€€€€ñ‘µ¥¹	ÕÑÑ½¸Ù…É¥…¹Ğô‰ÁÉ¥µ…Éäˆ±¥¬ô‰É•…Ñ•%¹Ù•¹Ñ½Éäˆ€é±½…‘¥¹œô‰¥¹Ù1½…‘¥¹œˆø(€€€€€€€€€€€ƒB‡BûBßBÓBÃFF0ƒBãB÷BËB×B÷FBÃFBãBßBÃFBãF8(€€€€€€€€€€ğ½‘µ¥¹	ÕÑÑ½¸ø((€€€€€€€€€€ñ‘µ¥¹	ÕÑÑ½¸Øµ¥˜ô‰¥¹ÙM•ÍÍ¥½¹%ˆ±¥¬ô‰±½…‘%¹Ù•¹Ñ½Éä¡¥¹ÙM•ÍÍ¥½¹%¤ˆ€é±½…‘¥¹œô‰¥¹Ù1½…‘¥¹œˆø(€€€€€€€€€€€ƒB{BÇB÷BûBËBãFF0(€€€€€€€€€€ğ½‘µ¥¹	ÕÑÑ½¸ø((€€€€€€€€€€ñ‘¥ØØµ¥˜ô‰¥¹Øˆ±…ÍÌô‰µ°µ…ÕÑ¼™±•à¥Ñ•µÌµ•¹Ñ•È…À´ÈÑ•áĞµÍ´Ñ•áĞµÍ±…Ñ”´ØÀÀ‰œµÍ±…Ñ”´ÄÀÀÁà´ÌÁä´ÈÉ½Õ¹‘•µá°ˆø(€€€€€€€€€€€€ñÍÁ…¸ûB‡B×FFBãF<€íì¥¹Ø¹¥õôğ½ÍÁ…¸ø(€€€€€€€€€€€€ñ‘µ¥¹MÑ…ÑÕÍ	…‘”€éÍÑ…ÑÕÌô‰¥¹Ø¹ÍÑ…ÑÕÌˆ€éµ…Àô‰ì‘É…™Ğèì±…‰•°è€ŸBŸB×FB÷BûBËBãBèœ°½±½Èè€…µ‰•Èœô°…ÁÁ±¥•èì±…‰•°è€ŸBFBãBóB×B÷B×B÷Bøœ°½±½Èè€É••¸œôôˆ€¼ø(€€€€€€€€€€€€ñÍÁ…¸ùíìİ¡1…‰•°¡¥¹Ø¹İ…É•¡½ÕÍ”ü¹½‘”¤õôğ½ÍÁ…¸ø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘µ¥¹…Éø(€€€€€€ğ½‘¥Øø((€€€€€€ñ‘¥ØØµ¥˜ô‰¥¹ÙQ½…ÍĞˆ±…ÍÌô‰É½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÉ••¸´ÈÀÀ‰œµÉ••¸´ÔÀÁà´ĞÁä´ÌÑ•áĞµÍ´Ñ•áĞµÉ••¸´ÜÀÀ™±•à¥Ñ•µÌµ•¹Ñ•È…À´Èˆø(€€€€€€€€ñÍÁ…¸ûŠrğ½ÍÁ…¸ø(€€€€€€€íì¥¹ÙQ½…ÍĞõô(€€€€€€ğ½‘¥Øø(€€€€€€ñ‘¥ØØµ¥˜ô‰¥¹ÙÉÉ½Èˆ±…ÍÌô‰É½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÉ•´ÈÀÀ‰œµÉ•´ÔÀÁà´ĞÁä´ÌÑ•áĞµÍ´Ñ•áĞµÉ•´ÜÀÀ™±•à¥Ñ•µÌµ•¹Ñ•È…À´Èˆø(€€€€€€€€ñÍÁ…¸ûŠv0ğ½ÍÁ…¸ø(€€€€€€€íì¥¹ÙÉÉ½Èõô(€€€€€€ğ½‘¥Øø((€€€€€€ñ‘¥ØØµ¥˜ô‰¥¹Ù]…É¹¥¹Ì¹±•¹Ñ ˆ±…ÍÌô‰É½Õ¹‘•µá°‰½É‘•È‰½É‘•Èµ…µ‰•È´ÈÀÀ‰œµ…µ‰•È´ÔÀÁà´ĞÁä´ÌÑ•áĞµÍ´Ñ•áĞµ…µ‰•È´ÜÀÀ™±•à¥Ñ•µÌµ•¹Ñ•È…À´Èˆø(€€€€€€€€ñÍÁ…¸ûŠjƒ¾â<ğ½ÍÁ…¸ø(€€€€€€€ƒBWFFF0ƒBÿBûBßBãFBãBà°ƒBÏBÓBÔ€ñˆûB“BÃBëF€™±ĞìƒBƒB×BßB×FBÈğ½ˆøèíì¥¹Ù]…É¹¥¹Ì¹±•¹Ñ õô(€€€€€€ğ½‘¥Øø((€€€€€€ñ‘µ¥¹…É€éÁ…‘‘¥¹œô‰™…±Í”ˆø(€€€€€€€€ñ‘¥ØØµ¥˜ô‰¥¹Ù1½…‘¥¹œˆ±…ÍÌô‰Áà´ÔÁä´ÄÈÑ•áĞµ•¹Ñ•ÈÑ•áĞµÍ±…Ñ”´ÔÀÀˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ•¹Ñ•È…À´Ìˆø(€€€€€€€€€€€€ñÍÙœ±…ÍÌô‰…¹¥µ…Ñ”µÍÁ¥¸Ü´Ô ´Ôˆ™¥±°ô‰¹½¹”ˆÙ¥•İ	½àôˆÀ€À€ÈĞ€ÈĞˆø(€€€€€€€€€€€€€€ñ¥É±”±…ÍÌô‰½Á…¥Ñä´ÈÔˆàôˆÄÈˆäôˆÄÈˆÈôˆÄÀˆÍÑÉ½­”ô‰ÕÉÉ•¹Ñ½±½ÈˆÍÑÉ½­”µİ¥‘Ñ ôˆĞˆøğ½¥É±”ø(€€€€€€€€€€€€€€ñÁ…Ñ ±…ÍÌô‰½Á…¥Ñä´ÜÔˆ™¥±°ô‰ÕÉÉ•¹Ñ½±½Èˆô‰4Ğ€ÄÉ„à€à€À€ÀÄà´áXÁÔ¸ÌÜÌ€À€À€Ô¸ÌÜÌ€À€ÄÉ Ñèˆøğ½Á…Ñ ø(€€€€€€€€€€€€ğ½ÍÙœø(€€€€€€€€€€€€ñÍÁ…¸ûB_BÃBÏFFBßBëBÃŠ˜ğ½ÍÁ…¸ø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€€€€€ñ‘¥ØØµ•±Í”µ¥˜ôˆ…¥¹ÙM•ÍÍ¥½¹%ˆ±…ÍÌô‰Áà´ÔÁä´ÄÈÑ•áĞµ•¹Ñ•ÈÑ•áĞµÍ±…Ñ”´ÔÀÀˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞ´Ñá°µˆ´ÈˆûÂ~N(ğ½‘¥Øø(€€€€€€€€€€ñ‘¥ØûB‡BûBßBÓBÃBäƒFB×FFBãF8ƒBãB÷BËB×B÷FBÃFBãBßBÃFBãBàƒŠPƒFBãFFB×BóBÀƒFBÓB×BïBÃB×FÍ¹…ÁÍ¡½ĞƒBûFFBÃFBëBûBÈğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€€€€€ñ‘¥ØØµ•±Í”ø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰¡¥‘‘•¸µé‰±½¬½Ù•É™±½Üµàµ…ÕÑ¼ˆø(€€€€€€€€€€€€ñÑ…‰±”±…ÍÌô‰Üµ™Õ±°Ñ•áĞµÍ´ˆø(€€€€€€€€€€€€ñÑ¡•…±…ÍÌô‰‰œµÍ±…Ñ”´ÔÀÑ•áĞµáÌÑ•áĞµÍ±…Ñ”´ØÀÀÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”ˆø(€€€€€€€€€€€€€€ñÑÈø(€€€€€€€€€€€€€€€€ñÑ ±…ÍÌô‰Ñ•áĞµ±•™ĞÁà´ÔÁä´Ì¸Ô™½¹ĞµÍ•µ¥‰½±ˆûB‹BûBËBÃF ğ½Ñ ø(€€€€€€€€€€€€€€€€ñÑ ±…ÍÌô‰Ñ•áĞµÉ¥¡ĞÁà´ÔÁä´Ì¸Ô™½¹ĞµÍ•µ¥‰½±ˆûB‡BãFFB×BóBÀğ½Ñ ø(€€€€€€€€€€€€€€€€ñÑ ±…ÍÌô‰Ñ•áĞµÉ¥¡ĞÁà´ÔÁä´Ì¸Ô™½¹ĞµÍ•µ¥‰½±ˆûBƒB×BßB×FBÈğ½Ñ ø(€€€€€€€€€€€€€€€€ñÑ ±…ÍÌô‰Ñ•áĞµÉ¥¡ĞÁà´ÔÁä´Ì¸Ô™½¹ĞµÍ•µ¥‰½±ˆûB“BÃBëFğ½Ñ ø(€€€€€€€€€€€€€€€€ñÑ ±…ÍÌô‰Ñ•áĞµÉ¥¡ĞÁà´ÔÁä´Ì¸Ô™½¹ĞµÍ•µ¥‰½±ˆû:Pğ½Ñ ø(€€€€€€€€€€€€€€ğ½ÑÈø(€€€€€€€€€€€€ğ½Ñ¡•…ø(€€€€€€€€€€€€ñÑ‰½‘äø(€€€€€€€€€€€€€€ñÑÈØµ¥˜ô‰¥¹Ù1¥¹•Ì¹±•¹Ñ €ôôô€Àˆø(€€€€€€€€€€€€€€€€ñÑ±…ÍÌô‰Áà´ÔÁä´ÄÈÑ•áĞµ•¹Ñ•ÈÑ•áĞµÍ±…Ñ”´ÔÀÀˆ½±ÍÁ…¸ôˆÔˆø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞ´Ñá°µˆ´ÈˆûÂ~N(ğ½‘¥Øø(€€€€€€€€€€€€€€€€€€ñ‘¥ØûBwB×FƒBÿBûBßBãFBãBäğ½‘¥Øø(€€€€€€€€€€€€€€€€ğ½Ñø(€€€€€€€€€€€€€€ğ½ÑÈø(€€€€€€€€€€€€€€ñÑÈ(€€€€€€€€€€€€€€€Øµ™½Èô‰°¥¸¥¹Ù1¥¹•Ìˆ(€€€€€€€€€€€€€€€€é­•äô‰°¹¥ˆ(€€€€€€€€€€€€€€€±…ÍÌô‰‰½É‘•ÈµĞ‰½É‘•ÈµÍ±…Ñ”´ÄÀÀ¡½Ù•Èé‰œµÍ±…Ñ”´ÔÀ¼ÜÀÑÉ…¹Í¥Ñ¥½¸µ½±½ÉÌˆ(€€€€€€€€€€€€€€€€é±…ÍÌô‰°¹İ…É¹¥¹…Ñ1•ÍÍQ¡…¹I•Í•ÉÙ•€ü€‰œµ…µ‰•È´ÔÀ¼ÔÀœ€è€œœˆ(€€€€€€€€€€€€€€ø(€€€€€€€€€€€€€€€€ñÑ±…ÍÌô‰Áà´ÔÁä´Ğˆø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½¹ĞµÍ•µ¥‰½±Ñ•áĞµÍ±…Ñ”´äÀÀˆùíì°¹ÁÉ½‘ÕĞü¹¹…µ”ñğ€ ÁÉ½‘ÕĞŒœ€¬°¹ÁÉ½‘ÕÑ%¤õôğ½‘¥Øø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀˆù%èíì°¹ÁÉ½‘ÕÑ%õôƒ
+ÜM-Tèíì°¹ÁÉ½‘ÕĞü¹Í­Ôõôğ½‘¥Øø(€€€€€€€€€€€€€€€€ğ½Ñø(€€€€€€€€€€€€€€€€ñÑ±…ÍÌô‰Áà´ÔÁä´ĞÑ•áĞµÉ¥¡Ğ™½¹Ğµµ•‘¥Õ´Ñ•áĞµÍ±…Ñ”´ÜÀÀˆùíì°¹ÍåÍÑ•µEÑäõôğ½Ñø(€€€€€€€€€€€€€€€€ñÑ±…ÍÌô‰Áà´ÔÁä´ĞÑ•áĞµÉ¥¡ĞÑ•áĞµ…µ‰•È´ØÀÀ™½¹Ğµµ•‘¥Õ´ˆùíì°¹É•Í•ÉÙ•õôğ½Ñø(€€€€€€€€€€€€€€€€ñÑ±…ÍÌô‰Áà´ÔÁä´ĞÑ•áĞµÉ¥¡Ğˆø(€€€€€€€€€€€€€€€€€€ñ¥¹ÁÕĞ(€€€€€€€€€€€€€€€€€€€Øµµ½‘•°¹¹Õµ‰•Èô‰°¹™…ÑEÑäˆ(€€€€€€€€€€€€€€€€€€€ÑåÁ”ô‰¹Õµ‰•Èˆ(€€€€€€€€€€€€€€€€€€€µ¥¸ôˆÀˆ(€€€€€€€€€€€€€€€€€€€±…ÍÌô‰‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÈÀÀÉ½Õ¹‘•µ±œÁà´ÌÁä´ÈÜ´ÈĞÑ•áĞµÉ¥¡ĞÍ¡…‘½ÜµÍ´™½ÕÌéÉ¥¹œ´È™½ÕÌéÉ¥¹œµÍ±…Ñ”´ÈÀÀ™½ÕÌé‰½É‘•ÈµÍ±…Ñ”´ĞÀÀÑÉ…¹Í¥Ñ¥½¸µ…±°ˆ(€€€€€€€€€€€€€€€€€€€€é‘¥Í…‰±•ô‰¥¹Øü¹ÍÑ…ÑÕÌ€„ôô€‘É…™Ğœˆ(€€€€€€€€€€€€€€€€€€¼ø(€€€€€€€€€€€€€€€€ğ½Ñø(€€€€€€€€€€€€€€€€ñÑ±…ÍÌô‰Áà´ÔÁä´ĞÑ•áĞµÉ¥¡Ğ™½¹Ğµ‰½±ˆ€é±…ÍÌô‰9Õµ‰•È¡°¹‘•±Ñ„¤€ğ€À€ü€Ñ•áĞµÉ•´ØÀÀœ€è€Ñ•áĞµ•µ•É…±´ØÀÀœˆø(€€€€€€€€€€€€€€€€€íì°¹™…ÑEÑä€ôô¹Õ±°€ü€ŸŠPœ€è°¹‘•±Ñ„õô(€€€€€€€€€€€€€€€€ğ½Ñø(€€€€€€€€€€€€€€ğ½ÑÈø(€€€€€€€€€€€€ğ½Ñ‰½‘äø(€€€€€€€€€€€€ğ½Ñ…‰±”ø(€€€€€€€€€€ğ½‘¥Øø((€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰µé¡¥‘‘•¸‘¥Ù¥‘”µä‘¥Ù¥‘”µÍ±…Ñ”´ÄÀÀˆø(€€€€€€€€€€€€ñ‘¥ØØµ¥˜ô‰¥¹Ù1¥¹•Ì¹±•¹Ñ €ôôô€Àˆ±…ÍÌô‰Áà´ÔÁä´ÄÈÑ•áĞµ•¹Ñ•ÈÑ•áĞµÍ±…Ñ”´ÔÀÀˆø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞ´Ñá°µˆ´ÈˆûÂ~N(ğ½‘¥Øø(€€€€€€€€€€€€€€ñ‘¥ØûBwB×FƒBÿBûBßBãFBãBäğ½‘¥Øø(€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€ñ‘¥Ø(€€€€€€€€€€€€€Øµ™½Èô‰°¥¸¥¹Ù1¥¹•Ìˆ(€€€€€€€€€€€€€€é­•äô‰°¹¥ˆ(€€€€€€€€€€€€€±…ÍÌô‰À´ĞÍÁ…”µä´Èˆ(€€€€€€€€€€€€€€é±…ÍÌô‰°¹İ…É¹¥¹…Ñ1•ÍÍQ¡…¹I•Í•ÉÙ•€ü€‰œµ…µ‰•È´ÔÀ¼ÔÀœ€è€œœˆ(€€€€€€€€€€€€ø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½¹ĞµÍ•µ¥‰½±Ñ•áĞµÍ±…Ñ”´äÀÀˆùíì°¹ÁÉ½‘ÕĞü¹¹…µ”ñğ€ ÁÉ½‘ÕĞŒœ€¬°¹ÁÉ½‘ÕÑ%¤õôğ½‘¥Øø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀˆù%èíì°¹ÁÉ½‘ÕÑ%õôƒ
+ÜM-Tèíì°¹ÁÉ½‘ÕĞü¹Í­Ôñğ€ŸŠPœõôğ½‘¥Øø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰É¥É¥µ½±Ì´Ì…À´ÈÑ•áĞµÍ´ˆø(€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰É½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÈÀÀ‰œµÍ±…Ñ”´ÔÀÁà´ÈÁä´ÈÑ•áĞµ•¹Ñ•Èˆø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞµlÄÅÁátÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”Ñ•áĞµÍ±…Ñ”´ÔÀÀˆûB‡BãFFB×BóBÀğ½‘¥Øø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½¹ĞµÍ•µ¥‰½±Ñ•áĞµÍ±…Ñ”´äÀÀˆùíì°¹ÍåÍÑ•µEÑäõôğ½‘¥Øø(€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰É½Õ¹‘•µá°‰½É‘•È‰½É‘•Èµ…µ‰•È´ÈÀÀ‰œµ…µ‰•È´ÔÀ¼ÔÀÁà´ÈÁä´ÈÑ•áĞµ•¹Ñ•Èˆø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞµlÄÅÁátÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”Ñ•áĞµ…µ‰•È´ÜÀÀˆûBƒB×BßB×FBÈğ½‘¥Øø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½¹ĞµÍ•µ¥‰½±Ñ•áĞµ…µ‰•È´ÜÀÀˆùíì°¹É•Í•ÉÙ•õôğ½‘¥Øø(€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰É½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÈÀÀ‰œµÍ±…Ñ”´ÔÀÁà´ÈÁä´ÈÑ•áĞµ•¹Ñ•Èˆø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞµlÄÅÁátÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”Ñ•áĞµÍ±…Ñ”´ÔÀÀˆû:Pğ½‘¥Øø(€€€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™½¹Ğµ‰½±ˆ€é±…ÍÌô‰9Õµ‰•È¡°¹‘•±Ñ„¤€ğ€À€ü€Ñ•áĞµÉ•´ØÀÀœ€è€Ñ•áĞµ•µ•É…±´ØÀÀœˆø(€€€€€€€€€€€€€€€€€€€íì°¹™…ÑEÑä€ôô¹Õ±°€ü€ŸŠPœ€è°¹‘•±Ñ„õô(€€€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€€€ñ‘¥Øø(€€€€€€€€€€€€€€€€ñ±…‰•°±…ÍÌô‰‰±½¬Ñ•áĞµlÄÅÁátÕÁÁ•É…Í”ÑÉ…­¥¹œµİ¥‘”Ñ•áĞµÍ±…Ñ”´ÔÀÀµˆ´ÄˆûB“BÃBëFğ½±…‰•°ø(€€€€€€€€€€€€€€€€ñ¥¹ÁÕĞ(€€€€€€€€€€€€€€€€€Øµµ½‘•°¹¹Õµ‰•Èô‰°¹™…ÑEÑäˆ(€€€€€€€€€€€€€€€€€ÑåÁ”ô‰¹Õµ‰•Èˆ(€€€€€€€€€€€€€€€€€µ¥¸ôˆÀˆ(€€€€€€€€€€€€€€€€€±…ÍÌô‰‰½É‘•È‰½É‘•ÈµÍ±…Ñ”´ÈÀÀÉ½Õ¹‘•µ±œÁà´ÌÁä´ÈÜµ™Õ±°Ñ•áĞµÉ¥¡ĞÍ¡…‘½ÜµÍ´™½ÕÌéÉ¥¹œ´È™½ÕÌéÉ¥¹œµÍ±…Ñ”´ÈÀÀ™½ÕÌé‰½É‘•ÈµÍ±…Ñ”´ĞÀÀÑÉ…¹Í¥Ñ¥½¸µ…±°ˆ(€€€€€€€€€€€€€€€€€€é‘¥Í…‰±•ô‰¥¹Øü¹ÍÑ…ÑÕÌ€„ôô€‘É…™Ğœˆ(€€€€€€€€€€€€€€€€¼ø(€€€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€€€ğ½‘¥Øø(€€€€€€€€ğ½‘¥Øø(€€€€€€ğ½‘µ¥¹…Éø((€€€€€€ñ‘¥ØØµ¥˜ô‰¥¹ÙM•ÍÍ¥½¹%ˆ±…ÍÌô‰™±•à¥Ñ•µÌµ•¹Ñ•È…À´Ìˆø(€€€€€€€€ñ‘µ¥¹	ÕÑÑ½¸±¥¬ô‰Í…Ù•%¹Ù•¹Ñ½Éå…ÑÌˆ€é±½…‘¥¹œô‰¥¹ÙM…Ù•1½…‘¥¹œˆ€é‘¥Í…‰±•ô‰¥¹Øü¹ÍÑ…ÑÕÌ€„ôô€‘É…™Ğœˆø(€€€€€€€€€ƒÂ~JøƒB‡BûFFBÃB÷BãFF0ƒFBÃBëF(€€€€€€€€ğ½‘µ¥¹	ÕÑÑ½¸ø((€€€€€€€€ñ‘µ¥¹	ÕÑÑ½¸€(€€€€€€€€€Ù…É¥…¹Ğô‰ÁÉ¥µ…Éäˆ(€€€€€€€€€±¥¬ô‰…ÁÁ±å%¹Ù•¹Ñ½Éäˆ€(€€€€€€€€€€é±½…‘¥¹œô‰¥¹ÙÁÁ±å1½…‘¥¹œˆ€(€€€€€€€€€€é‘¥Í…‰±•ô‰¥¹Øü¹ÍÑ…ÑÕÌ€„ôô€‘É…™Ğœˆ(€€€€€€€€ø(€€€€€€€€€ƒŠrƒBFBãBóB×B÷BãFF0ƒFBÃFFBûBÛBÓB×B÷BãF<(€€€€€€€€ğ½‘µ¥¹	ÕÑÑ½¸ø((€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áĞµáÌÑ•áĞµÍ±…Ñ”´ÔÀÀˆø(€€€€€€€€€ƒBsBÃFFB×F èƒFBûBßBÓBÃFF0ƒŠHƒFBËB×FBãFF0ƒFBÃBëFƒŠHƒBÿFBãBóB×B÷BãFF0¸ƒBSBËBãBÛB×B÷BãF<ƒBÿBãF#FFFF<ƒBëBÃBè€ñˆù¥¹Ù•¹Ñ½Éå}…‘©ÕÍĞğ½ˆø¸(€€€€€€€€ğ½‘¥Øø(€€€€€€ğ½‘¥Øø(€€€€ğ½Ñ•µÁ±…Ñ”ø(€€ğ½Í•Ñ¥½¸ø(ğ½Ñ•µÁ±…Ñ”ø

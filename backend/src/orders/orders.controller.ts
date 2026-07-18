@@ -10,7 +10,6 @@ import {
   Req,
   UseGuards,
   Query,
-  StreamableFile,
 } from '@nestjs/common'
 import type { Response } from 'express'
 import { OrdersService } from './orders.service'
@@ -19,7 +18,6 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard'
 import { Roles } from '../auth/roles.decorator'
 import { RolesGuard } from '../auth/roles.guard'
 import { PdfService } from '../shared/pdf.service'
-import * as iconv from 'iconv-lite'
 
 @Controller('/api/orders')
 export class OrdersController {

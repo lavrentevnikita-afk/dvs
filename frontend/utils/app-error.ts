@@ -5,6 +5,23 @@ export type NormalizedApiError = {
   requestId?: string
 }
 
+export function getHttpStatus(error: unknown): number {
+  const value = error as {
+    status?: unknown
+    statusCode?: unknown
+    response?: { status?: unknown }
+    data?: { statusCode?: unknown }
+  } | null
+
+  return Number(
+    value?.status ??
+    value?.statusCode ??
+    value?.response?.status ??
+    value?.data?.statusCode ??
+    0,
+  )
+}
+
 export function normalizeApiError(err: any): NormalizedApiError {
   const data = err?.data || err?.response?._data || undefined
   const code = data?.error?.code || data?.code || 'ERROR'

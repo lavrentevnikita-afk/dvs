@@ -10,7 +10,6 @@ import {
   IsString,
   Max,
   Min,
-  ValidateNested,
 } from 'class-validator'
 import { Type } from 'class-transformer'
 

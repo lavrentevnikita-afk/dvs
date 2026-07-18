@@ -17,7 +17,7 @@ type SuggestCategory = {
   imageUrl?: string | null
 }
 
-const props = defineProps<{
+defineProps<{
   placeholder?: string
   maxWidthClass?: string
 }>()
@@ -41,7 +41,9 @@ function resolveUrl(url?: string | null) {
 }
 
 function firstImage(p: SuggestProduct) {
-  const u = p?.images?.[0]?.url
+  const arr = Array.isArray(p?.images) ? [...p.images] : []
+  arr.sort((a: any, b: any) => (Number((a as any)?.sortOrder) || 0) - (Number((b as any)?.sortOrder) || 0) || Number((a as any)?.id || 0) - Number((b as any)?.id || 0))
+  const u = arr?.[0]?.url
   return resolveUrl(u)
 }
 

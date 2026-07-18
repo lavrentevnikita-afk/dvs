@@ -91,35 +91,37 @@ export class OpsBootstrapService implements OnModuleInit {
         .andWhere('warehouseId <> :wid', { wid: Number((blanks as any).id) })
         .execute()
 
-      // 4) Remove legacy warehouses (MSK/STORE/cities/etc.) and their stocks
-      // Используем строки/Set, чтобы не упираться в строгие union-типы TS при сравнении.
+      // Legacy cleanup changes business data and must be explicitly enabled.
       const allowedCodes = new Set<string>([WAREHOUSE_CODES.BLANKS, WAREHOUSE_CODES.FINISHED, WAREHOUSE_CODES.DEFECT].map(String))
-      await this.stockRepo
-        .createQueryBuilder()
-        .delete()
-        .from(Stock)
-        .where('warehouse NOT IN (:...codes)', { codes: Array.from(allowedCodes) })
-        .execute()
-
-      // load all and delete others
-      const allWh = await this.whRepo.find()
-      const toDelete = allWh.filter((w: any) => {
-        const codeUpper = String(w.code).trim().toUpperCase()
-        return !allowedCodes.has(codeUpper)
-      })
-      if (toDelete.length) {
-        // Ensure no reservations still point to them (safety)
-        await this.resRepo
+      let removedWarehouses = 0
+      if ((process.env.OPS_CLEANUP_LEGACY_WAREHOUSES || '').toLowerCase() === 'true') {
+        await this.stockRepo
           .createQueryBuilder()
           .delete()
-          .from(InventoryReservation)
-          .where('warehouseId NOT IN (:...ids)', { ids: [Number((blanks as any).id), Number((finished as any).id), Number((defect as any).id)] })
+          .from(Stock)
+          .where('warehouse NOT IN (:...codes)', { codes: Array.from(allowedCodes) })
           .execute()
-        await this.whRepo.remove(toDelete as any)
+
+        const allWarehouses = await this.whRepo.find()
+        const legacyWarehouses = allWarehouses.filter(
+          (warehouse) => !allowedCodes.has(String(warehouse.code).trim().toUpperCase()),
+        )
+        if (legacyWarehouses.length) {
+          await this.resRepo
+            .createQueryBuilder()
+            .delete()
+            .from(InventoryReservation)
+            .where('warehouseId NOT IN (:...ids)', {
+              ids: [Number(blanks.id), Number(finished.id), Number(defect.id)],
+            })
+            .execute()
+          await this.whRepo.remove(legacyWarehouses)
+          removedWarehouses = legacyWarehouses.length
+        }
       }
 
       this.logger.log(
-        `Main warehouses ensured: BLANKS=${(blanks as any).id}, FINISHED=${(finished as any).id}, DEFECT=${(defect as any).id}. Removed legacy warehouses: ${toDelete.length}`,
+        `Main warehouses ensured: BLANKS=${blanks.id}, FINISHED=${finished.id}, DEFECT=${defect.id}. Removed legacy warehouses: ${removedWarehouses}`,
       )
     } catch (e: any) {
       this.logger.warn(`Ops bootstrap failed: ${e?.message ?? e}`)

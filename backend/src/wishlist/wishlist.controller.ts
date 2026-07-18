@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Delete, Body, Param, UseGuards, Request, ParseIntPipe, Query } from '@nestjs/common'
+import { Controller, Get, Post, Delete, Body, Param, UseGuards, Request, ParseIntPipe } from '@nestjs/common'
 import { WishlistService } from './wishlist.service'
 import { AddToWishlistDto } from './dto/add-to-wishlist.dto'
 import { JwtAuthGuard } from '../auth/jwt-auth.guard'

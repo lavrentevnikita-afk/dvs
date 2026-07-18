@@ -1,22 +1,33 @@
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { UserAdminScriptService } from './users/user-admin-script.service';
+import { AppDataSource } from '../data-source'
+import { User } from './users/user.entity'
 
 async function makeAdmin() {
-  const app = await NestFactory.createApplicationContext(AppModule);
-  const adminService = app.get(UserAdminScriptService);
-  const email = process.argv[2];
+  const email = process.argv[2]?.trim().toLowerCase()
   if (!email) {
-    console.error('Usage: npm run make-admin <email>');
-    process.exit(1);
+    console.error('Usage: npm run make-admin -- <email>')
+    process.exitCode = 1
+    return
   }
-  const user = await adminService.makeAdminByEmail(email);
-  if (user) {
-    console.log(`User ${email} is now admin.`);
-  } else {
-    console.error(`User with email ${email} not found.`);
+
+  await AppDataSource.initialize()
+  try {
+    const users = AppDataSource.getRepository(User)
+    const user = await users.findOne({ where: { email } })
+    if (!user) {
+      console.error(`User with email ${email} not found.`)
+      process.exitCode = 1
+      return
+    }
+
+    user.role = 'admin'
+    await users.save(user)
+    console.log(`User ${email} is now admin.`)
+  } finally {
+    await AppDataSource.destroy()
   }
-  await app.close();
 }
 
-makeAdmin();
+makeAdmin().catch((error) => {
+  console.error('Failed to update user role', error)
+  process.exitCode = 1
+})

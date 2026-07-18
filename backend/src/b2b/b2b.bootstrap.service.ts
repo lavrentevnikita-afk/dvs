@@ -28,6 +28,9 @@ export class B2bBootstrapService implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
+    if (process.env.NODE_ENV === 'production') return
+    if ((process.env.SEED_DEMO_DATA || '').toLowerCase() !== 'true') return
+
     const targetEmail = 'lavrentev.nikita.personal@gmail.com'
       .trim()
       .toLowerCase()

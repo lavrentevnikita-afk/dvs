@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CatalogViewMode } from '~/composables/useCatalogViewMode'
 
-const props = defineProps<{ modelValue: CatalogViewMode }>()
+defineProps<{ modelValue: CatalogViewMode }>()
 
 const emit = defineEmits<{ (e: 'update:modelValue', v: CatalogViewMode): void }>()
 

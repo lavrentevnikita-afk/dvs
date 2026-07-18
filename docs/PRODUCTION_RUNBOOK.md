@@ -56,7 +56,7 @@ Then run:
 
 ```bash
 cd deploy
-docker compose -f docker-compose.prod.yml up -d db redis backend frontend nginx
+docker compose -f docker-compose.prod.yml up -d db backend frontend nginx
 
 docker compose -f docker-compose.prod.yml run --rm certbot certonly \
   --webroot -w /var/www/certbot \
@@ -144,7 +144,7 @@ Uptime Kuma will be on `http://SERVER_IP:3001` (lock this down via firewall/VPN)
 
 1. Set strong secrets in all env files.
 2. Set `NODE_ENV=production`.
-3. Keep DB/Redis unexposed publicly (done in compose).
+3. Keep PostgreSQL unexposed publicly (done in compose).
 4. Keep only 80/443 open externally.
 5. Restrict SSH, use key auth.
 6. Rotate backups and test restore monthly.

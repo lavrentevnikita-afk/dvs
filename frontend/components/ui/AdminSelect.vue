@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
-const props = defineProps<{
+defineProps<{
   modelValue?: string | number
   options: Array<{ value: string | number; label: string; icon?: string }>
   placeholder?: string

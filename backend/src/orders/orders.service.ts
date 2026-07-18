@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Injectable,
   NotFoundException,
   Logger,
@@ -13,6 +12,7 @@ import { StoreProfile } from '../b2b/store-profile.entity'
 import { User } from '../users/user.entity'
 import { CreateOrderDto, GetOrdersFilterDto } from './dto'
 import { Product } from '../catalog/product.entity'
+import { CatalogService } from '../catalog/catalog.service'
 import { PricingService } from '../shared/pricing/pricing.service'
 import { Stock } from '../b2b/stock.entity'
 import * as iconv from 'iconv-lite'
@@ -61,6 +61,7 @@ export class OrdersService implements OnModuleInit {
     private readonly stocksRepository: Repository<Stock>,
     @InjectRepository(StoreProfile)
     private readonly storeProfilesRepository: Repository<StoreProfile>,
+    private readonly catalogService: CatalogService,
     private readonly pricing: PricingService,
     private readonly dataSource: DataSource,
   ) {}
@@ -170,9 +171,17 @@ export class OrdersService implements OnModuleInit {
       const available = finishedFree + blanksFree
       const isAvailable = Boolean((p as any).isAvailable !== false) && !(p as any).archived
 
+      let canOrderByAvailability = false
+      try {
+        const avail = await this.catalogService.computeAvailabilityForProduct(pid, requested)
+        canOrderByAvailability = !!avail.canOrder
+      } catch {
+        canOrderByAvailability = available >= requested
+      }
+
       if (!isAvailable) {
         unavailable.push({ productId: pid, requested, available: 0, reason: 'PRODUCT_DISABLED' })
-      } else if (available < requested) {
+      } else if (!canOrderByAvailability) {
         unavailable.push({ productId: pid, requested, available, reason: 'OUT_OF_STOCK' })
       }
     }

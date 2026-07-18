@@ -13,19 +13,6 @@ services:
       timeout: 5s
       retries: 10
 
-  redis:
-    image: redis:7-alpine
-    container_name: dvsouvenir-redis
-    restart: unless-stopped
-    command: ["redis-server", "--appendonly", "yes"]
-    volumes:
-      - redis_data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 10
-
   backend:
     build:
       context: ../backend
@@ -37,11 +24,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      redis:
-        condition: service_healthy
     volumes:
       - backend_uploads:/app/uploads
-      - backend_logs:/app/logs
     expose:
       - "4000"
     healthcheck:
@@ -70,7 +54,7 @@ services:
       retries: 10
 
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     container_name: dvsouvenir-nginx
     restart: unless-stopped
     depends_on:
@@ -116,9 +100,7 @@ services:
 
 volumes:
   postgres_data:
-  redis_data:
   backend_uploads:
-  backend_logs:
   certbot_www:
   letsencrypt:
   uptime_kuma_data:

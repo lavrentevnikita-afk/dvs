@@ -1,5 +1,4 @@
-import { Controller, Get, Param, ParseIntPipe, Query, Req, UseGuards, UseInterceptors } from '@nestjs/common'
-// import { CacheInterceptor, CacheTTL } from '@nestjs/cache-manager'
+import { Controller, Get, Param, ParseIntPipe, Query, Req, UseGuards } from '@nestjs/common'
 import { SkipThrottle } from '@nestjs/throttler'
 import { CatalogService } from './catalog.service'
 import { GetProductsQueryDto, SearchQueryDto, SuggestQueryDto } from './dto'

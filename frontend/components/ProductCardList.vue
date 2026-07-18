@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   products: any[]
   mode?: 'retail' | 'b2b'
   prefetch?: boolean

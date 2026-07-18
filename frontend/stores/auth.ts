@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { useCookie, useRuntimeConfig } from '#app'
+import { getHttpStatus } from '~/utils/app-error'
 
 export interface StoreContext {
   discountPercent: number
@@ -30,16 +31,6 @@ const TOKEN_STORAGE_KEY = 'dvsouvenir_auth_token'
 const USER_STORAGE_KEY = 'dvsouvenir_auth_user'
 const TOKEN_COOKIE_KEY = 'dvsouvenir_auth_token'
 
-function getErrorCode(error: any): number {
-  return Number(
-    error?.status ||
-    error?.statusCode ||
-    error?.response?.status ||
-    error?.data?.statusCode ||
-    0
-  )
-}
-
 export const useAuthStore = defineStore('auth', {
   state: (): AuthState => ({
     user: null,
@@ -60,7 +51,7 @@ export const useAuthStore = defineStore('auth', {
 
       const tokenCookie = useCookie<string | null>(TOKEN_COOKIE_KEY, {
         sameSite: 'lax',
-        secure: false,
+        secure: !import.meta.dev,
       })
 
       let restoredToken: string | null = tokenCookie.value ?? null
@@ -112,7 +103,7 @@ export const useAuthStore = defineStore('auth', {
     persist() {
       const tokenCookie = useCookie<string | null>(TOKEN_COOKIE_KEY, {
         sameSite: 'lax',
-        secure: false,
+        secure: !import.meta.dev,
       })
 
       if (!this.accessToken) {
@@ -248,7 +239,7 @@ export const useAuthStore = defineStore('auth', {
         await this.fetchMe()
         return !!this.user
       } catch (error: any) {
-        const code = getErrorCode(error)
+        const code = getHttpStatus(error)
         if (code === 401) {
           this.clearSession()
         }

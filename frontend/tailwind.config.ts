@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  blocklist: ['[window:error]'],
   content: [
     './components/**/*.{vue,js,ts}',
     './layouts/**/*.{vue,js,ts}',

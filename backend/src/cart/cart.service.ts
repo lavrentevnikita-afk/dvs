@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { InjectRepository } from '@nestjs/typeorm'
 import { In, Repository } from 'typeorm'
 import { Product } from '../catalog/product.entity'
+import { CatalogService } from '../catalog/catalog.service'
 import { Stock } from '../b2b/stock.entity'
 import { StoreProfile } from '../b2b/store-profile.entity'
 import { User } from '../users/user.entity'
@@ -19,6 +20,7 @@ export class CartService {
     private readonly stocksRepo: Repository<Stock>,
     @InjectRepository(StoreProfile)
     private readonly storeProfilesRepo: Repository<StoreProfile>,
+    private readonly catalogService: CatalogService,
     private readonly pricing: PricingService,
   ) {}
 
@@ -53,7 +55,7 @@ export class CartService {
       qtyById.set(Number(i.productId), Math.round(q))
     }
 
-    const products = await this.productsRepo.find({ where: { id: In(ids) } })
+    const products = await this.productsRepo.find({ where: { id: In(ids) }, relations: ['images'] as any })
     if (products.length !== ids.length) {
       const found = new Set(products.map((p) => p.id))
       const missing = ids.filter((id) => !found.has(id))
@@ -77,22 +79,6 @@ export class CartService {
 
     const discountPercent = 0
 
-    // Use catalogService for consistent availability logic
-    const catalogService = (global as any).catalogService || require('../catalog/catalog.service');
-    const getCatalogService = () => {
-      if ((global as any).catalogServiceInstance) return (global as any).catalogServiceInstance;
-      const CatalogService = catalogService.CatalogService;
-      // You may need to inject dependencies here if not using Nest context
-      const instance = new CatalogService(
-        this.productsRepo,
-        this.stocksRepo,
-        this.storeProfilesRepo,
-        this.pricing,
-      );
-      (global as any).catalogServiceInstance = instance;
-      return instance;
-    };
-
     const items = await Promise.all(products.map(async (p) => {
       const productId = Number(p.id)
       const quantity = qtyById.get(productId) ?? 1
@@ -101,26 +87,18 @@ export class CartService {
       const finalUnit = pb.final
       const discountUnit = pb.discount
 
-      // Use catalogService's computeAvailabilityForProduct for consistent logic
       let availabilityStatus: AvailabilityStatus = 'awaiting'
       let canOrder = false
       try {
-        const catalog = getCatalogService();
-        if (catalog.computeAvailabilityForProduct) {
-          const avail = await catalog.computeAvailabilityForProduct(productId, quantity)
-          availabilityStatus = avail.availabilityStatus as AvailabilityStatus
-          canOrder = avail.canOrder
+        const avail = await this.catalogService.computeAvailabilityForProduct(productId, quantity)
+        if (avail.availabilityStatus === 'in_stock' || avail.availabilityStatus === 'low') {
+          availabilityStatus = 'in_stock'
+        } else if (avail.availabilityStatus === 'preorder') {
+          availabilityStatus = 'made_to_order'
         } else {
-          // fallback to old logic if not available
-          const fin = stockMap.get(`${productId}:FINISHED`)
-          const bla = stockMap.get(`${productId}:BLANKS`)
-          const finishedFree = Math.max(0, (fin?.qty ?? 0) - (fin?.reserved ?? 0))
-          const blanksFree = Math.max(0, (bla?.qty ?? 0) - (bla?.reserved ?? 0))
-          if (finishedFree > 0) availabilityStatus = 'in_stock'
-          else if (blanksFree > 0) availabilityStatus = 'made_to_order'
-          const maxPossible = finishedFree + blanksFree
-          canOrder = maxPossible >= quantity
+          availabilityStatus = 'awaiting'
         }
+        canOrder = !!avail.canOrder
       } catch (e) {
         // fallback to old logic on error
         const fin = stockMap.get(`${productId}:FINISHED`)

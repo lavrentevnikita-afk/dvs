@@ -17,6 +17,8 @@ export class AdminWarehouseService {
     warehouse: 'BLANKS' | 'FINISHED' | 'DEFECT'
     deficitOnly?: string
     withReservedOnly?: string
+    q?: string
+    categoryId?: string
     page?: string
     perPage?: string
   }) {
@@ -34,8 +36,19 @@ export class AdminWarehouseService {
     const qb = this.productsRepo
       .createQueryBuilder('p')
       .leftJoin(Stock, 's', 's.productId = p.id AND s.warehouse = :wh', { wh })
+      .leftJoin('p.category', 'c')
       .where('p.isActive = :isActive', { isActive: true })
       .andWhere('p.kind = :kind', { kind })
+
+    const q = String(params.q || '').trim()
+    if (q) {
+      qb.andWhere('(p.name ILIKE :q OR p.article ILIKE :q)', { q: `%${q}%` })
+    }
+
+    const categoryId = Number(params.categoryId || 0)
+    if (Number.isFinite(categoryId) && categoryId > 0) {
+      qb.andWhere('c.id = :categoryId', { categoryId })
+    }
 
     if (withReservedOnly) {
       qb.andWhere('COALESCE(s.reservedQty, 0) > 0')
@@ -43,7 +56,7 @@ export class AdminWarehouseService {
 
     if (deficitOnly) {
       if (wh === 'BLANKS') {
-        qb.andWhere('(COALESCE(s.onOrderQty, 0) > 0 OR (COALESCE(s.minQty, 0) > 0 AND (COALESCE(s.qty, 0) - COALESCE(s.reservedQty, 0)) < COALESCE(s.minQty, 0)))')
+        qb.andWhere('((COALESCE(s.qty, 0) - COALESCE(s.reservedQty, 0)) <= 0 OR COALESCE(s.onOrderQty, 0) > 0 OR (COALESCE(s.minQty, 0) > 0 AND (COALESCE(s.qty, 0) - COALESCE(s.reservedQty, 0)) < COALESCE(s.minQty, 0)))')
       } else {
         qb.andWhere('(COALESCE(s.qty, 0) - COALESCE(s.reservedQty, 0)) <= 0')
       }
@@ -88,7 +101,7 @@ export class AdminWarehouseService {
       }
 
       if (wh === 'BLANKS') {
-        base.purchaseNeeded = Boolean((onOrder > 0) || (min > 0 && free < min))
+        base.purchaseNeeded = Boolean(free <= 0 || onOrder > 0 || (min > 0 && free < min))
       }
 
       return base

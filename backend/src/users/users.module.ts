@@ -10,7 +10,7 @@ import { UsersBootstrapService } from './users.bootstrap.service'
   controllers: [UsersController],
   providers: [
     UsersService,
-    UsersBootstrapService, // ✅ важно: иначе onModuleInit не запустится
+    UsersBootstrapService,
   ],
   exports: [UsersService],
 })

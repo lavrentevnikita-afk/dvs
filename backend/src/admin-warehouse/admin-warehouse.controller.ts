@@ -26,11 +26,13 @@ export class AdminWarehouseController {
     @Query('warehouse') warehouse?: string,
     @Query('deficitOnly') deficitOnly?: string,
     @Query('withReservedOnly') withReservedOnly?: string,
+    @Query('q') q?: string,
+    @Query('categoryId') categoryId?: string,
     @Query('page') page?: string,
     @Query('perPage') perPage?: string,
   ) {
     const wh = parseWarehouseCode(warehouse)
-    return this.svc.listItems({ warehouse: wh, deficitOnly, withReservedOnly, page, perPage })
+    return this.svc.listItems({ warehouse: wh, deficitOnly, withReservedOnly, q, categoryId, page, perPage })
   }
 
   /**

@@ -1,5 +1,4 @@
-import { Body, Controller, Get, Post, Put, Patch, Req, UseGuards, HttpCode, HttpStatus } from '@nestjs/common'
-// import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger'
+import { Body, Controller, Get, Post, Patch, Req, UseGuards, HttpCode, HttpStatus } from '@nestjs/common'
 import { Throttle, SkipThrottle } from '@nestjs/throttler'
 import { AuthService } from './auth.service'
 import { LoginDto, RegisterDto, ForgotPasswordDto, ResetPasswordDto, VerifyResetTokenDto } from './dto'

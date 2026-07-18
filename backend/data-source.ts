@@ -3,7 +3,7 @@ import { config as dotenvConfig } from 'dotenv'
 import { join } from 'path'
 
 // Load environment variables
-dotenvConfig()
+dotenvConfig({ path: ['.env', '../.env'] })
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -14,6 +14,6 @@ export const AppDataSource = new DataSource({
   database: process.env.POSTGRES_DB || 'souvenir',
   entities: [join(__dirname, 'src/**/*.entity{.ts,.js}')],
   migrations: [join(__dirname, 'src/migrations/*{.ts,.js}')],
-  synchronize: true, // Временно true для создания таблиц
+  synchronize: (process.env.TYPEORM_SYNCHRONIZE || '').toLowerCase() === 'true',
   logging: process.env.NODE_ENV !== 'production',
 })

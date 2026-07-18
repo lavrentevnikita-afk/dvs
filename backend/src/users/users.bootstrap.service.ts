@@ -1,7 +1,7 @@
 import { Injectable, OnModuleInit } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
-import * as bcrypt from 'bcrypt'
+import * as bcrypt from 'bcryptjs'
 import { User } from './user.entity'
 
 // Создаём сервисные аккаунты при запуске (dev-friendly)
@@ -12,6 +12,8 @@ export class UsersBootstrapService implements OnModuleInit {
   ) {}
 
   async onModuleInit() {
+    if (process.env.NODE_ENV === 'production') return
+    if ((process.env.SEED_DEMO_USERS || '').toLowerCase() !== 'true') return
     await this.ensureAllUsers()
   }
 

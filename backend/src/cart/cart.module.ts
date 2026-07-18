@@ -6,9 +6,10 @@ import { StoreProfile } from '../b2b/store-profile.entity'
 import { CartController } from './cart.controller'
 import { CartService } from './cart.service'
 import { PricingService } from '../shared/pricing/pricing.service'
+import { CatalogModule } from '../catalog/catalog.module'
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Product, Stock, StoreProfile])],
+  imports: [TypeOrmModule.forFeature([Product, Stock, StoreProfile]), CatalogModule],
   controllers: [CartController],
   providers: [CartService, PricingService],
 })
