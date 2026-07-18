@@ -369,18 +369,1735 @@ function articleRegionByCity(city?: string | null) {
   if (!code) return '00'
   const cityRow = cities.value.find((c) => String(c.code || '').toUpperCase() === code)
   const fromCity = String(cityRow?.regionCode || '').trim()
-  if (fromCity) return €];ˆ⁄$z{-ÆÈ‹j◊ùw&˜W"6∆73“'&˜VÊFVB◊Ü¬&r◊vÜóFR&˜&FW"&˜&FW"÷w&í”#”2#‡¢∆Fób6∆73“'FWáB◊6“fˆÁB÷÷VFóV“÷"”"#Á∑≤w&˜W◊”¬ˆFóc‡¢∆Fób6∆73“&w&ñBw&ñB÷6ˆ«2”6”¶w&ñB÷6ˆ«2”"v”"#‡¢«FV◊∆FRb÷f˜#“&bñ‚5T5ÙdîTƒE2Êfñ«FW"ÇáÇí”‚ÇÊw&˜W””“w&˜Wí"¶∂Wì“&bÊ∂Wí#‡¢∆Fób6∆73“'76R◊í”#‡¢∆Fób6∆73“'FWáB’≥Ö“FWáB÷w&í”c#Á∑≤bÊ∆&V¬◊”¬ˆFóc‡¢«6V∆V7Bb÷ñc“&bÁGóR””“w6V∆V7Br"b÷÷ˆFV√“'7V4f˜&’∂bÊ∂Wï“"6∆73“'r÷gV∆¬Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#&r◊vÜóFRFWáB◊6“#‡¢∆˜Fñˆ‚f«VS“"#Ó(	C¬ˆ˜Fñˆ„‡¢∆˜Fñˆ‚b÷f˜#“&˜Bñ‚ÜbÊ˜FñˆÁ2«¬µ“í"¶∂Wì“&˜B"ßf«VS“&˜B#Á∑≤˜B◊”¬ˆ˜Fñˆ„‡¢¬˜6V∆V7C‡¢∆ñÁWBb÷V«6Rb÷÷ˆFV√“'7V4f˜&’∂bÊ∂Wï“"6∆73“'r÷gV∆¬Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊6“"ß∆6VÜˆ∆FW#“&bÁ∆6VÜˆ∆FW"«¬rr"Û‡¢¬ˆFóc‡¢¬˜FV◊∆FS‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡†¢∆Fóbb÷V«6R6∆73“&÷Ç÷Ç’≥sWfÖ“˜fW&f∆˜r◊í÷WFÚ”B#‡¢∆Fóbb÷ñc“&Üó7F˜'îW'&˜""6∆73“'&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷÷&W"”#&r÷÷&W"”SÇ”Bí”2FWáB◊6“FWáB÷÷&W"”É#‡¢∑≤Üó7F˜'îW'&˜"◊–¢¬ˆFóc‡¢∆Fóbb÷V«6R÷ñc“&Üó7F˜'î∆ˆFñÊr"6∆73“'FWáB◊6“FWáB÷w&í”S#Ì	}==}≠ç-Ìçé(
-c¬ˆFóc‡¢∆Fóbb÷V«6S‡¢∆Fóbb÷ñc“"&ˆGV7DÜó7F˜'íÊ∆VÊwFÇ"6∆73“'FWáB◊6“FWáB÷w&í”S#Ì	˝Ì≠›]"ç}Õ]›]›çí„¬ˆFóc‡¢∆Fóbb÷V«6R6∆73“'76R◊í”"#‡¢∆Fó`¢b÷f˜#“&Wbñ‚&ˆGV7DÜó7F˜'í ¢¶∂Wì“&WbÊñB ¢6∆73“'&˜VÊFVB”'Ü¬&˜&FW"&˜&FW"÷w&í”#&r◊vÜóFR”2 ¢‡¢∆Fób6∆73“&f∆WÇf∆WÇ◊w&óFV◊2÷6VÁFW"ßW7Fñgí÷&WGvVV‚v”"#‡¢∆Fób6∆73“'FWáB◊á2FWáB÷w&í”S#‡¢∑≤ÊWrFFRÜWbÊ7&VFVDBíÁFÙ∆ˆ6∆U7G&ñÊrÇí◊–¢«7‚b÷ñc“&WbÁW6W""6∆73“'FWáB÷w&í”c#Ï+r∑≤WbÁW6W"ÊÊ÷R◊”¬˜7„‡¢¬ˆFóc‡¢∆Fób6∆73“'FWáB’≥Ö“Ç”"í”„R&˜VÊFVB÷gV∆¬&˜&FW"&˜&FW"÷w&í”#&r÷w&í”SFWáB÷w&í”c#‡¢∑≤WbÊ7Fñˆ‚◊–¢¬ˆFóc‡¢¬ˆFóc‡¢∆Fób6∆73“&◊B”"FWáB◊6“"b÷ñc“&WcÚÊ÷WFÚÊfñV∆B#‡¢∆Fób6∆73“&fˆÁB÷÷VFóV“FWáB÷w&í”É#Á∑≤dîTƒEÙƒ$T≈5∂WbÊ÷WFÊfñV∆E“«¬WbÊ÷WFÊfñV∆B◊”¬ˆFóc‡¢∆Fób6∆73“&◊B”FWáB◊á2FWáB÷w&í”c'&V≤÷∆¬#‡¢«7‚6∆73“'FWáB÷w&í”S#Á∑≤f˜&÷DÜó7F˜'ïf«VRÜWbÊ÷WFÊg&ˆ“í◊”¬˜7„‡¢«7‚6∆73“&◊Ç”#Ó(i#¬˜7„‡¢«7‚6∆73“'FWáB÷w&í”ì#Á∑≤f˜&÷DÜó7F˜'ïf«VRÜWbÊ÷WFÁFÚí◊”¬˜7„‡¢¬ˆFóc‡¢¬ˆFóc‡¢∆Fób6∆73“&◊B”"FWáB◊6“"b÷V«6S‡¢∆Fób6∆73“'FWáB◊á2FWáB÷w&í”c'&V≤÷∆¬#Á∑≤•4Ù‚Á7G&ñÊvñgíÜWbÊ÷WF«¬∑“í◊”¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡†¢∆Fóbb÷ñc“'&ˆGV7D÷ˆF≈F"””“vVFóBr"6∆73“'”B&˜&FW"◊B&˜&FW"÷w&í”#‡¢∆'WGFˆ‚6∆73“'r÷gV∆¬Ç”2í”"&˜VÊFVB◊Ü¬&r◊6∑í”cFWáB◊vÜóFRFWáB◊6“Ü˜fW#¶˜6óGí”ì"6∆ñ6≥“'6fU&ˆGV7B#‡¢
-Ì]›ç-¿¢¬ˆ'WGFˆ„‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡†¢¬““&WfñWr÷ˆF¬ÜñÁ6ñFRF÷ñ‚¬ÊÚÊfñvFñˆ‚í“”‡¢∆Fóbb÷ñc“'6Ü˜u&WfñWt÷ˆF¬"6∆73“&fóÜVBñÁ6WB”¢’≥#“f∆WÇóFV◊2÷6VÁFW"ßW7Fñgí÷6VÁFW"”B#‡¢∆Fób6∆73“&'6ˆ«WFRñÁ6WB”&r÷&∆6≤ÛC"6∆ñ6≥“'6Ü˜u&WfñWt÷ˆF¬“f«6R#„¬ˆFóc‡¢∆Fób6∆73“'&V∆FófRr÷gV∆¬÷Ç◊r”WÜ¬&˜VÊFVB”'Ü¬&˜&FW"&˜&FW"÷w&í”#&r◊vÜóFR6ÜF˜r◊Ü¬˜fW&f∆˜r÷ÜñFFV‚#‡¢∆Fób6∆73“&f∆WÇóFV◊2◊7F'BßW7Fñgí÷&WGvVV‚v”2”B&˜&FW"÷"&˜&FW"÷w&í”#‡¢∆Fóc‡¢∆Fób6∆73“'FWáB◊6“fˆÁB◊6V÷ñ&ˆ∆Bf∆WÇóFV◊2÷6VÁFW"v”"#‡¢	˝]M˝ÌÕÌ- ¢«7‚6∆73“'FWáB’≥Ö“Ç”"í”„R&˜VÊFVB÷gV∆¬&˜&FW"&˜&FW"÷w&í”#&r÷w&í”SFWáB÷w&í”c#Ì}]›Ì-ç£¬˜7„‡¢¬ˆFóc‡¢∆Fób6∆73“'FWáB◊á2FWáB÷w&í”S#Ì
-]›M]çr-]≠=ùçRM››ΩRMÌÕ≤çMmR›]Ì]›››ΩRí„¬ˆFóc‡¢¬ˆFóc‡¢∆'WGFˆ‚6∆73“'Ç”"„Rí”„R&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#Ü˜fW#¶&r÷w&í”FWáB◊á2"GóS“&'WGFˆ‚"6∆ñ6≥“'6Ü˜u&WfñWt÷ˆF¬“f«6R#Ì	}≠Ω-√¬ˆ'WGFˆ„‡¢¬ˆFóc‡†¢∆Fób6∆73“&÷Ç÷Ç’≥sWfÖ“˜fW&f∆˜r◊í÷WFÚ”B"b÷ñc“'&WfñWtG&gB#‡¢∆Fób6∆73“&w&ñBw&ñB÷6ˆ«2”∆s¶w&ñB÷6ˆ«2”"v”b#‡¢∆Fóc‡¢≈&ˆGV7Dv∆∆W'í¶ñ÷vW3“'&WfñWtG&gBÊñ÷vW2«¬µ“"¶«C“'&WfñWtG&gBÊÊ÷R"Û‡¢¬ˆFóc‡¢∆Fób6∆73“'76R◊í”B#‡¢∆É"6∆73“'FWáB”'Ü¬fˆÁB◊6V÷ñ&ˆ∆B#Á∑≤&WfñWtG&gBÊÊ÷R◊”¬ˆÉ#‡¢∆Fób6∆73“'FWáB◊6“FWáB÷w&í”S#Ì	-ç≠=≥¢∑≤&WfñWtG&gBÊ'Fñ6∆R«¬~(	Br◊”¬ˆFóc‡¢∆Fób6∆73“&f∆WÇóFV◊2÷6VÁFW"v”2#‡¢≈&ˆGV7Dfñ∆&ñ∆óGî&FvR¶ó4fñ∆&∆S“"&WfñWtG&gBÊó4fñ∆&∆R"Û‡¢«7‚b÷ñc“"&WfñWtG&gBÊó47FófR"6∆73“'FWáB’≥Ö“Ç”"í”„R&˜VÊFVB÷gV∆¬&˜&FW"&˜&FW"÷÷&W"”#&r÷÷&W"”SFWáB÷÷&W"”É#Ì›RÌ˝=Ωç≠Ì-”¬˜7„‡¢¬ˆFóc‡†¢≈&ˆGV7E&ñ6T&∆ˆ6∞¢ß&WFñ≈&ñ6S“'&WfñWtG&gBÁ&WFñ≈&ñ6RÛÚ&WfñWtG&gBÁ&ñ6RÛÚ ¢ßvÜˆ∆W6∆U&ñ6S“'&WfñWtG&gBÁvÜˆ∆W6∆U&ñ6RÛÚÁV∆¬ ¢Û‡†¢∆Fóbb÷ñc“'&WfñWtG&gBÊFW67&óFñˆ‚"6∆73“'&˜6R&˜6R◊6“÷Ç◊r÷ÊˆÊR#‡¢«6∆73“'vÜóFW76R◊&R◊w&#Á∑≤&WfñWtG&gBÊFW67&óFñˆ‚◊”¬˜‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡†¢∆Fóbb÷V«6R6∆73“'”BFWáB◊6“FWáB÷w&í”S#Ì	›R=MΩÌ¬Ì-¬M››ΩR˝]M˝ÌÕÌ-„¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡†¢¬““6FVv˜&ñW2“”‡¢∆Fóbb÷ñc“'F"””“v6FVv˜&ñW2r"6∆73“&w&ñBw&ñB÷6ˆ«2”∆s¶w&ñB÷6ˆ«2’≥3ÉÖÛg%“v”B#‡¢∆Fób6∆73“'&˜VÊFVB”'Ü¬&˜&FW"&˜&FW"÷w&í”#&r◊vÜóFR”B#‡¢∆Fób6∆73“&f∆WÇóFV◊2◊7F'BßW7Fñgí÷&WGvVV‚v”2#‡¢∆Fóc‡¢∆Fób6∆73“'FWáB◊6“fˆÁB◊6V÷ñ&ˆ∆B#Á∑≤6Df˜&“ÊñBÚ}
-]M≠-çÌ--¬≠-]=Ìç‚r¢}	›Ì-Ú≠-]=ÌçÚr◊”¬ˆFóc‡¢∆Fób6∆73“'FWáB◊á2FWáB÷w&í”S#Ì
-=MΩ]›çRΩÌ≠ç=]-Ú¬]ΩÇ-›=-Ç]-¬-Ì-≤„¬ˆFóc‡¢¬ˆFóc‡¢∆'WGFˆ‚6∆73“'Ç”"„Rí”„R&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#Ü˜fW#¶&r÷w&í”FWáB◊á2"6∆ñ6≥“'&W6WD6Df˜&“#‡¢
-Ì¢¬ˆ'WGFˆ„‡¢¬ˆFóc‡†¢∆Fób6∆73“&◊B”B76R◊í”2#‡¢∆ñÁWBb÷÷ˆFV√“&6Df˜&“Á6«Vr"6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊6“"∆6VÜˆ∆FW#“'6«Vr"Û‡¢∆ñÁWBb÷÷ˆFV√“&6Df˜&“ÊÊ÷R"6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊6“"∆6VÜˆ∆FW#“-›}-›çR"Û‡†¢∆Fób6∆73“'&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#”2#‡¢∆Fób6∆73“&f∆WÇóFV◊2÷6VÁFW"ßW7Fñgí÷&WGvVV‚v”2#‡¢∆Fóc‡¢∆Fób6∆73“'FWáB◊á2fˆÁB◊6V÷ñ&ˆ∆BFWáB÷w&í”s#Ì	≠-ç›≠≠-]=ÌçÉ¬ˆFóc‡¢∆Fób6∆73“'FWáB’≥Ö“FWáB÷w&í”S#Ì	}==m]-ÚΩÌ≠ΩÕ›‚"&6∂VÊB˜W∆ˆG2˜7FFñ2ˆ6FVv˜&ñW3¬ˆFóc‡¢¬ˆFóc‡¢∆ñÁWBGóS“&fñ∆R"66WC“&ñ÷vRÚ¢"6∆73“'FWáB◊á2"6ÜÊvS“'W∆ˆD6FVv˜'îñ÷vR"Û‡¢¬ˆFóc‡¢∆Fób6∆73“&◊B”"f∆WÇóFV◊2÷6VÁFW"v”2#‡¢∆Fób6∆73“&Ç”"r”#&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#&r÷w&í”S˜fW&f∆˜r÷ÜñFFV‚#‡¢∆ñ÷rb÷ñc“&6Df˜&“Êñ÷vUW&¬"ß7&3“&ñ÷vUW&¬Ü6Df˜&“Êñ÷vUW&¬í"6∆73“&Ç÷gV∆¬r÷gV∆¬ˆ&¶V7B÷6˜fW""Û‡¢¬ˆFóc‡¢∆ñÁWBb÷÷ˆFV√“&6Df˜&“Êñ÷vUW&¬"6∆73“&f∆WÇ”Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊á2"∆6VÜˆ∆FW#“"˜W∆ˆG2˜7FFñ2ˆ6FVv˜&ñW2Ú‚‚‚"Û‡¢¬ˆFóc‡¢¬ˆFóc‡¢«6V∆V7Bb÷÷ˆFV√“&6Df˜&“Á&VÁDñB"6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#&r◊vÜóFRFWáB◊6“#‡¢∆˜Fñˆ‚ßf«VS“&ÁV∆¬#Ì
-ÌMç-]ΩÕ≠Ú≠-]=ÌçÛ¢›]"ç≠Ì›]-Úì¬ˆ˜Fñˆ„‡¢∆˜Fñˆ‚b÷f˜#“'"ñ‚&ˆ˜G2"¶∂Wì“'"ÊñB"ßf«VS“'"ÊñB#Ì
-ÌMç-]Ω√¢∑≤"ÊÊ÷R◊”¬ˆ˜Fñˆ„‡¢¬˜6V∆V7C‡†¢∆Fób6∆73“&w&ñBw&ñB÷6ˆ«2”"v”"#‡¢∆ñÁWBb÷÷ˆFV¬ÊÁV÷&W#“&6Df˜&“Á6˜'D˜&FW""GóS“&ÁV÷&W""6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊6“"∆6VÜˆ∆FW#“-˝Ì˝MÌ¢"Û‡¢∆∆&V¬6∆73“&f∆WÇóFV◊2÷6VÁFW"v”"FWáB◊6“Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”##‡¢∆ñÁWBGóS“&6ÜV6∂&˜Ç"b÷÷ˆFV√“&6Df˜&“Êó47FófR"Û‡¢«7„Ì	≠-ç-›¬˜7„‡¢¬ˆ∆&V√‡¢¬ˆFóc‡¢«FWáF&Vb÷÷ˆFV√“&6Df˜&“ÊFW67&óFñˆ‚"6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊6“÷ñ‚÷Ç’≥ìÖ“"∆6VÜˆ∆FW#“-Ì˝ç›çR"Û‡¢∆'WGFˆ‚6∆73“'r÷gV∆¬Ç”2í”"&˜VÊFVB◊Ü¬&r◊6∑í”cFWáB◊vÜóFRFWáB◊6“Ü˜fW#¶˜6óGí”ì"6∆ñ6≥“'6fT6FVv˜'í#‡¢
-Ì]›ç-¿¢¬ˆ'WGFˆ„‡¢¬ˆFóc‡¢¬ˆFóc‡†¢∆Fób6∆73“'&˜VÊFVB”'Ü¬&˜&FW"&˜&FW"÷w&í”#&r◊vÜóFR˜fW&f∆˜r÷ÜñFFV‚#‡¢∆Fób6∆73“&˜fW&f∆˜r◊Ç÷WFÚ#‡¢«F&∆R6∆73“'r÷gV∆¬FWáB◊6“#‡¢«FÜVB6∆73“&&r÷w&í”SFWáB◊á2FWáB÷w&í”c#‡¢«G#‡¢«FÇ6∆73“'FWáB÷∆VgBÇ”Bí”2#Ì	≠-]=ÌçÛ¬˜FÉ‡¢«FÇ6∆73“'FWáB÷∆VgBÇ”Bí”2#Â6«Vs¬˜FÉ‡¢«FÇ6∆73“'FWáB◊&ñváBÇ”Bí”2#Ì	M]ù--çÛ¬˜FÉ‡¢¬˜G#‡¢¬˜FÜVC‡¢«F&ˆGì‡¢«G"b÷f˜#“&˜Bñ‚6FVv˜'î˜FñˆÁ2"¶∂Wì“&˜BÊñB"6∆73“&&˜&FW"◊B&˜&FW"÷w&í”#‡¢«FB6∆73“'Ç”Bí”2#‡¢∆Fób6∆73“&fˆÁB÷÷VFóV“"¶6∆73“&˜BÊ∆WfV¬””“Úw¬”BFWáB÷w&í”ìr¢rr#‡¢∑≤˜BÊ∆WfV¬””“Ú~(k2r¢rr◊“∑≤6FVv˜'î'îñE∂˜BÊñE”ÚÊÊ÷R◊–¢¬ˆFóc‡¢∆Fób6∆73“'FWáB◊á2FWáB÷w&í”S"b÷ñc“&6FVv˜'î'îñE∂˜BÊñE”ÚÁ&VÁB#‡¢	˝ÌM≠-]=ÌçÛ¢∑≤6FVv˜'î'îñE∂˜BÊñE”ÚÁ&VÁCÚÊÊ÷R◊–¢¬ˆFóc‡¢∆Fób6∆73“'FWáB◊á2FWáB÷w&í”S"b÷ñc“&6FVv˜'î'îñE∂˜BÊñE”ÚÊFW67&óFñˆ‚#Á∑≤6FVv˜'î'îñE∂˜BÊñE”ÚÊFW67&óFñˆ‚◊”¬ˆFóc‡¢∆Fób6∆73“'FWáB’≥Ö“FWáB÷w&í”C"b÷ñc“&6FVv˜'î'îñE∂˜BÊñE”ÚÊó47FófR””“f«6R#Ì›]≠-ç-›¬ˆFóc‡¢¬˜FC‡¢«FB6∆73“'Ç”Bí”2fˆÁB÷÷ˆÊÚFWáB◊á2FWáB÷w&í”c#Á∑≤6FVv˜'î'îñE∂˜BÊñE”ÚÁ6«Vr◊”¬˜FC‡¢«FB6∆73“'Ç”Bí”2FWáB◊&ñváB#‡¢∆Fób6∆73“&ñÊ∆ñÊR÷f∆WÇv”"#‡¢∆'WGFˆ‚6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#Ü˜fW#¶&r÷w&í”FWáB◊á2"6∆ñ6≥“&VFóD6FVv˜'íÜ6FVv˜'î'îñE∂˜BÊñE“í#‡¢
-]M≠-çÌ--¿¢¬ˆ'WGFˆ„‡¢∆'WGFˆ‚6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"◊&VB”#FWáB◊&VB”sÜ˜fW#¶&r◊&VB”SFWáB◊á2"6∆ñ6≥“&FV∆WFT6FVv˜'íÜ˜BÊñBí#‡¢
-=MΩç-¿¢¬ˆ'WGFˆ„‡¢¬ˆFóc‡¢¬˜FC‡¢¬˜G#‡†¢«G"b÷ñc“&6FVv˜&ñW2Ê∆VÊwFÇ””“"6∆73“&&˜&FW"◊B&˜&FW"÷w&í”#‡¢«FB6ˆ«7„“#2"6∆73“'Ç”Bí”ÇFWáB÷6VÁFW"FWáB÷w&í”S#Ì	≠-]=Ìçí›]#¬˜FC‡¢¬˜G#‡¢¬˜F&ˆGì‡¢¬˜F&∆S‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡†¢¬““6óFñW2“”‡¢∆Fóbb÷ñc“'F"””“v6óFñW2r"6∆73“&w&ñBw&ñB÷6ˆ«2”∆s¶w&ñB÷6ˆ«2’≥3ÉÖÛg%“v”B#‡¢∆Fób6∆73“'&˜VÊFVB”'Ü¬&˜&FW"&˜&FW"÷w&í”#&r◊vÜóFR”B#‡¢∆Fób6∆73“&f∆WÇóFV◊2◊7F'BßW7Fñgí÷&WGvVV‚v”2#‡¢∆Fóc‡¢∆Fób6∆73“'FWáB◊6“fˆÁB◊6V÷ñ&ˆ∆B#Ì	=ÌÌM¬ˆFóc‡¢∆Fób6∆73“'FWáB◊á2FWáB÷w&í”S#Ì
-›-Ç=ÌÌMç˝ÌΩÕ}=Ì-Ú"-ΩÌR=ÌÌMÇ"˝ÌΩR*Ω=ÌÌL+≤2-Ì-„¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡†¢∆Fób6∆73“&◊B”B76R◊í”"#‡¢∆Fób6∆73“&w&ñBw&ñB÷6ˆ«2”2v”"#‡¢∆ñÁWBb÷÷ˆFV√“&6óGîf˜&“Ê6ˆFR"6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊6“"∆6VÜˆ∆FW#“$$ï""Û‡¢∆ñÁWBb÷÷ˆFV√“&6óGîf˜&“Á&Vvñˆ‰6ˆFR"6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊6“"∆6VÜˆ∆FW#“#sí"Û‡¢∆ñÁWBb÷÷ˆFV√“&6óGîf˜&“ÊÊ÷R"6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"÷w&í”#FWáB◊6“"∆6VÜˆ∆FW#“-	çÌçMm“"Û‡¢¬ˆFóc‡¢∆'WGFˆ‚6∆73“'r÷gV∆¬Ç”2í”"&˜VÊFVB◊Ü¬&r◊6∑í”cFWáB◊vÜóFRFWáB◊6“Ü˜fW#¶˜6óGí”ì"6∆ñ6≥“'6fT6óGí#‡¢	MÌ-ç-¬ÚÌ›Ì-ç-¿¢¬ˆ'WGFˆ„‡¢∆Fób6∆73“'FWáB’≥Ö“FWáB÷w&í”S#Ì	-ç-ç›R›=m]“Õç›çÕ=¬ÌMç“=ÌÌBç]ΩÇ=MΩç-¬-R(	B=M]"Ì}M“M]MÌΩ-›Ωíí„¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡†¢∆Fób6∆73“'&˜VÊFVB”'Ü¬&˜&FW"&˜&FW"÷w&í”#&r◊vÜóFR˜fW&f∆˜r÷ÜñFFV‚#‡¢∆Fób6∆73“&˜fW&f∆˜r◊Ç÷WFÚ#‡¢«F&∆R6∆73“'r÷gV∆¬FWáB◊6“#‡¢«FÜVB6∆73“&&r÷w&í”SFWáB◊á2FWáB÷w&í”c#‡¢«G#‡¢«FÇ6∆73“'FWáB÷∆VgBÇ”Bí”2#Ì	≠ÌC¬˜FÉ‡¢«FÇ6∆73“'FWáB÷∆VgBÇ”Bí”2#Ì
-]=çÌ”¬˜FÉ‡¢«FÇ6∆73“'FWáB÷∆VgBÇ”Bí”2#Ì	›}-›çS¬˜FÉ‡¢«FÇ6∆73“'FWáB◊&ñváBÇ”Bí”2#Ì	M]ù--çÛ¬˜FÉ‡¢¬˜G#‡¢¬˜FÜVC‡¢«F&ˆGì‡¢«G"b÷f˜#“&2ñ‚6óFñW2"¶∂Wì“&2Ê6ˆFR"6∆73“&&˜&FW"◊B&˜&FW"÷w&í”#‡¢«FB6∆73“'Ç”Bí”2fˆÁB÷÷ˆÊÚFWáB◊á2FWáB÷w&í”c#Á∑≤2Ê6ˆFR◊”¬˜FC‡¢«FB6∆73“'Ç”Bí”2fˆÁB÷÷ˆÊÚFWáB◊á2FWáB÷w&í”c#Á∑≤2Á&Vvñˆ‰6ˆFR«¬rr◊”¬˜FC‡¢«FB6∆73“'Ç”Bí”2#‡¢∆Fób6∆73“&fˆÁB÷÷VFóV“#Á∑≤2ÊÊ÷R«¬2Ê6ˆFR◊”¬ˆFóc‡¢¬˜FC‡¢«FB6∆73“'Ç”Bí”2FWáB◊&ñváB#‡¢∆'WGFˆ‚6∆73“'Ç”2í”"&˜VÊFVB◊Ü¬&˜&FW"&˜&FW"◊&VB”#FWáB◊&VB”sÜ˜fW#¶&r◊&VB”SFWáB◊á2"6∆ñ6≥“&FV∆WFT6óGíÜ2Ê6ˆFRí#‡¢
-=MΩç-¿¢¬ˆ'WGFˆ„‡¢¬˜FC‡¢¬˜G#‡†¢«G"b÷ñc“&6óFñW2Ê∆VÊwFÇ””“"6∆73“&&˜&FW"◊B&˜&FW"÷w&í”#‡¢«FB6ˆ«7„“#B"6∆73“'Ç”Bí”ÇFWáB÷6VÁFW"FWáB÷w&í”S#Ì	=ÌÌMÌ"›]#¬˜FC‡¢¬˜G#‡¢¬˜F&ˆGì‡¢¬˜F&∆S‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬˜6V7Fñˆ„„¬˜FV◊∆FS‡†
+  if (fromCity) return fromCity
+  const whRow = warehouses.value.find((w) => String(w.code || '').toUpperCase() === code)
+  const fromWarehouse = String(whRow?.regionCode || '').trim()
+  return fromWarehouse || '00'
+}
+
+function formatArticle(regionCode: string, num: number) {
+  const reg = String(regionCode || '').trim() || '00'
+  return `${reg}-${String(Math.max(1, Math.trunc(num))).padStart(4, '0')}`
+}
+
+function fallbackAutoArticle(city?: string | null) {
+  const region = articleRegionByCity(city)
+  let maxNum = 0
+  const re = /^([^-]+)-(\d+)$/
+  for (const p of products.value || []) {
+    const article = String(p?.article || '').trim()
+    const m = article.match(re)
+    if (!m) continue
+    if (String(m[1] || '').trim() !== region) continue
+    const n = Number(m[2])
+    if (Number.isFinite(n) && n > maxNum) maxNum = n
+  }
+  const next = formatArticle(region, maxNum + 1)
+  productForm.value.article = next
+  lastAutoArticle.value = next
+}
+
+async function fetchAutoArticle(city?: string | null) {
+  if (!auth.accessToken) return
+  // —Ç–æ–ª—å–∫–æ –ø—Ä–∏ —Å–æ–∑–¥–∞–Ω–∏–∏ –Ω–æ–≤–æ–≥–æ —Ç–æ–≤–∞—Ä–∞
+  if (productForm.value.id) return
+
+  // –µ—Å–ª–∏ –ø–æ–ª—å–∑–æ–≤–∞—Ç–µ–ª—å —É–∂–µ —Ä—É–∫–∞–º–∏ –ø–æ–º–µ–Ω—è–ª –∞—Ä—Ç–∏–∫—É–ª ‚Äî –Ω–µ —Ç—Ä–æ–≥–∞–µ–º
+  const currentArticle = String(productForm.value.article || '').trim()
+  if (currentArticle && currentArticle !== lastAutoArticle.value) return
+
+  try {
+    const cityCode = String(city || '').trim().toUpperCase()
+    const res = await $fetch<any>('/api/admin/catalog/next-article', {
+      baseURL: apiBaseUrl,
+      headers: authHeaders(),
+      // city optional: –µ—Å–ª–∏ –Ω–µ –≤—ã–±—Ä–∞–Ω ‚Äî –≤—Å—ë —Ä–∞–≤–Ω–æ –¥–∞–¥–∏–º "00-xxxx"
+      query: cityCode ? { city: cityCode } : undefined,
+    })
+    if (res?.article) {
+      productForm.value.article = String(res.article)
+      lastAutoArticle.value = String(res.article)
+    } else {
+      fallbackAutoArticle(city)
+    }
+  } catch {
+    fallbackAutoArticle(city)
+  }
+}
+
+watch(
+  () => productForm.value.city,
+  async (city) => {
+    await fetchAutoArticle(city)
+  },
+)
+
+// –ê–≤—Ç–æ–≤—ã–±–æ—Ä —Ç–∏–ø–∞ —Ç–æ–≤–∞—Ä–∞ –ø–æ –∫–∞—Ç–µ–≥–æ—Ä–∏–∏ (—á—Ç–æ–±—ã "–ó–∞–≥–æ—Ç–æ–≤–∫–∏" –Ω–µ –ø—Ä–µ–≤—Ä–∞—â–∞–ª–∏—Å—å –≤ finished)
+watch(
+  () => productForm.value.categoryId,
+  (cid) => {
+    // —Ç–æ–ª—å–∫–æ –ø—Ä–∏ —Å–æ–∑–¥–∞–Ω–∏–∏ –Ω–æ–≤–æ–≥–æ —Ç–æ–≤–∞—Ä–∞
+    if (productForm.value.id) return
+    const currentKind = (productForm.value.kind === 'blank' || productForm.value.kind === 'finished') ? productForm.value.kind : 'finished'
+    // –µ—Å–ª–∏ –ø–æ–ª—å–∑–æ–≤–∞—Ç–µ–ª—å —É–∂–µ —è–≤–Ω–æ –≤—ã–±—Ä–∞–ª —Ç–∏–ø ‚Äî –Ω–µ —Ç—Ä–æ–≥–∞–µ–º
+    if (lastAutoKind.value && currentKind !== lastAutoKind.value) return
+    const cat = categories.value.find((c: any) => Number(c?.id) === Number(cid))
+    const name = String(cat?.name || '').toLowerCase()
+    const nextKind: 'blank' | 'finished' = name.includes('–∑–∞–≥–æ—Ç–æ–≤') ? 'blank' : 'finished'
+    productForm.value.kind = nextKind
+    lastAutoKind.value = nextKind
+  },
+)
+
+function authHeaders() {
+  return auth.accessToken ? { Authorization: `Bearer ${auth.accessToken}` } : {}
+}
+
+async function loadCategories() {
+  if (!auth.accessToken) return
+  const res = await $fetch<any>('/api/admin/catalog/categories', {
+    baseURL: apiBaseUrl,
+    headers: authHeaders(),
+  })
+  categories.value = Array.isArray(res?.categories) ? res.categories : []
+}
+
+async function loadProducts() {
+  if (!auth.accessToken) return
+  loading.value = true
+  error.value = null
+  try {
+    const res = await $fetch<any>('/api/admin/catalog/products', {
+      baseURL: apiBaseUrl,
+      headers: authHeaders(),
+      query: {
+        q: q.value || undefined,
+        categoryId: categoryId.value === '' ? undefined : categoryId.value,
+        issue: issueFilter.value || undefined,
+        city: cityFilter.value || undefined,
+        kind: kindFilter.value || undefined,
+        showArchived: showArchived.value ? 'true' : undefined,
+        limit: 100,
+      },
+    })
+    products.value = Array.isArray(res?.products) ? res.products : []
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –∑–∞–≥—Ä—É–∑–∏—Ç—å –∫–∞—Ç–∞–ª–æ–≥'
+  } finally {
+    loading.value = false
+  }
+}
+
+async function loadProductHistory(productId: number) {
+  if (!auth.accessToken) return
+  historyLoading.value = true
+  historyError.value = null
+  try {
+    const res = await $fetch<any>(`/api/admin/catalog/products/${productId}/history`, {
+      baseURL: apiBaseUrl,
+      headers: authHeaders(),
+    })
+    productHistory.value = Array.isArray(res?.events) ? res.events : []
+  } catch (e: any) {
+    historyError.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –∑–∞–≥—Ä—É–∑–∏—Ç—å –∏—Å—Ç–æ—Ä–∏—é'
+    productHistory.value = []
+  } finally {
+    historyLoading.value = false
+  }
+}
+
+function issuesOf(p: any): string[] {
+  return Array.isArray(p?.issues) ? p.issues : []
+}
+
+function hasIssue(p: any, issue: string) {
+  return issuesOf(p).includes(issue)
+}
+
+async function reloadAll() {
+  loading.value = true
+  error.value = null
+  try {
+    await loadCategories()
+    await loadProducts()
+    await loadWarehouses()
+    await loadCities()
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –∑–∞–≥—Ä—É–∑–∏—Ç—å –¥–∞–Ω–Ω—ã–µ'
+  } finally {
+    loading.value = false
+  }
+}
+
+async function loadCities() {
+  if (!auth.accessToken) return
+  try {
+    const res = await $fetch<any>('/api/ops/cities', {
+      baseURL: apiBaseUrl,
+      headers: authHeaders(),
+    })
+    cities.value = Array.isArray(res?.cities) ? res.cities : []
+  } catch {
+    cities.value = []
+  }
+}
+
+async function loadWarehouses() {
+  if (!auth.accessToken) return
+  try {
+    const res = await $fetch<any>('/api/ops/warehouses', {
+      baseURL: apiBaseUrl,
+      headers: authHeaders(),
+    })
+    warehouses.value = Array.isArray(res?.warehouses) ? res.warehouses : []
+  } catch {
+    warehouses.value = []
+  }
+}
+
+async function saveCity() {
+  if (!auth.accessToken) return
+  error.value = null
+  const payload = {
+    code: String(cityForm.value.code || '').trim().toUpperCase(),
+    regionCode: String(cityForm.value.regionCode || '').trim(),
+    name: String(cityForm.value.name || '').trim(),
+  }
+  if (!payload.code) {
+    error.value = '–£–∫–∞–∂–∏—Ç–µ –∫–æ–¥ –≥–æ—Ä–æ–¥–∞'
+    return
+  }
+  try {
+    const res = await $fetch<any>('/api/ops/cities', {
+      baseURL: apiBaseUrl,
+      method: 'POST',
+      headers: authHeaders(),
+      body: payload,
+    })
+    if (res?.ok === false) {
+      error.value = res?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —Å–æ—Ö—Ä–∞–Ω–∏—Ç—å –≥–æ—Ä–æ–¥'
+    }
+    cityForm.value = { code: '', regionCode: '', name: '' }
+    await loadCities()
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —Å–æ—Ö—Ä–∞–Ω–∏—Ç—å –≥–æ—Ä–æ–¥'
+  }
+}
+
+async function deleteCity(code: string) {
+  if (!auth.accessToken) return
+  if (!confirm(`–£–¥–∞–ª–∏—Ç—å –≥–æ—Ä–æ–¥ ${code}?`)) return
+  error.value = null
+  try {
+    const res = await $fetch<any>(`/api/ops/cities/${encodeURIComponent(code)}`, {
+      baseURL: apiBaseUrl,
+      method: 'DELETE',
+      headers: authHeaders(),
+    })
+    if (res?.ok === false) {
+      error.value = res?.message || '–ù–µ–ª—å–∑—è —É–¥–∞–ª–∏—Ç—å –≥–æ—Ä–æ–¥'
+      return
+    }
+    await loadCities()
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —É–¥–∞–ª–∏—Ç—å –≥–æ—Ä–æ–¥'
+  }
+}
+
+function resetCatForm() {
+  catForm.value = { slug: '', name: '', description: '', imageUrl: '', parentId: null, sortOrder: 0, isActive: true }
+}
+
+function editCategory(c: any) {
+  catForm.value = {
+    id: c.id,
+    slug: String(c.slug || ''),
+    name: String(c.name || ''),
+    description: c.description ? String(c.description) : '',
+    imageUrl: c.imageUrl ? String(c.imageUrl) : '',
+    parentId: c.parent?.id ?? null,
+    sortOrder: Number(c.sortOrder ?? 0),
+    isActive: c.isActive !== false,
+  }
+  tab.value = 'categories'
+}
+
+async function saveCategory() {
+  if (!auth.accessToken) return
+  error.value = null
+  const payload: any = {
+    slug: String(catForm.value.slug || '').trim(),
+    name: String(catForm.value.name || '').trim(),
+    description: String(catForm.value.description || '').trim() || undefined,
+    imageUrl: String(catForm.value.imageUrl || '').trim() || undefined,
+    parentId: catForm.value.parentId ?? null,
+    sortOrder: Number(catForm.value.sortOrder ?? 0) || 0,
+    isActive: catForm.value.isActive !== false,
+  }
+  try {
+    if (catForm.value.id) {
+      await $fetch<any>(`/api/admin/catalog/categories/${catForm.value.id}`, {
+        baseURL: apiBaseUrl,
+        method: 'PATCH',
+        headers: authHeaders(),
+        body: payload,
+      })
+    } else {
+      await $fetch<any>('/api/admin/catalog/categories', {
+        baseURL: apiBaseUrl,
+        method: 'POST',
+        headers: authHeaders(),
+        body: payload,
+      })
+    }
+    resetCatForm()
+    await loadCategories()
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —Å–æ—Ö—Ä–∞–Ω–∏—Ç—å –∫–∞—Ç–µ–≥–æ—Ä–∏—é'
+  }
+}
+
+async function deleteCategory(id: number) {
+  if (!auth.accessToken) return
+  if (!confirm('–£–¥–∞–ª–∏—Ç—å –∫–∞—Ç–µ–≥–æ—Ä–∏—é?')) return
+  error.value = null
+  try {
+    const res = await $fetch<any>(`/api/admin/catalog/categories/${id}`, {
+      baseURL: apiBaseUrl,
+      method: 'DELETE',
+      headers: authHeaders(),
+    })
+    if (res?.ok === false) {
+      error.value = res?.message || '–ù–µ–ª—å–∑—è —É–¥–∞–ª–∏—Ç—å –∫–∞—Ç–µ–≥–æ—Ä–∏—é'
+      return
+    }
+    await loadCategories()
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —É–¥–∞–ª–∏—Ç—å –∫–∞—Ç–µ–≥–æ—Ä–∏—é'
+  }
+}
+
+function resetProductForm() {
+  lastAutoArticle.value = ''
+  productImages.value = []
+  productForm.value = {
+    id: undefined,
+    slug: '',
+    name: '',
+    article: '',
+    price: '0.00',
+    weight: '',
+    categoryId: categories.value?.[0]?.id || '',
+    city: '',
+    isAvailable: true,
+    isActive: true,
+    kind: 'finished',
+    description: '',
+  }
+  resetSpecForm()
+
+  // reset BOM state
+  bomItems.value = []
+  bomError.value = null
+}
+
+function openNewProductModal() {
+  resetProductForm()
+  createMoreInModal.value = false
+  showProductModal.value = true
+  // –µ—Å–ª–∏ –≥–æ—Ä–æ–¥ –µ—â—ë –Ω–µ –≤—ã–±—Ä–∞–Ω ‚Äî –≤—Å—ë —Ä–∞–≤–Ω–æ –ø–æ–¥—Å—Ç–∞–≤–∏–º 00-xxxx
+  // (–∏ —á—Ç–æ–±—ã –∞—Ä—Ç–∏–∫—É–ª –ø–æ—è–≤–ª—è–ª—Å—è —Å—Ä–∞–∑—É –ø–æ—Å–ª–µ –æ—Ç–∫—Ä—ã—Ç–∏—è –º–æ–¥–∞–ª–∫–∏)
+  fetchAutoArticle(productForm.value.city)
+}
+
+function editProduct(p: any) {
+  productImages.value = Array.isArray(p?.images) ? p.images : []
+  productForm.value = {
+    id: p.id,
+    slug: String(p.slug || ''),
+    name: String(p.name || ''),
+    article: String(p.article || ''),
+    price: String(p.price || '0.00'),
+    weight: (p.weight === null || p.weight === undefined) ? '' : String(p.weight),
+    categoryId: p.category?.id || '',
+    city: p.city ? String(p.city) : '',
+    isAvailable: !!p.isAvailable,
+    isActive: p.isActive !== false,
+    kind: (p.kind === 'blank' || p.kind === 'finished') ? p.kind : 'finished',
+    description: p.description ? String(p.description) : '',
+  }
+
+  // preload specs into form (unknown keys are ignored)
+  const s = (p?.specs && typeof p.specs === 'object') ? p.specs : {}
+  const next: Record<string, string> = {}
+  for (const f of SPEC_FIELDS) next[f.key] = s?.[f.key] ? String(s[f.key]) : ''
+  specForm.value = next
+  tab.value = 'products'
+  createMoreInModal.value = false
+  showProductModal.value = true
+}
+
+async function loadBlankProducts(search = '') {
+  if (!auth.accessToken) return
+  blanksLoading.value = true
+  try {
+    const res = await $fetch<any>('/api/admin/catalog/products', {
+      baseURL: apiBaseUrl,
+      method: 'GET',
+      headers: authHeaders(),
+      query: {
+        limit: 200,
+        page: 1,
+        q: String(search || '').trim() || undefined,
+        kind: 'blank',
+      } as any,
+    })
+    blankProducts.value = Array.isArray(res?.products) ? res.products : []
+  } catch {
+    blankProducts.value = []
+  } finally {
+    blanksLoading.value = false
+  }
+}
+
+async function loadBomForCurrentProduct() {
+  const pid = Number(productForm.value?.id)
+  bomError.value = null
+  if (!auth.accessToken) return
+  if (!pid) {
+    bomItems.value = []
+    return
+  }
+  bomLoading.value = true
+  try {
+    const res = await $fetch<any>(`/api/admin/catalog/products/${pid}/bom`, {
+      baseURL: apiBaseUrl,
+      method: 'GET',
+      headers: authHeaders(),
+    })
+    const items = Array.isArray(res?.items) ? res.items : []
+    bomItems.value = items.map((x: any) => ({ componentProductId: Number(x.componentProductId), qty: Number(x.qty ?? 1) }))
+  } catch (e: any) {
+    bomError.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –∑–∞–≥—Ä—É–∑–∏—Ç—å —Ä–µ—Ü–µ–ø—Ç'
+    bomItems.value = []
+  } finally {
+    bomLoading.value = false
+  }
+}
+
+function addBomRow() {
+  bomItems.value = [...bomItems.value, { componentProductId: 0, qty: 1 }]
+}
+
+function removeBomRow(idx: number) {
+  bomItems.value = bomItems.value.filter((_, i) => i !== idx)
+}
+
+async function saveBomForCurrentProduct() {
+  const pid = Number(productForm.value?.id)
+  if (!auth.accessToken) return
+  if (!pid) return
+  // recipe is only for finished products
+  if (productForm.value.kind !== 'finished') return
+
+  const payload = (bomItems.value || [])
+    .map((x) => ({ componentProductId: Number(x.componentProductId), qty: Number(x.qty ?? 1) }))
+    .filter((x) => Number.isFinite(x.componentProductId) && x.componentProductId > 0 && Number.isFinite(x.qty) && x.qty > 0)
+
+  await $fetch<any>(`/api/admin/catalog/products/${pid}/bom`, {
+    baseURL: apiBaseUrl,
+    method: 'PUT',
+    headers: authHeaders(),
+    body: payload,
+  })
+}
+
+async function saveProduct() {
+  if (!auth.accessToken) return
+  error.value = null
+  const payload: any = {
+    slug: String(productForm.value.slug || '').trim(),
+    name: String(productForm.value.name || '').trim(),
+    article: String(productForm.value.article || '').trim(),
+    price: String(productForm.value.price || '').trim(),
+    weight:
+      productForm.value.weight === '' || productForm.value.weight === null || productForm.value.weight === undefined
+        ? undefined
+        : Number(String(productForm.value.weight).replace(',', '.')),
+    categoryId: productForm.value.categoryId === '' ? null : Number(productForm.value.categoryId),
+    city: String(productForm.value.city || '').trim() || undefined,
+    isAvailable: !!productForm.value.isAvailable,
+    isActive: productForm.value.isActive !== false,
+    kind: productForm.value.kind,
+    description: String(productForm.value.description || '').trim() || undefined,
+  }
+
+  // specs: store only filled values so they don't show up on product page when empty
+  const specs: Record<string, string> = {}
+  for (const f of SPEC_FIELDS) {
+    const raw = String(specForm.value?.[f.key] ?? '').trim()
+    if (raw) specs[f.key] = raw
+  }
+  payload.specs = Object.keys(specs).length ? specs : null
+
+  try {
+    if (productForm.value.id) {
+      await $fetch<any>(`/api/admin/catalog/products/${productForm.value.id}`, {
+        baseURL: apiBaseUrl,
+        method: 'PATCH',
+        headers: authHeaders(),
+        body: payload,
+      })
+
+      // save BOM (only for finished goods)
+      try {
+        await saveBomForCurrentProduct()
+      } catch (e: any) {
+        bomError.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —Å–æ—Ö—Ä–∞–Ω–∏—Ç—å —Ä–µ—Ü–µ–ø—Ç'
+      }
+      await loadProducts()
+      showProductModal.value = false
+    } else {
+      const res = await $fetch<any>('/api/admin/catalog/products', {
+        baseURL: apiBaseUrl,
+        method: 'POST',
+        headers: authHeaders(),
+        body: payload,
+      })
+
+      // –µ—Å–ª–∏ —Ö–æ—Ç–∏–º –±—ã—Å—Ç—Ä–æ —Å–æ–∑–¥–∞–≤–∞—Ç—å –Ω–µ—Å–∫–æ–ª—å–∫–æ —Ç–æ–≤–∞—Ä–æ–≤ ‚Äî –æ—á–∏—â–∞–µ–º —Ñ–æ—Ä–º—É, –∏–Ω–∞—á–µ –æ—Å—Ç–∞–≤–ª—è–µ–º –æ—Ç–∫—Ä—ã—Ç–æ–π –¥–ª—è –∑–∞–≥—Ä—É–∑–∫–∏ –∫–∞—Ä—Ç–∏–Ω–æ–∫
+      if (createMoreInModal.value) {
+        resetProductForm()
+      } else {
+        const created = res?.product
+        if (created?.id) {
+          // –æ—Ç–∫—Ä—ã—Ç—å —Å–æ–∑–¥–∞–Ω–Ω—ã–π —Ç–æ–≤–∞—Ä –≤ —Ç–æ–π –∂–µ –º–æ–¥–∞–ª–∫–µ, —á—Ç–æ–±—ã –º–æ–∂–Ω–æ –±—ã–ª–æ —Å—Ä–∞–∑—É –∑–∞–ª–∏—Ç—å –∫–∞—Ä—Ç–∏–Ω–∫–∏
+          productForm.value.id = created.id
+
+          // save BOM for the newly created finished product
+          if (productForm.value.kind === 'finished') {
+            try {
+              await saveBomForCurrentProduct()
+            } catch (e: any) {
+              bomError.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —Å–æ—Ö—Ä–∞–Ω–∏—Ç—å —Ä–µ—Ü–µ–ø—Ç'
+            }
+          }
+        }
+      }
+      await loadProducts()
+    }
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —Å–æ—Ö—Ä–∞–Ω–∏—Ç—å —Ç–æ–≤–∞—Ä'
+  }
+}
+
+function buildPreviewDraftProduct() {
+  const c = productForm.value.categoryId ? categoryById.value[Number(productForm.value.categoryId)] : null
+  const images = orderedProductImages.value.map((x: any, idx: number) => ({
+    id: x.id ?? `tmp_${idx}`,
+    url: x.url,
+    sortOrder: Number(x.sortOrder ?? idx),
+  }))
+
+  // specs: only filled
+  const specs: Record<string, string> = {}
+  for (const f of SPEC_FIELDS) {
+    const raw = String(specForm.value?.[f.key] ?? '').trim()
+    if (raw) specs[f.key] = raw
+  }
+
+  const priceNum = Number(String(productForm.value.price || '').replace(',', '.'))
+
+  return {
+    id: productForm.value.id ?? 0,
+    slug: String(productForm.value.slug || '').trim(),
+    name: String(productForm.value.name || '').trim() || '(–±–µ–∑ –Ω–∞–∑–≤–∞–Ω–∏—è)',
+    article: String(productForm.value.article || '').trim(),
+    price: Number.isFinite(priceNum) ? priceNum : null,
+    retailPrice: Number.isFinite(priceNum) ? priceNum : null,
+    wholesalePrice: null,
+    isAvailable: !!productForm.value.isAvailable,
+    isActive: productForm.value.isActive !== false,
+    kind: productForm.value.kind,
+    description: String(productForm.value.description || '').trim(),
+    category: c
+      ? { id: c.id, name: c.name, slug: c.slug, parent: c.parent ? { id: c.parent.id, name: c.parent.name, slug: c.parent.slug } : null }
+      : null,
+    images,
+    specs: Object.keys(specs).length ? specs : null,
+  }
+}
+
+function openProductPreview() {
+  try {
+    // no navigation: render client template in a modal to avoid auth redirects
+    showPreviewModal.value = true
+  } catch {
+    toast({ type: 'error', title: '–ù–µ —É–¥–∞–ª–æ—Å—å –æ—Ç–∫—Ä—ã—Ç—å –ø—Ä–µ–¥–ø—Ä–æ—Å–º–æ—Ç—Ä' })
+  }
+}
+
+const previewDraft = computed(() => {
+  try {
+    return buildPreviewDraftProduct()
+  } catch {
+    return null
+  }
+})
+
+const FIELD_LABELS: Record<string, string> = {
+  name: '–ù–∞–∑–≤–∞–Ω–∏–µ',
+  slug: 'Slug',
+  article: '–ê—Ä—Ç–∏–∫—É–ª',
+  price: '–¶–µ–Ω–∞',
+  weight: '–í–µ—Å',
+  city: '–ì–æ—Ä–æ–¥',
+  categoryId: '–ö–∞—Ç–µ–≥–æ—Ä–∏—è',
+  isAvailable: '–î–æ—Å—Ç—É–ø–µ–Ω',
+  isActive: '–ê–∫—Ç–∏–≤–µ–Ω',
+  kind: '–¢–∏–ø',
+  description: '–û–ø–∏—Å–∞–Ω–∏–µ',
+  specs: '–•–∞—Ä–∞–∫—Ç–µ—Ä–∏—Å—Ç–∏–∫–∏',
+}
+
+function formatHistoryValue(v: any) {
+  if (v === null || v === undefined) return '‚Äî'
+  if (typeof v === 'boolean') return v ? '–¥–∞' : '–Ω–µ—Ç'
+  if (typeof v === 'object') return JSON.stringify(v)
+  return String(v)
+}
+
+async function archiveProduct(id: number) {
+  if (!auth.accessToken) return
+  if (!confirm('–û—Ç–ø—Ä–∞–≤–∏—Ç—å —Ç–æ–≤–∞—Ä –≤ –∞—Ä—Ö–∏–≤?')) return
+  error.value = null
+  try {
+    await $fetch<any>(`/api/admin/catalog/products/${id}`, {
+      baseURL: apiBaseUrl,
+      method: 'DELETE',
+      headers: authHeaders(),
+    })
+    await loadProducts()
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —É–¥–∞–ª–∏—Ç—å —Ç–æ–≤–∞—Ä'
+  }
+}
+
+async function unarchiveProduct(id: number) {
+  if (!auth.accessToken) return
+  if (!confirm('–í–æ—Å—Å—Ç–∞–Ω–æ–≤–∏—Ç—å —Ç–æ–≤–∞—Ä –∏–∑ –∞—Ä—Ö–∏–≤–∞?')) return
+  error.value = null
+  try {
+    await $fetch<any>(`/api/admin/catalog/products/${id}`, {
+      baseURL: apiBaseUrl,
+      method: 'PATCH',
+      headers: authHeaders(),
+      body: { archived: false },
+    })
+    await loadProducts()
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –≤–æ—Å—Å—Ç–∞–Ω–æ–≤–∏—Ç—å —Ç–æ–≤–∞—Ä'
+  }
+}
+
+
+
+async function cloneProduct(p: any) {
+  // legacy direct clone kept for backward compatibility, but UI now uses a modal
+  openCloneModal(p)
+}
+
+function openCloneModal(p: any) {
+  cloneSourceProduct.value = p
+  // sensible defaults for serial products
+  cloneFields.value = {
+    name: true,
+    price: true,
+    weight: true,
+    city: true,
+    categoryId: true,
+    isAvailable: true,
+    kind: true,
+    description: true,
+    specs: true,
+  }
+  cloneIncludeImages.value = true
+  showCloneModal.value = true
+}
+
+async function confirmClone() {
+  if (!auth.accessToken) return
+  const src = cloneSourceProduct.value
+  if (!src?.id) return
+  error.value = null
+  try {
+    const fields = Object.entries(cloneFields.value)
+      .filter(([, v]) => !!v)
+      .map(([k]) => k)
+    const res = await $fetch<any>(`/api/admin/catalog/products/${src.id}/clone`, {
+      baseURL: apiBaseUrl,
+      method: 'POST',
+      headers: authHeaders(),
+      body: { fields, includeImages: cloneIncludeImages.value },
+    })
+    showCloneModal.value = false
+    cloneSourceProduct.value = null
+    await loadProducts()
+    if (res?.product) {
+      toast({ type: 'success', title: '–ö–ª–æ–Ω —Å–æ–∑–¥–∞–Ω', message: '–¢–æ–≤–∞—Ä —Å–æ–∑–¥–∞–Ω –∫–∞–∫ —á–µ—Ä–Ω–æ–≤–∏–∫ (—Å–∫—Ä—ã—Ç) ‚Äî –º–æ–∂–Ω–æ —Å—Ä–∞–∑—É —Ä–µ–¥–∞–∫—Ç–∏—Ä–æ–≤–∞—Ç—å.' })
+      editProduct(res.product)
+    }
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –∫–ª–æ–Ω–∏—Ä–æ–≤–∞—Ç—å —Ç–æ–≤–∞—Ä'
+    toast({ type: 'error', title: '–û—à–∏–±–∫–∞', message: error.value || '–ù–µ —É–¥–∞–ª–æ—Å—å –∫–ª–æ–Ω–∏—Ä–æ–≤–∞—Ç—å' })
+  }
+}
+
+async function setProductActive(p: any, isActive: boolean) {
+  if (!auth.accessToken) return
+  error.value = null
+  try {
+    await $fetch<any>(`/api/admin/catalog/products/${p.id}`, {
+      baseURL: apiBaseUrl,
+      method: 'PATCH',
+      headers: authHeaders(),
+      body: { isActive },
+    })
+    await loadProducts()
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –æ–±–Ω–æ–≤–∏—Ç—å —Ç–æ–≤–∞—Ä'
+  }
+}
+
+function imageUrl(url: string) {
+  return resolveMediaUrl(url, String(apiBaseUrl || ''))
+}
+
+function productThumb(p: any): string {
+  const sorted = Array.isArray(p?.images)
+    ? [...p.images].sort((a: any, b: any) => (Number(a?.sortOrder) || 0) - (Number(b?.sortOrder) || 0))
+    : []
+  const img = sorted[0] || null
+  const url = img?.url ? String(img.url) : ''
+  return url ? imageUrl(url) : ''
+}
+
+// ----------------------
+// Images: drag&drop upload + reorder + delete + replace
+// ----------------------
+const draggingImageIndex = ref<number | null>(null)
+
+const orderedProductImages = computed(() => {
+  const list = Array.isArray(productImages.value) ? [...productImages.value] : []
+  list.sort((a: any, b: any) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0) || Number(a.id || 0) - Number(b.id || 0))
+  return list
+})
+
+async function refreshCurrentProductImages(productId: number) {
+  const current = products.value.find((p) => Number(p.id) === Number(productId))
+  if (current) productImages.value = Array.isArray((current as any).images) ? (current as any).images : []
+}
+
+async function persistImageOrder(productId: number) {
+  if (!auth.accessToken) return
+  const list = orderedProductImages.value
+  try {
+    // write sequential sortOrder
+    await Promise.all(
+      list.map((img: any, idx: number) =>
+        $fetch<any>(`/api/admin/catalog/images/${img.id}`, {
+          baseURL: apiBaseUrl,
+          method: 'PATCH',
+          headers: authHeaders(),
+          body: { sortOrder: idx },
+        }),
+      ),
+    )
+    await loadProducts()
+    await refreshCurrentProductImages(productId)
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —Å–æ—Ö—Ä–∞–Ω–∏—Ç—å –ø–æ—Ä—è–¥–æ–∫ –∫–∞—Ä—Ç–∏–Ω–æ–∫'
+  }
+}
+
+function onImageDragStart(idx: number) {
+  draggingImageIndex.value = idx
+}
+
+async function onImageDrop(productId: number, targetIdx: number) {
+  const from = draggingImageIndex.value
+  draggingImageIndex.value = null
+  if (from === null || from === targetIdx) return
+  const next = [...orderedProductImages.value]
+  const [moved] = next.splice(from, 1)
+  next.splice(targetIdx, 0, moved)
+  // keep local order immediately
+  productImages.value = next
+  await persistImageOrder(productId)
+}
+
+async function deleteImage(productId: number, img: any) {
+  if (!auth.accessToken) return
+  if (!confirm('–£–¥–∞–ª–∏—Ç—å –∫–∞—Ä—Ç–∏–Ω–∫—É?')) return
+  try {
+    await $fetch<any>(`/api/admin/catalog/images/${img.id}`, {
+      baseURL: apiBaseUrl,
+      method: 'DELETE',
+      headers: authHeaders(),
+    })
+    await loadProducts()
+    await refreshCurrentProductImages(productId)
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —É–¥–∞–ª–∏—Ç—å –∫–∞—Ä—Ç–∏–Ω–∫—É'
+  }
+}
+
+async function replaceImage(productId: number, oldImg: any, file?: File) {
+  if (!auth.accessToken) return
+  if (!file) return
+  try {
+    const beforeIds = new Set(orderedProductImages.value.map((x: any) => Number(x.id)))
+    await uploadImages(productId, [file])
+    // after uploadImages we reload products + refresh images
+    const after = orderedProductImages.value
+    const newImg = after.find((x: any) => x?.id && !beforeIds.has(Number(x.id)))
+    if (!newImg?.id) {
+      error.value = '–ù–µ —É–¥–∞–ª–æ—Å—å –æ–ø—Ä–µ–¥–µ–ª–∏—Ç—å –Ω–æ–≤—É—é –∫–∞—Ä—Ç–∏–Ω–∫—É –ø–æ—Å–ª–µ –∑–∞–≥—Ä—É–∑–∫–∏'
+      return
+    }
+    await $fetch<any>(`/api/admin/catalog/images/${newImg.id}`, {
+      baseURL: apiBaseUrl,
+      method: 'PATCH',
+      headers: authHeaders(),
+      body: { sortOrder: Number(oldImg.sortOrder) || 0 },
+    })
+    await $fetch<any>(`/api/admin/catalog/images/${oldImg.id}`, {
+      baseURL: apiBaseUrl,
+      method: 'DELETE',
+      headers: authHeaders(),
+    })
+    await loadProducts()
+    await refreshCurrentProductImages(productId)
+    await persistImageOrder(productId)
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –∑–∞–º–µ–Ω–∏—Ç—å –∫–∞—Ä—Ç–∏–Ω–∫—É'
+  }
+}
+
+async function setImageAsPreview(productId: number, img: any) {
+  if (!auth.accessToken || !img?.id) return
+  try {
+    await $fetch<any>(`/api/admin/catalog/images/${img.id}`, {
+      baseURL: apiBaseUrl,
+      method: 'PATCH',
+      headers: authHeaders(),
+      body: { sortOrder: -1 },
+    })
+    await loadProducts()
+    await refreshCurrentProductImages(productId)
+    await persistImageOrder(productId)
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å —É—Å—Ç–∞–Ω–æ–≤–∏—Ç—å –ø—Ä–µ–≤—å—é'
+  }
+}
+
+function onDropUpload(productId: number, e: DragEvent) {
+  if (!productId) return
+  const files = e.dataTransfer?.files
+  if (files && files.length) uploadImages(productId, files)
+}
+
+async function uploadImages(productId: number, files: FileList | File[]) {
+  if (!auth.accessToken) return
+  fileUploading.value[productId] = true
+  error.value = null
+  try {
+    const list = Array.isArray(files) ? files : Array.from(files || [])
+    for (const file of list) {
+      const fd = new FormData()
+      fd.append('file', file)
+      await $fetch<any>(`/api/admin/catalog/products/${productId}/images`, {
+        baseURL: apiBaseUrl,
+        method: 'POST',
+        headers: authHeaders(),
+        body: fd,
+      })
+    }
+    await loadProducts()
+    await refreshCurrentProductImages(productId)
+  } catch (e: any) {
+    error.value = e?.data?.message || '–ù–µ —É–¥–∞–ª–æ—Å—å –∑–∞–≥—Ä—É–∑–∏—Ç—å –∏–∑–æ–±—Ä–∞–∂–µ–Ω–∏–µ'
+  } finally {
+    fileUploading.value[productId] = false
+  }
+}
+
+watch(showProductModal, (open) => {
+  if (!open) {
+    productModalTab.value = 'edit'
+    showPreviewModal.value = false
+    productHistory.value = []
+    historyError.value = null
+    historyLoading.value = false
+    bomItems.value = []
+    bomError.value = null
+    return
+  }
+  // opening modal
+  productModalTab.value = 'edit'
+  // preload blanks list for BOM selector
+  if (!blankProducts.value?.length) {
+    loadBlankProducts(blanksQ.value)
+  }
+  // load bom if editing existing product
+  loadBomForCurrentProduct()
+})
+
+watch(productModalTab, async (t) => {
+  if (t !== 'history') return
+  const pid = Number(productForm.value?.id)
+  if (!pid) {
+    productHistory.value = []
+    historyError.value = '–ò—Å—Ç–æ—Ä–∏—è –¥–æ—Å—Ç—É–ø–Ω–∞ –ø–æ—Å–ª–µ —Å–æ—Ö—Ä–∞–Ω–µ–Ω–∏—è —Ç–æ–≤–∞—Ä–∞'
+    return
+  }
+  await loadProductHistory(pid)
+})
+
+onMounted(async () => {
+  await reloadAll()
+  resetProductForm()
+})
+</script>
+
+<template>
+  <section class="space-y-6">
+    <!-- Header -->
+    <AdminPageHeader 
+      title="–ö–∞—Ç–∞–ª–æ–≥" 
+      description="–ö–∞—Ç–µ–≥–æ—Ä–∏–∏, —Ç–æ–≤–∞—Ä—ã, —Ü–µ–Ω—ã –∏ –∏–∑–æ–±—Ä–∞–∂–µ–Ω–∏—è (–ª–æ–∫–∞–ª—å–Ω–æ–µ —Ö—Ä–∞–Ω–∏–ª–∏—â–µ)" 
+      icon="üìö"
+    >
+      <template #actions>
+        <AdminButton @click="reloadAll">–û–±–Ω–æ–≤–∏—Ç—å</AdminButton>
+      </template>
+    </AdminPageHeader>
+
+    <div v-if="error" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
+      <span>‚ùå</span>
+      {{ error }}
+    </div>
+
+    <!-- Tab Pills -->
+    <div class="bg-slate-100 p-1 rounded-xl inline-flex gap-1">
+      <button
+        class="px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
+        :class="tab === 'products' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-900'"
+        @click="tab = 'products'"
+      >
+        üì¶ –¢–æ–≤–∞—Ä—ã
+      </button>
+      <button
+        class="px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
+        :class="tab === 'categories' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-900'"
+        @click="tab = 'categories'"
+      >
+        üóÇÔ∏è –ö–∞—Ç–µ–≥–æ—Ä–∏–∏
+      </button>
+      <button
+        class="px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
+        :class="tab === 'cities' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-900'"
+        @click="tab = 'cities'"
+      >
+        üèôÔ∏è –ì–æ—Ä–æ–¥–∞
+      </button>
+    </div>
+
+    <!-- Products -->
+    <div v-if="tab === 'products'" class="space-y-4">
+      <AdminCard>
+        <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+          <AdminInput v-model="q" class="flex-1" placeholder="–ø–æ–∏—Å–∫: –Ω–∞–∑–≤–∞–Ω–∏–µ / –∞—Ä—Ç–∏–∫—É–ª / slug" icon="search" @keydown.enter="loadProducts" />
+          <AdminSelect v-model="categoryId" :options="[{ value: '', label: '–í—Å–µ –∫–∞—Ç–µ–≥–æ—Ä–∏–∏' }, ...categoryOptions.map(c => ({ value: c.id, label: (c.level === 1 ? '‚Äî ' : '') + c.name }))]" @update:modelValue="loadProducts" />
+          <AdminSelect v-model="issueFilter" :options="[{ value: '', label: '–í—Å–µ —Ç–æ–≤–∞—Ä—ã' }, { value: 'no_price', label: '–ë–µ–∑ —Ü–µ–Ω—ã' }, { value: 'no_image', label: '–ë–µ–∑ —Ñ–æ—Ç–æ' }, { value: 'no_category', label: '–ë–µ–∑ –∫–∞—Ç–µ–≥–æ—Ä–∏–∏' }]" @update:modelValue="loadProducts" />
+          <AdminSelect v-model="cityFilter" :options="[{ value: '', label: '–í—Å–µ –≥–æ—Ä–æ–¥–∞' }, ...cities.map(c => ({ value: c.code, label: `${c.name || c.code} (${c.code})` }))]" @update:modelValue="loadProducts" />
+          <AdminSelect v-model="kindFilter" :options="[{ value: '', label: '–¢–∏–ø: –≤—Å–µ' }, { value: 'blank', label: '–ó–∞–≥–æ—Ç–æ–≤–∫–∞' }, { value: 'finished', label: '–ì–æ—Ç–æ–≤—ã–π' }]" @update:modelValue="loadProducts" />
+          <label class="flex items-center gap-2 text-sm text-slate-700 select-none whitespace-nowrap">
+            <input type="checkbox" v-model="showArchived" @change="loadProducts" class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" />
+            –ü–æ–∫–∞–∑—ã–≤–∞—Ç—å –∞—Ä—Ö–∏–≤
+          </label>
+          <AdminButton @click="loadProducts">–ù–∞–π—Ç–∏</AdminButton>
+          <AdminButton variant="primary" @click="openNewProductModal">–ù–æ–≤—ã–π —Ç–æ–≤–∞—Ä</AdminButton>
+        </div>
+      </AdminCard>
+
+      <div v-if="loading" class="flex items-center justify-center py-12">
+        <div class="flex items-center gap-3 text-slate-500">
+          <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          <span>–ó–∞–≥—Ä—É–∑–∫–∞‚Ä¶</span>
+        </div>
+      </div>
+
+      <AdminCard v-else :padding="false">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
+              <tr>
+                <th class="text-left font-semibold px-5 py-3.5">SKU/–∞—Ä—Ç–∏–∫—É–ª</th>
+                <th class="text-left font-semibold px-5 py-3.5">–§–æ—Ç–æ</th>
+                <th class="text-left font-semibold px-5 py-3.5">–ù–∞–∑–≤–∞–Ω–∏–µ</th>
+                <th class="text-left font-semibold px-5 py-3.5">–ö–∞—Ç–µ–≥–æ—Ä–∏—è</th>
+                <th class="text-right font-semibold px-5 py-3.5">–¶–µ–Ω–∞</th>
+                <th class="text-left font-semibold px-5 py-3.5">–í–∏–¥</th>
+                <th class="text-left font-semibold px-5 py-3.5">–î–æ—Å—Ç—É–ø–µ–Ω</th>
+                <th class="text-left font-semibold px-5 py-3.5">–ê–∫—Ç–∏–≤–µ–Ω</th>
+                <th class="text-right font-semibold px-5 py-3.5">–û—Å—Ç–∞—Ç–æ–∫</th>
+                <th class="text-right font-semibold px-5 py-3.5">–î–µ–π—Å—Ç–≤–∏—è</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="p in products" :key="p.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
+                <td class="px-5 py-4 font-mono text-xs text-slate-600">{{ p.article }}</td>
+                <td class="px-5 py-4">
+                  <div class="h-10 w-10 rounded-lg border border-slate-200 bg-slate-100 overflow-hidden">
+                    <img v-if="productThumb(p)" :src="productThumb(p)" alt="" class="h-full w-full object-cover" loading="lazy" />
+                  </div>
+                </td>
+                <td class="px-5 py-4">
+                  <div class="font-semibold text-slate-900">{{ p.name }}</div>
+                  <div class="text-[11px] text-slate-500">{{ p.slug }}</div>
+                  <div v-if="Array.isArray(p.issues) && p.issues.length" class="mt-1 flex flex-wrap gap-1">
+                    <span v-if="p.issues.includes('no_price')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] border border-red-200 bg-red-50 text-red-800">üî¥ –Ω–µ—Ç —Ü–µ–Ω—ã</span>
+                        <span v-if="p.issues.includes('no_image')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] border border-amber-200 bg-amber-50 text-amber-800">üü° –Ω–µ—Ç —Ñ–æ—Ç–æ</span>
+                        <span v-if="p.issues.includes('no_category')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] border border-sky-200 bg-sky-50 text-sky-800">üîµ –Ω–µ—Ç –∫–∞—Ç–µ–≥–æ—Ä–∏–∏</span>
+                      </div>
+                    </td>
+                    <!-- category (inline editable) -->
+                    <td class="px-4 py-3">
+                      <div
+                        class="inline-flex items-center gap-2 rounded-lg px-2 py-1"
+                        :class="changedCells[cellKey(p.id, 'categoryId')] ? 'bg-emerald-50' : ''"
+                      >
+                        <template v-if="editingCell?.id === p.id && editingCell.field === 'categoryId'">
+                          <select
+                            v-model="editingValue"
+                            class="px-2 py-1 rounded-lg border border-gray-200 bg-white text-xs"
+                            @change="onEditBlur"
+                            @blur="onEditBlur"
+                            @keydown="onEditKeydown"
+                          >
+                            <option value="">‚Äî</option>
+                            <option v-for="c in categoryOptions" :key="c.id" :value="c.id" :disabled="c.isRoot">
+                              {{ c.level === 1 ? '‚Äî ' : '' }}{{ c.name }}
+                            </option>
+                          </select>
+                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="saveEditClick">‚úî</button>
+                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="cancelEditClick">‚úñ</button>
+                        </template>
+                        <button
+                          v-else
+                          class="text-left hover:underline underline-offset-4 text-sm"
+                          title="–ù–∞–∂–º–∏, —á—Ç–æ–±—ã –∏–∑–º–µ–Ω–∏—Ç—å"
+                          @click="startEdit(p, 'categoryId')"
+                        >
+                          {{ p.category?.name || '‚Äî' }}
+                        </button>
+                      </div>
+                    </td>
+
+                    <!-- price (inline editable) -->
+                    <td class="px-4 py-3 text-right tabular-nums">
+                      <div
+                        class="inline-flex items-center justify-end gap-2 rounded-lg px-2 py-1"
+                        :class="changedCells[cellKey(p.id, 'price')] ? 'bg-emerald-50' : ''"
+                      >
+                        <template v-if="editingCell?.id === p.id && editingCell.field === 'price'">
+                          <input
+                            v-model="editingValue"
+                            class="w-24 px-2 py-1 rounded-lg border border-gray-200 text-xs text-right"
+                            inputmode="decimal"
+                            @blur="onEditBlur"
+                            @keydown="onEditKeydown"
+                          />
+                          <span class="text-xs text-gray-500">‚ÇΩ</span>
+                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="saveEditClick">‚úî</button>
+                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="cancelEditClick">‚úñ</button>
+                        </template>
+                        <button
+                          v-else
+                          class="hover:underline underline-offset-4"
+                          title="–ù–∞–∂–º–∏, —á—Ç–æ–±—ã –∏–∑–º–µ–Ω–∏—Ç—å"
+                          @click="startEdit(p, 'price')"
+                        >
+                          {{ p.price }} ‚ÇΩ
+                        </button>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <span class="inline-flex items-center px-2 py-1 rounded-lg text-xs border"
+                        :class="p.kind === 'blank' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'">
+                        {{ p.kind === 'blank' ? '–∑–∞–≥–æ—Ç–æ–≤–∫–∞' : '–≥–æ—Ç–æ–≤—ã–π —Ç–æ–≤–∞—Ä' }}
+                      </span>
+                    </td>
+
+                    <!-- availability (inline editable) -->
+                    <td class="px-4 py-3">
+                      <div
+                        class="inline-flex items-center gap-2 rounded-lg px-2 py-1"
+                        :class="changedCells[cellKey(p.id, 'isAvailable')] ? 'bg-emerald-50' : ''"
+                      >
+                        <template v-if="editingCell?.id === p.id && editingCell.field === 'isAvailable'">
+                          <select
+                            v-model="editingValue"
+                            class="px-2 py-1 rounded-lg border border-gray-200 bg-white text-xs"
+                            @change="onEditBlur"
+                            @blur="onEditBlur"
+                            @keydown="onEditKeydown"
+                          >
+                            <option :value="true">–≤ –Ω–∞–ª–∏—á–∏–∏</option>
+                            <option :value="false">–Ω–µ—Ç</option>
+                          </select>
+                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="saveEditClick">‚úî</button>
+                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="cancelEditClick">‚úñ</button>
+                        </template>
+                        <button
+                          v-else
+                          class="inline-flex items-center px-2 py-1 rounded-lg text-xs border hover:opacity-90"
+                          :class="p.isAvailable ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-gray-100 text-gray-600 border-gray-200'"
+                          title="–ù–∞–∂–º–∏, —á—Ç–æ–±—ã –∏–∑–º–µ–Ω–∏—Ç—å"
+                          @click="startEdit(p, 'isAvailable')"
+                        >
+                          {{ p.isAvailable ? '–≤ –Ω–∞–ª–∏—á–∏–∏' : '–Ω–µ—Ç' }}
+                        </button>
+                      </div>
+                    </td>
+
+                    <td class="px-4 py-3">
+                      <div
+                        class="inline-flex items-center gap-2 rounded-lg px-2 py-1"
+                        :class="changedCells[cellKey(p.id, 'isActive')] ? 'bg-emerald-50' : ''"
+                      >
+                        <template v-if="editingCell?.id === p.id && editingCell.field === 'isActive'">
+                          <select
+                            v-model="editingValue"
+                            class="px-2 py-1 rounded-lg border border-gray-200 bg-white text-xs"
+                            @change="onEditBlur"
+                            @blur="onEditBlur"
+                            @keydown="onEditKeydown"
+                          >
+                            <option :value="true">–∞–∫—Ç–∏–≤–µ–Ω</option>
+                            <option :value="false">—Å–∫—Ä—ã—Ç</option>
+                          </select>
+                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="saveEditClick">‚úî</button>
+                          <button class="px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-[11px]" @mousedown.prevent @click="cancelEditClick">‚úñ</button>
+                        </template>
+                        <button
+                          v-else
+                          class="inline-flex items-center px-2 py-1 rounded-lg text-xs border hover:opacity-90"
+                          :class="p.isActive !== false ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-100 text-gray-600 border-gray-200'"
+                          title="–ù–∞–∂–º–∏, —á—Ç–æ–±—ã –∏–∑–º–µ–Ω–∏—Ç—å"
+                          @click="startEdit(p, 'isActive')"
+                        >
+                          {{ p.isActive !== false ? '–∞–∫—Ç–∏–≤–µ–Ω' : '—Å–∫—Ä—ã—Ç' }}
+                        </button>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-right tabular-nums">
+                      <span v-if="p.kind === 'finished'">{{ p.stockQty ?? 0 }}</span>
+                      <span v-else class="text-gray-400">‚Äî</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="inline-flex items-center gap-2">
+                        <button class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="editProduct(p)">
+                          –†–µ–¥–∞–∫—Ç–∏—Ä–æ–≤–∞—Ç—å
+                        </button>
+                        <button class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="cloneProduct(p)">
+                          –ö–æ–ø–∏—Ä–æ–≤–∞—Ç—å
+                        </button>
+                        <button
+                          v-if="p.isActive !== false"
+                          class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
+                          @click="setProductActive(p, false)"
+                        >
+                          –í—ã–∫–ª—é—á–∏—Ç—å
+                        </button>
+                        <button
+                          v-else
+                          class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
+                          @click="setProductActive(p, true)"
+                        >
+                          –í–∫–ª—é—á–∏—Ç—å
+                        </button>
+
+<button
+  v-if="!p.archived"
+  class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
+  @click="archiveProduct(p.id)"
+>
+  –í –∞—Ä—Ö–∏–≤
+</button>
+<button
+  v-else
+  class="px-3 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
+  @click="unarchiveProduct(p.id)"
+>
+  –ò–∑ –∞—Ä—Ö–∏–≤–∞
+</button>
+
+                      </div>
+                    </td>
+                  </tr>
+                  <tr v-if="products.length === 0" class="border-t border-slate-100">
+                    <td colspan="10" class="px-5 py-12 text-center text-slate-500">
+                      <div class="text-4xl mb-2">üì¶</div>
+                      <div>–¢–æ–≤–∞—Ä—ã –Ω–µ –Ω–∞–π–¥–µ–Ω—ã</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </AdminCard>
+      </div>
+
+      <!-- Product modal (create/edit) -->
+      <!-- Clone modal -->
+      <div v-if="showCloneModal" class="fixed inset-0 z-[1100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/30" @click="showCloneModal = false"></div>
+        <div class="relative w-full max-w-2xl rounded-2xl border border-gray-200 bg-white shadow-xl overflow-hidden">
+          <div class="flex items-start justify-between gap-3 p-4 border-b border-gray-100">
+            <div>
+              <div class="text-sm font-semibold">–ö–ª–æ–Ω–∏—Ä–æ–≤–∞—Ç—å —Ç–æ–≤–∞—Ä</div>
+              <div class="text-xs text-gray-500">
+                –°–æ–∑–¥–∞—Å—Ç—Å—è –Ω–æ–≤—ã–π —Ç–æ–≤–∞—Ä-—á–µ—Ä–Ω–æ–≤–∏–∫ (—Å–∫—Ä—ã—Ç). Slug –∏ –∞—Ä—Ç–∏–∫—É–ª –≥–µ–Ω–µ—Ä–∏—Ä—É—é—Ç—Å—è –∑–∞–Ω–æ–≤–æ.
+              </div>
+              <div v-if="cloneSourceProduct" class="text-xs text-gray-600 mt-1">
+                –ò—Å—Ç–æ—á–Ω–∏–∫: <span class="font-medium">{{ cloneSourceProduct.name }}</span> ({{ cloneSourceProduct.article }})
+              </div>
+            </div>
+            <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="showCloneModal = false">–ó–∞–∫—Ä—ã—Ç—å</button>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <div class="rounded-2xl border border-gray-200 p-4">
+              <div class="text-sm font-semibold">–ö–∞–∫–∏–µ –ø–æ–ª—è –∫–æ–ø–∏—Ä–æ–≤–∞—Ç—å</div>
+              <div class="text-xs text-gray-500 mt-1">–í—ã–±–µ—Ä–∏—Ç–µ –ø–æ–ª—è –¥–ª—è –ø–µ—Ä–µ–Ω–æ—Å–∞ –≤ –∫–ª–æ–Ω.</div>
+
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                <label v-for="k in ['name','price','weight','city','categoryId','isAvailable','kind','description','specs']" :key="k" class="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200">
+                  <input type="checkbox" v-model="cloneFields[k]" />
+                  <span>{{ FIELD_LABELS[k] || k }}</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-gray-200 p-4">
+              <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" v-model="cloneIncludeImages" />
+                <span>–ö–æ–ø–∏—Ä–æ–≤–∞—Ç—å —Ñ–æ—Ç–æ (—Å–æ—Ö—Ä–∞–Ω–∏—Ç—å –ø–æ—Ä—è–¥–æ–∫)</span>
+              </label>
+              <div class="text-xs text-gray-500 mt-1">–§–æ—Ç–æ –∫–æ–ø–∏—Ä—É—é—Ç—Å—è –∫–∞–∫ –∑–∞–ø–∏—Å–∏ (URL —Ç–æ—Ç –∂–µ), —á—Ç–æ–±—ã –±—ã–ª–æ –±—ã—Å—Ç—Ä–æ.</div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2">
+              <button class="px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-100 text-sm" type="button" @click="showCloneModal = false">–û—Ç–º–µ–Ω–∞</button>
+              <button class="px-3 py-2 rounded-xl bg-black text-white hover:opacity-90 text-sm" type="button" @click="confirmClone">–ö–ª–æ–Ω–∏—Ä–æ–≤–∞—Ç—å</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-if="showProductModal" class="fixed inset-0 z-[1100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/30" @click="showProductModal = false"></div>
+        <div class="relative w-full max-w-5xl rounded-2xl border border-gray-200 bg-white shadow-xl overflow-hidden">
+          <div class="flex items-start justify-between gap-3 p-4 border-b border-gray-100">
+            <div>
+              <div class="text-sm font-semibold">{{ productForm.id ? '–†–µ–¥–∞–∫—Ç–∏—Ä–æ–≤–∞—Ç—å —Ç–æ–≤–∞—Ä' : '–ù–æ–≤—ã–π —Ç–æ–≤–∞—Ä' }}</div>
+              <div class="text-xs text-gray-500">–í—Å–µ –ø–æ–ª—è –∏ –∑–∞–≥—Ä—É–∑–∫–∞ –∫–∞—Ä—Ç–∏–Ω–æ–∫ ‚Äî –∑–¥–µ—Å—å –∂–µ. UI –∫–∞—Ç–∞–ª–æ–≥–∞ —Ç–µ–ø–µ—Ä—å –±–µ–∑ –±–æ–∫–æ–≤–æ–π —Ñ–æ—Ä–º—ã.</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs"
+                type="button"
+                @click="openProductPreview"
+              >
+                –ü—Ä–µ–¥–ø—Ä–æ—Å–º–æ—Ç—Ä
+              </button>
+              <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="resetProductForm">–°–±—Ä–æ—Å</button>
+              <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="showProductModal = false">–ó–∞–∫—Ä—ã—Ç—å</button>
+            </div>
+          </div>
+
+          <div class="px-4 pt-3 border-b border-gray-100">
+            <div class="inline-flex items-center rounded-xl border border-gray-200 bg-gray-50 p-1 text-xs">
+              <button
+                type="button"
+                class="px-3 py-1.5 rounded-lg"
+                :class="productModalTab === 'edit' ? 'bg-white border border-gray-200 shadow-sm' : 'hover:bg-gray-100'"
+                @click="productModalTab = 'edit'"
+              >
+                –î–∞–Ω–Ω—ã–µ
+              </button>
+              <button
+                type="button"
+                class="px-3 py-1.5 rounded-lg"
+                :class="productModalTab === 'history' ? 'bg-white border border-gray-200 shadow-sm' : 'hover:bg-gray-100'"
+                @click="productModalTab = 'history'"
+              >
+                –ò—Å—Ç–æ—Ä–∏—è
+              </button>
+            </div>
+          </div>
+
+          <div v-if="productModalTab === 'edit'" class="max-h-[75vh] overflow-y-auto p-4 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="grid grid-cols-2 gap-2">
+                <input v-model="productForm.slug" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="slug" />
+                <input v-model="productForm.article" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="–∞—Ä—Ç–∏–∫—É–ª" />
+              </div>
+              <input v-model="productForm.name" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="–Ω–∞–∑–≤–∞–Ω–∏–µ" />
+              <div class="grid grid-cols-2 gap-2">
+                <input v-model="productForm.price" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="—Ü–µ–Ω–∞ (–Ω–∞–ø—Ä–∏–º–µ—Ä 590.00)" />
+                <input v-model="productForm.weight" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="–≤–µ—Å (–∫–≥), –Ω–∞–ø—Ä–∏–º–µ—Ä 0.5" />
+              </div>
+              <select v-model="productForm.categoryId" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                <option value="">–±–µ–∑ –∫–∞—Ç–µ–≥–æ—Ä–∏–∏</option>
+                <option v-for="c in categoryOptions" :key="c.id" :value="c.id" :disabled="c.isRoot">
+                  {{ c.level === 1 ? '‚Äî ' : '' }}{{ c.name }}
+                </option>
+              </select>
+              <select v-model="productForm.city" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                <option value="">–≥–æ—Ä–æ–¥ (–Ω–µ —É–∫–∞–∑–∞–Ω)</option>
+                <option v-for="c in cities" :key="c.code" :value="c.code">{{ c.name || c.code }} ({{ c.code }})</option>
+              </select>
+              <select v-model="productForm.kind" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                <option value="finished">–≥–æ—Ç–æ–≤—ã–π —Ç–æ–≤–∞—Ä</option>
+                <option value="blank">–∑–∞–≥–æ—Ç–æ–≤–∫–∞</option>
+              </select>
+              <label class="flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-gray-200">
+                <input type="checkbox" v-model="productForm.isActive" />
+                <span>–ê–∫—Ç–∏–≤–µ–Ω</span>
+              </label>
+              <label class="flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-gray-200">
+                <input type="checkbox" v-model="productForm.isAvailable" />
+                <span>–î–æ—Å—Ç—É–ø–µ–Ω (–≤ –Ω–∞–ª–∏—á–∏–∏)</span>
+              </label>
+              <label class="flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-gray-200">
+                <input type="checkbox" v-model="createMoreInModal" :disabled="!!productForm.id" />
+                <span>–°–æ–∑–¥–∞—Ç—å –µ—â—ë (–ø–æ—Å–ª–µ —Å–æ—Ö—Ä–∞–Ω–µ–Ω–∏—è –æ—á–∏—Å—Ç–∏—Ç—å —Ñ–æ—Ä–º—É)</span>
+              </label>
+            </div>
+
+            <textarea v-model="productForm.description" class="px-3 py-2 rounded-xl border border-gray-200 text-sm min-h-[110px] w-full" placeholder="–æ–ø–∏—Å–∞–Ω–∏–µ" />
+
+            <!-- Production / BOM -->
+            <div class="rounded-2xl border border-gray-200 p-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-semibold">–ü—Ä–æ–∏–∑–≤–æ–¥—Å—Ç–≤–æ / –ó–∞–≥–æ—Ç–æ–≤–∫–∏</div>
+                  <div class="text-xs text-gray-500">–†–µ—Ü–µ–ø—Ç (BOM): –∫–∞–∫–∏–µ –∑–∞–≥–æ—Ç–æ–≤–∫–∏ –Ω—É–∂–Ω—ã –Ω–∞ 1 –µ–¥–∏–Ω–∏—Ü—É –≥–æ—Ç–æ–≤–æ–≥–æ —Ç–æ–≤–∞—Ä–∞.</div>
+                </div>
+                <div class="text-xs" :class="productForm.kind === 'finished' ? (bomItems.length ? 'text-emerald-700' : 'text-amber-700') : 'text-gray-500'">
+                  <template v-if="productForm.kind !== 'finished'">–¥–æ—Å—Ç—É–ø–Ω–æ —Ç–æ–ª—å–∫–æ –¥–ª—è –≥–æ—Ç–æ–≤–æ–≥–æ —Ç–æ–≤–∞—Ä–∞</template>
+                  <template v-else>—Ä–µ—Ü–µ–ø—Ç: {{ bomItems.length ? '–µ—Å—Ç—å' : '–Ω–µ—Ç' }}</template>
+                </div>
+              </div>
+
+              <div v-if="!productForm.id" class="mt-3 text-xs text-gray-500">–°–Ω–∞—á–∞–ª–∞ —Å–æ—Ö—Ä–∞–Ω–∏ —Ç–æ–≤–∞—Ä, –ø–æ—Ç–æ–º –º–æ–∂–Ω–æ –ø—Ä–∏–≤—è–∑–∞—Ç—å –∑–∞–≥–æ—Ç–æ–≤–∫–∏.</div>
+
+              <div v-else class="mt-3 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <input
+                    v-model="blanksQ"
+                    class="px-3 py-2 rounded-xl border border-gray-200 text-sm w-full sm:max-w-[320px]"
+                    placeholder="–ø–æ–∏—Å–∫ –∑–∞–≥–æ—Ç–æ–≤–æ–∫..."
+                    @input="() => loadBlankProducts(blanksQ)"
+                  />
+                  <div class="text-xs text-gray-500" v-if="blanksLoading">–∑–∞–≥—Ä—É–∂–∞—é...</div>
+                </div>
+
+                <div v-if="bomError" class="text-xs text-red-600">{{ bomError }}</div>
+                <div v-if="bomLoading" class="text-xs text-gray-500">–ó–∞–≥—Ä—É–∑–∫–∞ —Ä–µ—Ü–µ–ø—Ç–∞...</div>
+
+                <div v-if="productForm.kind !== 'finished'" class="text-xs text-gray-500">
+                  –≠—Ç–æ—Ç —Ç–æ–≤–∞—Ä –ø–æ–º–µ—á–µ–Ω –∫–∞–∫ ¬´–∑–∞–≥–æ—Ç–æ–≤–∫–∞¬ª. –†–µ—Ü–µ–ø—Ç –∑–∞–¥–∞—ë—Ç—Å—è —Ç–æ–ª—å–∫–æ –¥–ª—è ¬´–≥–æ—Ç–æ–≤–æ–≥–æ —Ç–æ–≤–∞—Ä–∞¬ª.
+                </div>
+
+                <div v-else class="space-y-2">
+                  <div v-if="!bomItems.length" class="text-xs text-gray-500">–ü–æ–∫–∞ –Ω–µ—Ç –ø–æ–∑–∏—Ü–∏–π. –î–æ–±–∞–≤—å –∑–∞–≥–æ—Ç–æ–≤–∫—É –Ω–∏–∂–µ.</div>
+
+                  <div v-for="(row, idx) in bomItems" :key="idx" class="grid grid-cols-1 md:grid-cols-[1fr_120px_auto] gap-2">
+                    <select v-model.number="row.componentProductId" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                      <option :value="0" disabled>–∑–∞–≥–æ—Ç–æ–≤–∫–∞...</option>
+                      <option v-for="bp in blankProducts" :key="bp.id" :value="bp.id">
+                        {{ bp.name }} ({{ bp.article }})
+                      </option>
+                    </select>
+                    <input v-model.number="row.qty" type="number" min="0.0001" step="0.1" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="qty" />
+                    <button type="button" class="px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-100 text-sm" @click="removeBomRow(idx)">–£–¥–∞–ª–∏—Ç—å</button>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <button type="button" class="px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-100 text-sm" @click="addBomRow">
+                      + –î–æ–±–∞–≤–∏—Ç—å –∑–∞–≥–æ—Ç–æ–≤–∫—É
+                    </button>
+                    <div class="text-xs text-gray-500">–°–æ—Ö—Ä–∞–Ω—è–µ—Ç—Å—è –≤–º–µ—Å—Ç–µ —Å —Ç–æ–≤–∞—Ä–æ–º</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Images -->
+            <div class="rounded-2xl border border-gray-200 p-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-semibold">–ò–∑–æ–±—Ä–∞–∂–µ–Ω–∏—è</div>
+                  <div class="text-xs text-gray-500">–ú–æ–∂–Ω–æ –¥–æ–±–∞–≤–∏—Ç—å –Ω–µ—Å–∫–æ–ª—å–∫–æ. –ü–µ—Ä–≤–∞—è ‚Äî –∏—Å–ø–æ–ª—å–∑—É–µ—Ç—Å—è –∫–∞–∫ –ø—Ä–µ–≤—å—é.</div>
+                </div>
+                <div class="text-xs text-gray-500" v-if="!productForm.id">–°–Ω–∞—á–∞–ª–∞ —Å–æ—Ö—Ä–∞–Ω–∏ —Ç–æ–≤–∞—Ä</div>
+              </div>
+              <div class="mt-3 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3">
+                <div
+                  class="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-600"
+                  :class="!productForm.id ? 'opacity-60' : 'hover:bg-gray-100'"
+                  @dragover.prevent
+                  @drop.prevent="(e:any) => productForm.id && onDropUpload(productForm.id, e)"
+                >
+                  <div class="font-medium text-gray-700">Drag & Drop –∫–∞—Ä—Ç–∏–Ω–∫–∏ —Å—é–¥–∞</div>
+                  <div class="text-xs text-gray-500 mt-1">–∏–ª–∏ –≤—ã–±–µ—Ä–∏ —Ñ–∞–π–ª—ã –∫–Ω–æ–ø–∫–æ–π —Å–ø—Ä–∞–≤–∞. –ü–µ—Ä–≤–∞—è –∫–∞—Ä—Ç–∏–Ω–∫–∞ ‚Äî –ø—Ä–µ–≤—å—é.</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    class="text-xs"
+                    :disabled="!productForm.id"
+                    @change="(e:any) => productForm.id && uploadImages(productForm.id, e.target.files)"
+                  />
+                </div>
+              </div>
+
+              <div v-if="orderedProductImages.length" class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+                <div
+                  v-for="(img, idx) in orderedProductImages"
+                  :key="img.id || img.url"
+                  class="rounded-2xl border border-gray-200 bg-white overflow-hidden"
+                  draggable="true"
+                  @dragstart="onImageDragStart(idx)"
+                  @dragover.prevent
+                  @drop.prevent="() => productForm.id && onImageDrop(productForm.id, idx)"
+                >
+                  <div class="aspect-square bg-gray-50">
+                    <img :src="imageUrl(img.url)" class="h-full w-full object-cover" loading="lazy" />
+                  </div>
+                  <div class="p-2 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] text-gray-500">#{{ idx + 1 }}</span>
+                      <span v-if="idx === 0" class="text-[11px] px-2 py-0.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700">–ø—Ä–µ–≤—å—é</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button
+                        class="px-2 py-1 rounded-xl border border-emerald-200 text-emerald-700 hover:bg-emerald-50 text-[11px]"
+                        type="button"
+                        @click="productForm.id && setImageAsPreview(productForm.id, img)"
+                        :disabled="!productForm.id || idx === 0"
+                      >
+                        –ü—Ä–µ–≤—å—é
+                      </button>
+                      <button
+                        class="px-2 py-1 rounded-xl border border-gray-200 hover:bg-gray-100 text-[11px]"
+                        type="button"
+                        @click="() => { const el = document.getElementById('replace-img-' + img.id) as HTMLInputElement | null; el?.click() }"
+                        :disabled="!productForm.id"
+                      >
+                        –ó–∞–º–µ–Ω–∏—Ç—å
+                      </button>
+                      <button
+                        class="px-2 py-1 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-[11px]"
+                        type="button"
+                        @click="productForm.id && deleteImage(productForm.id, img)"
+                        :disabled="!productForm.id"
+                      >
+                        –£–¥–∞–ª–∏—Ç—å
+                      </button>
+                    </div>
+                    <input
+                      :id="'replace-img-' + img.id"
+                      type="file"
+                      accept="image/*"
+                      class="hidden"
+                      @change="(e:any) => { if (productForm.id) replaceImage(productForm.id, img, e.target.files?.[0]); e.target.value = '' }"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Specs -->
+            <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 space-y-3">
+              <div class="text-sm font-semibold">–•–∞—Ä–∞–∫—Ç–µ—Ä–∏—Å—Ç–∏–∫–∏ —Ç–æ–≤–∞—Ä–∞</div>
+              <div class="text-xs text-gray-500">–ü—É—Å—Ç—ã–µ –ø–æ–ª—è –Ω–∞ —Å—Ç—Ä–∞–Ω–∏—Ü–µ —Ç–æ–≤–∞—Ä–∞ –Ω–µ –ø–æ–∫–∞–∑—ã–≤–∞—é—Ç—Å—è.</div>
+
+              <div v-for="group in Array.from(new Set(SPEC_FIELDS.map((x) => x.group)))" :key="group" class="rounded-xl bg-white border border-gray-200 p-3">
+                <div class="text-sm font-medium mb-2">{{ group }}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <template v-for="f in SPEC_FIELDS.filter((x) => x.group === group)" :key="f.key">
+                    <div class="space-y-1">
+                      <div class="text-[11px] text-gray-600">{{ f.label }}</div>
+                      <select v-if="f.type === 'select'" v-model="specForm[f.key]" class="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+                        <option value="">‚Äî</option>
+                        <option v-for="opt in (f.options || [])" :key="opt" :value="opt">{{ opt }}</option>
+                      </select>
+                      <input v-else v-model="specForm[f.key]" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" :placeholder="f.placeholder || ''" />
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div v-else class="max-h-[75vh] overflow-y-auto p-4">
+            <div v-if="historyError" class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+              {{ historyError }}
+            </div>
+            <div v-else-if="historyLoading" class="text-sm text-gray-500">–ó–∞–≥—Ä—É–∑–∫–∞ –∏—Å—Ç–æ—Ä–∏–∏‚Ä¶</div>
+            <div v-else>
+              <div v-if="!productHistory.length" class="text-sm text-gray-500">–ü–æ–∫–∞ –Ω–µ—Ç –∏–∑–º–µ–Ω–µ–Ω–∏–π.</div>
+              <div v-else class="space-y-2">
+                <div
+                  v-for="ev in productHistory"
+                  :key="ev.id"
+                  class="rounded-2xl border border-gray-200 bg-white p-3"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-xs text-gray-500">
+                      {{ new Date(ev.createdAt).toLocaleString() }}
+                      <span v-if="ev.user" class="text-gray-600">¬∑ {{ ev.user.name }}</span>
+                    </div>
+                    <div class="text-[11px] px-2 py-0.5 rounded-full border border-gray-200 bg-gray-50 text-gray-600">
+                      {{ ev.action }}
+                    </div>
+                  </div>
+                  <div class="mt-2 text-sm" v-if="ev?.meta?.field">
+                    <div class="font-medium text-gray-800">{{ FIELD_LABELS[ev.meta.field] || ev.meta.field }}</div>
+                    <div class="mt-1 text-xs text-gray-600 break-all">
+                      <span class="text-gray-500">{{ formatHistoryValue(ev.meta.from) }}</span>
+                      <span class="mx-1">‚Üí</span>
+                      <span class="text-gray-900">{{ formatHistoryValue(ev.meta.to) }}</span>
+                    </div>
+                  </div>
+                  <div class="mt-2 text-sm" v-else>
+                    <div class="text-xs text-gray-600 break-all">{{ JSON.stringify(ev.meta || {}) }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="productModalTab === 'edit'" class="p-4 border-t border-gray-100">
+            <button class="w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-sm hover:opacity-90" @click="saveProduct">
+              –°–æ—Ö—Ä–∞–Ω–∏—Ç—å
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview modal (inside admin, no navigation) -->
+      <div v-if="showPreviewModal" class="fixed inset-0 z-[1200] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40" @click="showPreviewModal = false"></div>
+        <div class="relative w-full max-w-5xl rounded-2xl border border-gray-200 bg-white shadow-xl overflow-hidden">
+          <div class="flex items-start justify-between gap-3 p-4 border-b border-gray-100">
+            <div>
+              <div class="text-sm font-semibold flex items-center gap-2">
+                –ü—Ä–µ–¥–ø—Ä–æ—Å–º–æ—Ç—Ä
+                <span class="text-[11px] px-2 py-0.5 rounded-full border border-gray-200 bg-gray-50 text-gray-600">—á–µ—Ä–Ω–æ–≤–∏–∫</span>
+              </div>
+              <div class="text-xs text-gray-500">–†–µ–Ω–¥–µ—Ä –∏–∑ —Ç–µ–∫—É—â–∏—Ö –¥–∞–Ω–Ω—ã—Ö —Ñ–æ—Ä–º—ã (–¥–∞–∂–µ –Ω–µ—Å–æ—Ö—Ä–∞–Ω—ë–Ω–Ω—ã—Ö).</div>
+            </div>
+            <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" type="button" @click="showPreviewModal = false">–ó–∞–∫—Ä—ã—Ç—å</button>
+          </div>
+
+          <div class="max-h-[75vh] overflow-y-auto p-4" v-if="previewDraft">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div>
+                <ProductGallery :images="previewDraft.images || []" :alt="previewDraft.name" />
+              </div>
+              <div class="space-y-4">
+                <h2 class="text-2xl font-semibold">{{ previewDraft.name }}</h2>
+                <div class="text-sm text-gray-500">–ê—Ä—Ç–∏–∫—É–ª: {{ previewDraft.article || '‚Äî' }}</div>
+                <div class="flex items-center gap-3">
+                  <ProductAvailabilityBadge :isAvailable="!!previewDraft.isAvailable" />
+                  <span v-if="!previewDraft.isActive" class="text-[11px] px-2 py-0.5 rounded-full border border-amber-200 bg-amber-50 text-amber-800">–Ω–µ –æ–ø—É–±–ª–∏–∫–æ–≤–∞–Ω</span>
+                </div>
+
+                <ProductPriceBlock
+                  :retailPrice="previewDraft.retailPrice ?? previewDraft.price ?? 0"
+                  :wholesalePrice="previewDraft.wholesalePrice ?? null"
+                />
+
+                <div v-if="previewDraft.description" class="prose prose-sm max-w-none">
+                  <p class="whitespace-pre-wrap">{{ previewDraft.description }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div v-else class="p-4 text-sm text-gray-500">–ù–µ —É–¥–∞–ª–æ—Å—å —Å–æ–±—Ä–∞—Ç—å –¥–∞–Ω–Ω—ã–µ –ø—Ä–µ–¥–ø—Ä–æ—Å–º–æ—Ç—Ä–∞.</div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div v-if="tab === 'categories'" class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-4">
+        <div class="rounded-2xl border border-gray-200 bg-white p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold">{{ catForm.id ? '–†–µ–¥–∞–∫—Ç–∏—Ä–æ–≤–∞—Ç—å –∫–∞—Ç–µ–≥–æ—Ä–∏—é' : '–ù–æ–≤–∞—è –∫–∞—Ç–µ–≥–æ—Ä–∏—è' }}</div>
+              <div class="text-xs text-gray-500">–£–¥–∞–ª–µ–Ω–∏–µ –±–ª–æ–∫–∏—Ä—É–µ—Ç—Å—è, –µ—Å–ª–∏ –≤–Ω—É—Ç—Ä–∏ –µ—Å—Ç—å —Ç–æ–≤–∞—Ä—ã.</div>
+            </div>
+            <button class="px-2.5 py-1.5 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="resetCatForm">
+              –°–±—Ä–æ—Å
+            </button>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            <input v-model="catForm.slug" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="slug" />
+            <input v-model="catForm.name" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="–Ω–∞–∑–≤–∞–Ω–∏–µ" />
+
+            <div class="rounded-xl border border-gray-200 p-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-semibold text-gray-700">–ö–∞—Ä—Ç–∏–Ω–∫–∞ –∫–∞—Ç–µ–≥–æ—Ä–∏–∏</div>
+                  <div class="text-[11px] text-gray-500">–ó–∞–≥—Ä—É–∂–∞–µ—Ç—Å—è –ª–æ–∫–∞–ª—å–Ω–æ –≤ backend/uploads/static/categories</div>
+                </div>
+                <input type="file" accept="image/*" class="text-xs" @change="uploadCategoryImage" />
+              </div>
+              <div class="mt-2 flex items-center gap-3">
+                <div class="h-12 w-20 rounded-xl border border-gray-200 bg-gray-50 overflow-hidden">
+                  <img v-if="catForm.imageUrl" :src="imageUrl(catForm.imageUrl)" class="h-full w-full object-cover" />
+                </div>
+                <input v-model="catForm.imageUrl" class="flex-1 px-3 py-2 rounded-xl border border-gray-200 text-xs" placeholder="/uploads/static/categories/..." />
+              </div>
+            </div>
+            <select v-model="catForm.parentId" class="px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm">
+              <option :value="null">–†–æ–¥–∏—Ç–µ–ª—å—Å–∫–∞—è –∫–∞—Ç–µ–≥–æ—Ä–∏—è: –Ω–µ—Ç (–∫–æ—Ä–Ω–µ–≤–∞—è)</option>
+              <option v-for="r in roots" :key="r.id" :value="r.id">–†–æ–¥–∏—Ç–µ–ª—å: {{ r.name }}</option>
+            </select>
+
+            <div class="grid grid-cols-2 gap-2">
+              <input v-model.number="catForm.sortOrder" type="number" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="–ø–æ—Ä—è–¥–æ–∫" />
+              <label class="flex items-center gap-2 text-sm px-3 py-2 rounded-xl border border-gray-200">
+                <input type="checkbox" v-model="catForm.isActive" />
+                <span>–ê–∫—Ç–∏–≤–Ω–∞</span>
+              </label>
+            </div>
+            <textarea v-model="catForm.description" class="px-3 py-2 rounded-xl border border-gray-200 text-sm min-h-[90px]" placeholder="–æ–ø–∏—Å–∞–Ω–∏–µ" />
+            <button class="w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-sm hover:opacity-90" @click="saveCategory">
+              –°–æ—Ö—Ä–∞–Ω–∏—Ç—å
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 text-xs text-gray-600">
+                <tr>
+                  <th class="text-left px-4 py-3">–ö–∞—Ç–µ–≥–æ—Ä–∏—è</th>
+                  <th class="text-left px-4 py-3">Slug</th>
+                  <th class="text-right px-4 py-3">–î–µ–π—Å—Ç–≤–∏—è</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="opt in categoryOptions" :key="opt.id" class="border-t border-gray-100">
+                  <td class="px-4 py-3">
+                    <div class="font-medium" :class="opt.level === 1 ? 'pl-4 text-gray-900' : ''">
+                      {{ opt.level === 1 ? '‚Ü≥' : '' }} {{ categoryById[opt.id]?.name }}
+                    </div>
+                    <div class="text-xs text-gray-500" v-if="categoryById[opt.id]?.parent">
+                      –ü–æ–¥–∫–∞—Ç–µ–≥–æ—Ä–∏—è: {{ categoryById[opt.id]?.parent?.name }}
+                    </div>
+                    <div class="text-xs text-gray-500" v-if="categoryById[opt.id]?.description">{{ categoryById[opt.id]?.description }}</div>
+                    <div class="text-[11px] text-gray-400" v-if="categoryById[opt.id]?.isActive === false">–Ω–µ–∞–∫—Ç–∏–≤–Ω–∞</div>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-xs text-gray-600">{{ categoryById[opt.id]?.slug }}</td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="inline-flex gap-2">
+                      <button class="px-3 py-2 rounded-xl border border-gray-200 hover:bg-gray-100 text-xs" @click="editCategory(categoryById[opt.id])">
+                        –†–µ–¥–∞–∫—Ç–∏—Ä–æ–≤–∞—Ç—å
+                      </button>
+                      <button class="px-3 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs" @click="deleteCategory(opt.id)">
+                        –£–¥–∞–ª–∏—Ç—å
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr v-if="categories.length === 0" class="border-t border-gray-100">
+                  <td colspan="3" class="px-4 py-8 text-center text-gray-500">–ö–∞—Ç–µ–≥–æ—Ä–∏–π –Ω–µ—Ç</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cities -->
+      <div v-if="tab === 'cities'" class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-4">
+        <div class="rounded-2xl border border-gray-200 bg-white p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold">–ì–æ—Ä–æ–¥–∞</div>
+              <div class="text-xs text-gray-500">–≠—Ç–∏ –≥–æ—Ä–æ–¥–∞ –∏—Å–ø–æ–ª—å–∑—É—é—Ç—Å—è –≤ –≤—ã–±–æ—Ä–µ –≥–æ—Ä–æ–¥–∞ –∏ –≤ –ø–æ–ª–µ ¬´–≥–æ—Ä–æ–¥¬ª —É —Ç–æ–≤–∞—Ä–∞.</div>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-2">
+            <div class="grid grid-cols-3 gap-2">
+              <input v-model="cityForm.code" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="BIR" />
+              <input v-model="cityForm.regionCode" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="79" />
+              <input v-model="cityForm.name" class="px-3 py-2 rounded-xl border border-gray-200 text-sm" placeholder="–ë–∏—Ä–æ–±–∏–¥–∂–∞–Ω" />
+            </div>
+            <button class="w-full px-3 py-2 rounded-xl bg-sky-600 text-white text-sm hover:opacity-90" @click="saveCity">
+              –î–æ–±–∞–≤–∏—Ç—å / –æ–±–Ω–æ–≤–∏—Ç—å
+            </button>
+            <div class="text-[11px] text-gray-500">–í–∏—Ç—Ä–∏–Ω–µ –Ω—É–∂–µ–Ω –º–∏–Ω–∏–º—É–º –æ–¥–∏–Ω –≥–æ—Ä–æ–¥ (–µ—Å–ª–∏ —É–¥–∞–ª–∏—Ç—å –≤—Å–µ ‚Äî –±—É–¥–µ—Ç —Å–æ–∑–¥–∞–Ω –¥–µ—Ñ–æ–ª—Ç–Ω—ã–π).</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-gray-50 text-xs text-gray-600">
+                <tr>
+                  <th class="text-left px-4 py-3">–ö–æ–¥</th>
+                  <th class="text-left px-4 py-3">–†–µ–≥–∏–æ–Ω</th>
+                  <th class="text-left px-4 py-3">–ù–∞–∑–≤–∞–Ω–∏–µ</th>
+                  <th class="text-right px-4 py-3">–î–µ–π—Å—Ç–≤–∏—è</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="c in cities" :key="c.code" class="border-t border-gray-100">
+                  <td class="px-4 py-3 font-mono text-xs text-gray-600">{{ c.code }}</td>
+                  <td class="px-4 py-3 font-mono text-xs text-gray-600">{{ c.regionCode || '' }}</td>
+                  <td class="px-4 py-3">
+                    <div class="font-medium">{{ c.name || c.code }}</div>
+                  </td>
+                  <td class="px-4 py-3 text-right">
+                    <button class="px-3 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs" @click="deleteCity(c.code)">
+                      –£–¥–∞–ª–∏—Ç—å
+                    </button>
+                  </td>
+                </tr>
+
+                <tr v-if="cities.length === 0" class="border-t border-gray-100">
+                  <td colspan="4" class="px-4 py-8 text-center text-gray-500">–ì–æ—Ä–æ–¥–æ–≤ –Ω–µ—Ç</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section></template>

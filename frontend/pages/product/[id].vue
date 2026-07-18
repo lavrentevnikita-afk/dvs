@@ -430,7 +430,468 @@ const groupedSpecs = computed(() => {
   const s = specsData.value
   for (const g of SPEC_GROUPS) {
     const rows = g.keys
-     ×]õ¶‰žËkºwµçAì(€¥˜€ …ÁÉ½‘ÕÐ¹Ù…±Õ”¤É•ÑÕÉ¸(€…ÉÑMÑ½É”¹É•µ½Ù•%Ñ•´¡ÁÉ½‘ÕÐ¹Ù…±Õ”¹¥¤(€ÁÕÍ¡Q½…ÍÐ¡ì(€€€ÑåÁ”è€¥¹™¼œ°(€€€Ñ¥Ñ±”è€ŸBBÓBÃBïB×B÷BøƒBãBÜƒBëBûFBßBãB÷F,œ°(€€€µ•ÍÍ…”èÁÉ½‘ÕÐ¹Ù…±Õ”¹¹…µ”°(€ô¤)ô()™Õ¹Ñ¥½¸ÍÑ…É¥±°¡¥‘àè¹Õµ‰•È¤ì(€€¼¼¥‘àè€Ä¸¸Ô(€½¹ÍÐÈ€ô5…Ñ ¹µ…à À°5…Ñ ¹µ¥¸ Ô°9Õµ‰•È¡‘¥ÍÁ±…å•‘I…Ñ¥¹œ¹Ù…±Õ”¤ñð€À¤¤(€½¹ÍÐ™Õ±°€ôÈ€´€¡¥‘à€´€Ä¤(€É•ÑÕÉ¸5…Ñ ¹µ…à À°5…Ñ ¹µ¥¸ Ä°™Õ±°¤¤)ô(ð½ÍÉ¥ÁÐø((ñÑ•µÁ±…Ñ”ø(€€ñÍ•Ñ¥½¸Øµ¥˜ô‰Á•¹‘¥¹œˆ±…ÍÌô‰Ñ•áÐµÍ´Ñ•áÐµÉ…ä´ÔÀÀˆø(€€€ƒB_BÃBÏFFBßBëBÀƒFBûBËBÃFBÀ¸¸¸(€€ð½Í•Ñ¥½¸ø((€€ñÍ•Ñ¥½¸Øµ•±Í”µ¥˜ô‰•ÉÉ½Èñð€…ÁÉ½‘ÕÐˆ±…ÍÌô‰Ñ•áÐµÍ´Ñ•áÐµÉ…ä´ÔÀÀˆø(€€€ƒB‹BûBËBÃF ƒB÷BÔƒB÷BÃBçBÓB×Bô(€€ð½Í•Ñ¥½¸ø((€€ñÍ•Ñ¥½¸Øµ•±Í”±…ÍÌô‰ÍÁ…”µä´Ðˆø(€€€€ð„´´ƒB—BïB×BÇB÷F/BÔƒBëFBûF#BëBàèƒBëBÃBèƒB÷BÀƒBÓFFBÏBãFƒFFFBÃB÷BãFBÃFƒBëBÃFBÃBïBûBÏBÀ€´´ø(€€€€ñ¹…Ø±…ÍÌô‰Ñ•áÐµáÌÑ•áÐµÉ…ä´ÔÀÀˆø(€€€€€€ñ9ÕáÑ1¥¹¬Ñ¼ôˆ½…Ñ…±½œˆ±…ÍÌô‰¡½Ù•ÈéÑ•áÐµÍ±…Ñ”´äÀÀˆûBkBÃFBÃBïBûBÌð½9ÕáÑ1¥¹¬ø(€€€€€€ñÑ•µÁ±…Ñ”Øµ™½Èô‰‰Œ¥¸‰É•…‘ÉÕµ‰Ìˆ€é­•äô‰‰Œ¹Í±Õœˆø(€€€€€€€€ñÍÁ…¸±…ÍÌô‰µà´Äˆø¼ð½ÍÁ…¸ø(€€€€€€€€ñ9ÕáÑ1¥¹¬€éÑ¼ô‰€½…Ñ…±½œ¼‘í‰Œ¹Í±Õõ€ˆ±…ÍÌô‰¡½Ù•ÈéÑ•áÐµÍ±…Ñ”´äÀÀˆø(€€€€€€€€€íì‰Œ¹¹…µ”õô(€€€€€€€€ð½9ÕáÑ1¥¹¬ø(€€€€€€ð½Ñ•µÁ±…Ñ”ø(€€€€€€ñÍÁ…¸Øµ¥˜ô‰ÁÉ½‘ÕÐü¹¹…µ”ˆ±…ÍÌô‰µà´Äˆø¼ð½ÍÁ…¸ø(€€€€€€ñÍÁ…¸Øµ¥˜ô‰ÁÉ½‘ÕÐü¹¹…µ”ˆ±…ÍÌô‰Ñ•áÐµÉ…ä´äÀÀ™½¹Ðµµ•‘¥Õ´ˆø(€€€€€€€íìÁÉ½‘ÕÐ¹¹…µ”õô(€€€€€€ð½ÍÁ…¸ø(€€€€ð½¹…Øø((€€€€ñ‘¥Ø±…ÍÌô‰É¥…À´Ø±œéÉ¥µ½±Ìµmµ¥¹µ…à À°Ä¸ÄÕ™È¥}µ¥¹µ…à À°Å™È¥|ÌÐÁÁát¥Ñ•µÌµÍÑ…ÉÐˆø(€€€€€€ð„´´ƒBOBÃBïB×FB×F<ƒBãBßBûBÇFBÃBÛB×B÷BãBä€´´ø(€€€€€€ñAÉ½‘ÕÑ…±±•Éä€é¥µ…•Ìô‰¥µ…•Ìˆ€é…±Ðô‰ÁÉ½‘ÕÐ¹¹…µ”ˆ€¼ø((€€€€€€ð„´´ƒB{FB÷BûBËB÷BÃF<ƒBãB÷FBûFBóBÃFBãF<€´´ø(€€€€€€ñ‘¥Ø±…ÍÌô‰ÍÁ…”µä´Ðˆø(€€€€€€€€ñ¡•…‘•È±…ÍÌô‰ÍÁ…”µä´Èˆø(€€€€€€€€€€ñ Ä±…ÍÌô‰Ñ•áÐµá°™½¹ÐµÍ•µ¥‰½±±•…‘¥¹œµÍ¹Õœˆø(€€€€€€€€€€€íìÁÉ½‘ÕÐ¹¹…µ”õô(€€€€€€€€€€ð½ Äø((€€€€€€€€€€ð„´´I…Ñ¥¹œ€¼É•Ù¥•ÝÌ±¥­”µ…É­•ÑÁ±…”€´´ø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à™±•àµÝÉ…À¥Ñ•µÌµ•¹Ñ•È…À´ÌÑ•áÐµÍ´ˆø(€€€€€€€€€€€€ñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•È…À´Èˆ±¥¬ô‰ÍÉ½±±Q½I•Ù¥•ÝÌˆø(€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•È…À´À¸Ôˆø(€€€€€€€€€€€€€€€€ñÍÁ…¸Øµ™½Èô‰¤¥¸€Ôˆ€é­•äô‰¤ˆ±…ÍÌô‰É•±…Ñ¥Ù”¥¹±¥¹”µ™±•àˆø(€€€€€€€€€€€€€€€€€€ñÍÙœÝ¥‘Ñ ôˆÄØˆ¡•¥¡ÐôˆÄØˆÙ¥•Ý	½àôˆÀ€À€ÈÀ€ÈÀˆ±…ÍÌô‰‰±½¬ˆø(€€€€€€€€€€€€€€€€€€€€ñ‘•™Ìø(€€€€€€€€€€€€€€€€€€€€€€ñ±¥¹•…ÉÉ…‘¥•¹Ð€é¥ô‰|‘íÁÉ½‘ÕÐ¹¥‘õ|‘í¥õ€ˆàÄôˆÀˆäÄôˆÀˆàÈôˆÄˆäÈôˆÀˆø(€€€€€€€€€€€€€€€€€€€€€€€€ñÍÑ½À½™™Í•ÐôˆÀ”ˆÍÑ½Àµ½±½Èôˆ™…ŒÄÔˆ€¼ø(€€€€€€€€€€€€€€€€€€€€€€€€ñÍÑ½À€é½™™Í•Ðô‰€‘íÍÑ…É¥±°¡¤¤€¨€ÄÀÁô•€ˆÍÑ½Àµ½±½Èôˆ™…ŒÄÔˆ€¼ø(€€€€€€€€€€€€€€€€€€€€€€€€ñÍÑ½À€é½™™Í•Ðô‰€‘íÍÑ…É¥±°¡¤¤€¨€ÄÀÁô•€ˆÍÑ½Àµ½±½Èôˆ”Õ”Ý•ˆˆ€¼ø(€€€€€€€€€€€€€€€€€€€€€€€€ñÍÑ½À½™™Í•ÐôˆÄÀÀ”ˆÍÑ½Àµ½±½Èôˆ”Õ”Ý•ˆˆ€¼ø(€€€€€€€€€€€€€€€€€€€€€€ð½±¥¹•…ÉÉ…‘¥•¹Ðø(€€€€€€€€€€€€€€€€€€€€ð½‘•™Ìø(€€€€€€€€€€€€€€€€€€€€ñÁ…Ñ (€€€€€€€€€€€€€€€€€€€€€€é™¥±°ô‰ÕÉ° |‘íÁÉ½‘ÕÐ¹¥‘õ|‘í¥ô¥€ˆ(€€€€€€€€€€€€€€€€€€€€€ô‰4ÄÀ€Ä¸Õ°È¸ÐÜ€Ô¸ÀÄ€Ô¸ÔÌ¸à´Ð€Ì¸ä¸äÐ€Ô¸Õ0ÄÀ€ÄÐ¸å°´Ð¸äÐ€È¸Ø¸äÐ´Ô¸Ô´Ð´Ì¸ä€Ô¸ÔÌ´¸á0ÄÀ€Ä¸Õèˆ(€€€€€€€€€€€€€€€€€€€€¼ø(€€€€€€€€€€€€€€€€€€ð½ÍÙœø(€€€€€€€€€€€€€€€€ð½ÍÁ…¸ø(€€€€€€€€€€€€€€ð½ÍÁ…¸ø(€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰™½¹ÐµÍ•µ¥‰½±Ñ•áÐµÉ…ä´äÀÀˆùíì‘¥ÍÁ±…å•‘I…Ñ¥¹œñð€Àõôð½ÍÁ…¸ø(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø((€€€€€€€€€€€€ñ‰ÕÑÑ½¸ÑåÁ”ô‰‰ÕÑÑ½¸ˆ±…ÍÌô‰Ñ•áÐµáÌÑ•áÐµÉ…ä´ÔÀÀ¡½Ù•ÈéÑ•áÐµÍ±…Ñ”´äÀÀˆ±¥¬ô‰ÍÉ½±±Q½I•Ù¥•ÝÌˆø(€€€€€€€€€€€€€íì‘¥ÍÁ±…å•‘I•Ù¥•Ý½Õ¹ÐõôƒBûFBßF/BËBûBÈ(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰Ñ•áÐµáÌÑ•áÐµÉ…ä´ÔÀÀˆùíìÅÕ•ÍÑ¥½¹Í½Õ¹ÐõôƒBËBûBÿFBûFBÀð½ÍÁ…¸ø(€€€€€€€€€€ð½‘¥Øø((€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à™±•àµÝÉ…À¥Ñ•µÌµ•¹Ñ•È…À´ÈÑ•áÐµáÌÑ•áÐµÉ…ä´ÔÀÀˆø(€€€€€€€€€€€€ñÍÁ…¸ûBCFFèíìÁÉ½‘ÕÐ¹…ÉÑ¥±”õôð½ÍÁ…¸ø(€€€€€€€€€€€€ñÍÁ…¸Øµ¥˜ô‰ÁÉ½‘ÕÐ¹…Ñ•½Éäˆû
-ÜíìÁÉ½‘ÕÐ¹…Ñ•½Éä¹¹…µ”õôð½ÍÁ…¸ø(€€€€€€€€€€€€ñÍÁ…¸Øµ¥˜ô‰ÍÁ•Í…Ñ…lŸB›BËB×Ftˆû
-ÜíìÍÁ•Í…Ñ…lŸB›BËB×Ftõôð½ÍÁ…¸ø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€ð½¡•…‘•Èø((€€€€€€€€ð„´´EÕ¥¬ÍÁ•Ì€£BëBÃBèƒB÷BÀƒBóBÃFBëB×FBÿBïB×BçFBÔ¤€´´ø(€€€€€€€€ñ‘¥ØØµ¥˜ô‰ÅÕ¥­MÁ•Ì¹±•¹Ñ ˆ±…ÍÌô‰É½Õ¹‘•´Éá°‰½É‘•È‰½É‘•ÈµÉ…ä´ÈÀÀ‰œµÝ¡¥Ñ”ˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Áà´ÐÁä´Ì‰½É‘•Èµˆ‰½É‘•ÈµÉ…ä´ÄÀÀ™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ‰•ÑÝ••¸ˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±ˆûB—BÃFBÃBëFB×FBãFFBãBëBàð½‘¥Øø(€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€Øµ¥˜ô‰É½ÕÁ•‘MÁ•Ì¹±•¹Ñ ˆ(€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€±…ÍÌô‰Ñ•áÐµáÌÑ•áÐµÍ­ä´ÜÀÀ¡½Ù•ÈéÕ¹‘•É±¥¹”ˆ(€€€€€€€€€€€€€±¥¬ô‰ÍÉ½±±Q½•Ñ…¥±Ì ÍÁ•Ìœ¤ˆ(€€€€€€€€€€€€ø(€€€€€€€€€€€€€ƒBKFBÔƒFBÃFBÃBëFB×FBãFFBãBëBà(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Áà´ÐÁä´Èˆø(€€€€€€€€€€€€ñ‘¥ØØµ™½Èô‰É½Ü¥¸ÅÕ¥­MÁ•Ìˆ€é­•äô‰É½Ü¹­•äˆ±…ÍÌô‰É¥É¥µ½±Ì´È…À´ÌÁä´ÈÑ•áÐµÍ´‰½É‘•Èµˆ‰½É‘•ÈµÉ…ä´ÄÀÀ±…ÍÐé‰½É‘•Èµˆ´Àˆø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµÉ…ä´ÔÀÀˆùíìÉ½Ü¹±…‰•°õôð½‘¥Øø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµÉ¥¡Ð™½¹Ðµµ•‘¥Õ´Ñ•áÐµÉ…ä´äÀÀˆùíìÉ½Ü¹Ù…±Õ”õôð½‘¥Øø(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€ð½‘¥Øø((€€€€€€€€ð„´´•ÍÉ¥ÁÑ¥½¸µ½Ù•‰•±½Ü€¡Ñ…‰Ì±¥­”½¸µ…É­•ÑÁ±…”¤€´´ø(€€€€€€ð½‘¥Øø((€€€€€€ð„´´AÉ¥”€¼‰Õä…É€¡ÍÑ¥­ä½¸‘•Í­Ñ½À¤€´´ø(€€€€€€ñ…Í¥‘”±…ÍÌô‰±œéÍÑ¥­ä±œéÑ½À´Ðˆø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰É½Õ¹‘•´Éá°‰½É‘•È‰½É‘•ÈµÉ…ä´ÈÀÀ‰œµÝ¡¥Ñ”À´ÐÍÁ…”µä´Ìˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ‰•ÑÝ••¸…À´Ìˆø(€€€€€€€€€€€€ñAÉ½‘ÕÑAÉ¥•	±½¬(€€€€€€€€€€€€€€éÉ•Ñ…¥°µÁÉ¥”ô‰É•Ñ…¥±AÉ¥”ˆ(€€€€€€€€€€€€€€éÝ¡½±•Í…±”µÁÉ¥”ô‰Ý¡½±•Í…±•AÉ¥”ˆ(€€€€€€€€€€€€€€éµ½‘”ô‰ÁÉ¥•5½‘”ˆ(€€€€€€€€€€€€¼ø(€€€€€€€€€€€€ñAÉ½‘ÕÑÙ…¥±…‰¥±¥Ñå	…‘”(€€€€€€€€€€€€€€éÍÑ…ÑÕÌô‰…Ù…¥±…‰¥±¥ÑåMÑ…ÑÕÌˆ(€€€€€€€€€€€€€€é…¸µ½É‘•Èô‰…¹=É‘•Èˆ(€€€€€€€€€€€€€€é¥Ìµ…Ù…¥±…‰±”ô‰¥ÍÙ…¥±…‰±”ˆ(€€€€€€€€€€€€€€é¡¥¹Ðô‰…Ù…¥±…‰¥±¥Ñå!¥¹Ðˆ(€€€€€€€€€€€€€€é™¥¹¥Í¡•µÅÑäô‰™¥¹¥Í¡•‘EÑäˆ(€€€€€€€€€€€€¼ø(€€€€€€€€€€ð½‘¥Øø((€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à™±•àµÝÉ…À¥Ñ•µÌµ•¹Ñ•È…À´Ìˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•ÈÉ½Õ¹‘•µ™Õ±°‰½É‘•È‰½É‘•ÈµÉ…ä´ÈÀÀ‰œµÝ¡¥Ñ”½Ù•É™±½Üµ¡¥‘‘•¸ˆø(€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€€€±…ÍÌô‰Áà´ÐÁä´ÈÑ•áÐµÍ´¡½Ù•Èé‰œµÉ…ä´ÔÀ‘¥Í…‰±•é½Á…¥Ñä´ØÀˆ(€€€€€€€€€€€€€€€€é‘¥Í…‰±•ôˆ……¹=É‘•Èˆ(€€€€€€€€€€€€€€€±¥¬ô‰‘•EÑäˆ(€€€€€€€€€€€€€€ø(€€€€€€€€€€€€€€€€´(€€€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€ñ¥¹ÁÕÐ(€€€€€€€€€€€€€€€±…ÍÌô‰Ü´ÄÐÑ•áÐµ•¹Ñ•ÈÑ•áÐµÍ´Áä´È½ÕÑ±¥¹”µ¹½¹”ˆ(€€€€€€€€€€€€€€€€éÙ…±Õ”ô‰¥¹…ÉÑEÑä€ø€À€ü¥¹…ÉÑEÑä€èÅÑäˆ(€€€€€€€€€€€€€€€É•…‘½¹±ä(€€€€€€€€€€€€€€¼ø(€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€€€±…ÍÌô‰Áà´ÐÁä´ÈÑ•áÐµÍ´¡½Ù•Èé‰œµÉ…ä´ÔÀ‘¥Í…‰±•é½Á…¥Ñä´ØÀˆ(€€€€€€€€€€€€€€€€é‘¥Í…‰±•ôˆ……¹=É‘•Èˆ(€€€€€€€€€€€€€€€±¥¬ô‰¥¹EÑäˆ(€€€€€€€€€€€€€€ø(€€€€€€€€€€€€€€€€¬(€€€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€ð½‘¥Øø(((€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€Øµ¥˜ô‰¥¹…ÉÑEÑä€ôôô€À€˜˜…¹=É‘•Èˆ(€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€±…ÍÌô‰™±•à´Ä¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ•¹Ñ•ÈÉ½Õ¹‘•µá°‰œµÍ±…Ñ”´äÀÀÁà´ØÁä´ÈÑ•áÐµÍ´™½¹Ðµµ•‘¥Õ´Ñ•áÐµÝ¡¥Ñ”¡½Ù•Èé‰œµÍ±…Ñ”´àÀÀˆ(€€€€€€€€€€€€€±¥¬ô‰…‘‘Q½…ÉÐˆ(€€€€€€€€€€€€ø(€€€€€€€€€€€€€€ñÍÁ…¸Øµ¥˜ô‰…‘‘¥¹Q½…ÉÐˆûBSBûBÇBÃBËBïF?B×Bð¸¸¸ð½ÍÁ…¸ø(€€€€€€€€€€€€€€ñÍÁ…¸Øµ•±Í”ûBSBûBÇBÃBËBãFF0ƒBÈƒBëBûFBßBãB÷Fð½ÍÁ…¸ø(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€Øµ•±Í”µ¥˜ô‰¥¹…ÉÑEÑä€ôôô€À€˜˜€……¹=É‘•Èˆ(€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€±…ÍÌô‰™±•à´Ä¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ•¹Ñ•ÈÉ½Õ¹‘•µá°‰œµÉ…ä´ÌÀÀÁà´ØÁä´ÈÑ•áÐµÍ´™½¹Ðµµ•‘¥Õ´Ñ•áÐµÉ…ä´ÔÀÀÕÉÍ½Èµ‘•™…Õ±ÐÍ•±•Ðµ¹½¹”ˆ(€€€€€€€€€€€€€‘¥Í…‰±•(€€€€€€€€€€€€€Ñ…‰¥¹‘•àôˆ´Äˆ(€€€€€€€€€€€€ø(€€€€€€€€€€€€€ƒB{BÛBãBÓBÃB×BðƒBÿBûFFFBÿBïB×B÷BãF<(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø((€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€Øµ•±Í”(€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€±…ÍÌô‰™±•à´Ä¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ•¹Ñ•ÈÉ½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÉ•´ÈÀÀÑ•áÐµÉ•´ÜÀÀÁà´ØÁä´ÈÑ•áÐµÍ´™½¹Ðµµ•‘¥Õ´¡½Ù•Èé‰œµÉ•´ÔÀˆ(€€€€€€€€€€€€€±¥¬ô‰É•µ½Ù•É½µ…ÉÐˆ(€€€€€€€€€€€€ø(€€€€€€€€€€€€€ƒÂ~^DƒBBÓBÃBïBãFF0(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€ð½‘¥Øø((€€€€€€€€€€ñÀØµ¥˜ô‰…‘‘ÉÉ½Èˆ±…ÍÌô‰Ñ•áÐµáÌÑ•áÐµÉ•´ÔÀÀˆø(€€€€€€€€€€€íì…‘‘ÉÉ½Èõô(€€€€€€€€€€ð½Àø((€€€€€€€€€€ñ‘¥ØØµ¥˜ô‰ÍÁ•Í…Ñ…l}}Ý•¥¡Ðtˆ±…ÍÌô‰Ñ•áÐµáÌÑ•áÐµÉ…ä´ÔÀÀˆø(€€€€€€€€€€€ƒBKB×FèíìÍÁ•Í…Ñ…l}}Ý•¥¡Ðtõô(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€ð½‘¥Øø(€€€€€€ð½…Í¥‘”ø(€€€€ð½‘¥Øø((€€€€ð„´´•Ñ…¥±ÌÑ…‰Ì€£B{BÿBãFBÃB÷BãBÔ€¼ƒB—BÃFBÃBëFB×FBãFFBãBëBà¤±¥­”½¸µ…É­•ÑÁ±…”€´´ø(€€€€ñÍ•Ñ¥½¸€é¥ô‰‘•Ñ…¥±Í±%ˆ±…ÍÌô‰É½Õ¹‘•´Éá°‰½É‘•È‰½É‘•ÈµÉ…ä´ÈÀÀ‰œµÝ¡¥Ñ”ÍÉ½±°µµÐ´ÈÐˆø(€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à¥Ñ•µÌµ•¹Ñ•È…À´ØÁà´ÐÁÐ´Ð‰½É‘•Èµˆ‰½É‘•ÈµÉ…ä´ÄÀÀˆø(€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€±…ÍÌô‰É•±…Ñ¥Ù”Áˆ´ÌÑ•áÐµÍ´™½¹Ðµµ•‘¥Õ´ˆ(€€€€€€€€€€é±…ÍÌô‰‘•Ñ…¥±ÍQ…ˆ€ôôô€‘•ÍÉ¥ÁÑ¥½¸œ€ü€Ñ•áÐµÍ±…Ñ”´äÀÀœ€è€Ñ•áÐµÉ…ä´ÔÀÀ¡½Ù•ÈéÑ•áÐµÍ±…Ñ”´äÀÀœˆ(€€€€€€€€€±¥¬ô‰‘•Ñ…¥±ÍQ…ˆ€ô€‘•ÍÉ¥ÁÑ¥½¸œˆ(€€€€€€€€ø(€€€€€€€€€ƒB{BÿBãFBÃB÷BãBÔ(€€€€€€€€€€ñÍÁ…¸(€€€€€€€€€€€Øµ¥˜ô‰‘•Ñ…¥±ÍQ…ˆ€ôôô€‘•ÍÉ¥ÁÑ¥½¸œˆ(€€€€€€€€€€€±…ÍÌô‰…‰Í½±ÕÑ”±•™Ð´ÀÉ¥¡Ð´À€µ‰½ÑÑ½´µÁà ´À¸Ô‰œµÍ­ä´ØÀÀˆ(€€€€€€€€€€¼ø(€€€€€€€€ð½‰ÕÑÑ½¸ø((€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€±…ÍÌô‰É•±…Ñ¥Ù”Áˆ´ÌÑ•áÐµÍ´™½¹Ðµµ•‘¥Õ´ˆ(€€€€€€€€€€é±…ÍÌô‰‘•Ñ…¥±ÍQ…ˆ€ôôô€ÍÁ•Ìœ€ü€Ñ•áÐµÍ±…Ñ”´äÀÀœ€è€Ñ•áÐµÉ…ä´ÔÀÀ¡½Ù•ÈéÑ•áÐµÍ±…Ñ”´äÀÀœˆ(€€€€€€€€€±¥¬ô‰‘•Ñ…¥±ÍQ…ˆ€ô€ÍÁ•Ìœˆ(€€€€€€€€ø(€€€€€€€€€ƒB—BÃFBÃBëFB×FBãFFBãBëBà(€€€€€€€€€€ñÍÁ…¸(€€€€€€€€€€€Øµ¥˜ô‰‘•Ñ…¥±ÍQ…ˆ€ôôô€ÍÁ•Ìœˆ(€€€€€€€€€€€±…ÍÌô‰…‰Í½±ÕÑ”±•™Ð´ÀÉ¥¡Ð´À€µ‰½ÑÑ½´µÁà ´À¸Ô‰œµÍ­ä´ØÀÀˆ(€€€€€€€€€€¼ø(€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€ð½‘¥Øø((€€€€€€ñ‘¥Ø±…ÍÌô‰À´Ðˆø(€€€€€€€€ñ‘¥ØØµ¥˜ô‰‘•Ñ…¥±ÍQ…ˆ€ôôô€‘•ÍÉ¥ÁÑ¥½¸œˆ±…ÍÌô‰ÍÁ…”µä´Ìˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµÍ´Ñ•áÐµÉ…ä´àÀÀÝ¡¥Ñ•ÍÁ…”µÁÉ”µ±¥¹”±•…‘¥¹œµÉ•±…á•ˆø(€€€€€€€€€€€€ñÑ•µÁ±…Ñ”Øµ¥˜ô‰‘•ÍÉ¥ÁÑ¥½¹Q•áÐˆø(€€€€€€€€€€€€€íì‘•ÍÉ¥ÁÑ¥½¹M¡½Ý¸õô(€€€€€€€€€€€€ð½Ñ•µÁ±…Ñ”ø(€€€€€€€€€€€€ñÑ•µÁ±…Ñ”Øµ•±Í”ø(€€€€€€€€€€€€€€ñÍÁ…¸±…ÍÌô‰Ñ•áÐµÉ…ä´ÔÀÀˆûB{BÿBãFBÃB÷BãBÔƒBûFFFFFFBËFB×Fð½ÍÁ…¸ø(€€€€€€€€€€€€ð½Ñ•µÁ±…Ñ”ø(€€€€€€€€€€ð½‘¥Øø((€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€Øµ¥˜ô‰‘•ÍÉ¥ÁÑ¥½¹Q•áÐ€˜˜‘•ÍÉ¥ÁÑ¥½¹9••‘Í±…µÀˆ(€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€±…ÍÌô‰Ñ•áÐµÍ´Ñ•áÐµÍ­ä´ÜÀÀ¡½Ù•ÈéÕ¹‘•É±¥¹”ˆ(€€€€€€€€€€€±¥¬ô‰‘•ÍáÁ…¹‘•€ô€…‘•ÍáÁ…¹‘•ˆ(€€€€€€€€€€ø(€€€€€€€€€€€íì‘•ÍáÁ…¹‘•€ü€ŸB‡BËB×FB÷FFF0œ€è€ŸBBûBëBÃBßBÃFF0ƒBÿBûBïB÷BûFFF3F8œõô(€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€ð½‘¥Øø((€€€€€€€€ñ‘¥ØØµ•±Í”±…ÍÌô‰ÍÁ…”µä´Øˆø(€€€€€€€€€€ñ‘¥ØØµ™½Èô‰œ¥¸É½ÕÁ•‘MÁ•Ìˆ€é­•äô‰œ¹Ñ¥Ñ±”ˆ±…ÍÌô‰ÍÁ…”µä´Èˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±Ñ•áÐµÉ…ä´äÀÀˆùíìœ¹Ñ¥Ñ±”õôð½‘¥Øø(€€€€€€€€€€€€ñ‘°±…ÍÌô‰‘¥Ù¥‘”µä‘¥Ù¥‘”µÉ…ä´ÄÀÀÉ½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÉ…ä´ÈÀÀ‰œµÝ¡¥Ñ”ˆø(€€€€€€€€€€€€€€ñ‘¥ØØµ™½Èô‰É½Ü¥¸œ¹É½ÝÌˆ€é­•äô‰É½Ü¹±…‰•°ˆ±…ÍÌô‰É¥É¥µ½±Ì´È…À´ÌÁà´ÌÁä´ÈÑ•áÐµÍ´ˆø(€€€€€€€€€€€€€€€€ñ‘Ð±…ÍÌô‰Ñ•áÐµÉ…ä´ÔÀÀˆùíìÉ½Ü¹±…‰•°õôð½‘Ðø(€€€€€€€€€€€€€€€€ñ‘±…ÍÌô‰™½¹Ðµµ•‘¥Õ´Ñ•áÐµÉ…ä´äÀÀÑ•áÐµÉ¥¡ÐˆùíìÉ½Ü¹Ù…±Õ”õôð½‘ø(€€€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€ð½‘°ø(€€€€€€€€€€ð½‘¥Øø((€€€€€€€€€€ñ‘¥ØØµ¥˜ôˆ…É½ÕÁ•‘MÁ•Ì¹±•¹Ñ ˆ±…ÍÌô‰Ñ•áÐµÍ´Ñ•áÐµÉ…ä´ÔÀÀˆûB—BÃFBÃBëFB×FBãFFBãBëBàƒB÷BÔƒBßBÃBÿBûBïB÷B×B÷F,¸ð½‘¥Øø(€€€€€€€€ð½‘¥Øø(€€€€€€ð½‘¥Øø(€€€€ð½Í•Ñ¥½¸ø((€€€€ð„´´5½‘…°è™Õ±°ÍÁ•Ì€´´ø(€€€€ñQ•±•Á½ÉÐÑ¼ô‰‰½‘äˆø(€€€€€€ñ‘¥ØØµ¥˜ô‰ÍÁ•Í5½‘…±=Á•¸ˆ±…ÍÌô‰™¥á•¥¹Í•Ð´Àè´ÔÀˆø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰…‰Í½±ÕÑ”¥¹Í•Ð´À‰œµ‰±…¬¼ÐÀˆ±¥¬ô‰ÍÁ•Í5½‘…±=Á•¸€ô™…±Í”ˆ€¼ø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰…‰Í½±ÕÑ”¥¹Í•Ð´À™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ•¹Ñ•ÈÀ´Ðˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Üµ™Õ±°µ…àµÜ´Íá°µ…àµ µlàÕÙ¡t½Ù•É™±½Üµ¡¥‘‘•¸É½Õ¹‘•´Éá°‰œµÝ¡¥Ñ”Í¡…‘½Üµá°ˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ‰•ÑÝ••¸…À´ÌÀ´Ð‰½É‘•Èµˆ‰½É‘•ÈµÉ…ä´ÄÀÀˆø(€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµ‰…Í”™½¹ÐµÍ•µ¥‰½±ˆûB—BÃFBÃBëFB×FBãFFBãBëBàƒFBûBËBÃFBÀð½‘¥Øø(€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸±…ÍÌô‰Áà´ÈÁä´ÄÉ½Õ¹‘•µ±œ¡½Ù•Èé‰œµÉ…ä´ÄÀÀˆ±¥¬ô‰ÍÁ•Í5½‘…±=Á•¸€ô™…±Í”ˆûŠrTð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰À´Ð½Ù•É™±½Üµ…ÕÑ¼µ…àµ µm…±Œ àÕÙ ´ØÑÁà¥tÍÁ…”µä´Øˆø(€€€€€€€€€€€€€€ñ‘¥ØØµ™½Èô‰œ¥¸É½ÕÁ•‘MÁ•Ìˆ€é­•äô‰œ¹Ñ¥Ñ±”ˆ±…ÍÌô‰ÍÁ…”µä´Èˆø(€€€€€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµÍ´™½¹ÐµÍ•µ¥‰½±ˆùíìœ¹Ñ¥Ñ±”õôð½‘¥Øø(€€€€€€€€€€€€€€€€ñ‘°±…ÍÌô‰‘¥Ù¥‘”µä‘¥Ù¥‘”µÉ…ä´ÄÀÀÉ½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÉ…ä´ÈÀÀ‰œµÝ¡¥Ñ”ˆø(€€€€€€€€€€€€€€€€€€ñ‘¥ØØµ™½Èô‰É½Ü¥¸œ¹É½ÝÌˆ€é­•äô‰É½Ü¹±…‰•°ˆ±…ÍÌô‰É¥É¥µ½±Ì´È…À´ÌÁà´ÌÁä´ÈÑ•áÐµÍ´ˆø(€€€€€€€€€€€€€€€€€€€€ñ‘Ð±…ÍÌô‰Ñ•áÐµÉ…ä´ÔÀÀˆùíìÉ½Ü¹±…‰•°õôð½‘Ðø(€€€€€€€€€€€€€€€€€€€€ñ‘±…ÍÌô‰™½¹Ðµµ•‘¥Õ´Ñ•áÐµÉ…ä´äÀÀÑ•áÐµÉ¥¡ÐˆùíìÉ½Ü¹Ù…±Õ”õôð½‘ø(€€€€€€€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€€€€€ð½‘°ø(€€€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€€€ñ‘¥ØØµ¥˜ôˆ…É½ÕÁ•‘MÁ•Ì¹±•¹Ñ ˆ±…ÍÌô‰Ñ•áÐµÍ´Ñ•áÐµÉ…ä´ÔÀÀˆûB—BÃFBÃBëFB×FBãFFBãBëBàƒB÷BÔƒBßBÃBÿBûBïB÷B×B÷F,¸ð½‘¥Øø(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€ð½‘¥Øø(€€€€€€ð½‘¥Øø(€€€€ð½Q•±•Á½ÉÐø((€€€€ð„´´I•½µµ•¹‘…Ñ¥½¹Ì€´´ø(€€€€ñÍ•Ñ¥½¸±…ÍÌô‰ÍÁ…”µä´ÌˆØµ¥˜ô‰Í¥µ¥±…ÉA•¹‘¥¹œñðÍ¥µ¥±…È¹±•¹Ñ ˆø(€€€€€€ñ È±…ÍÌô‰Ñ•áÐµ‰…Í”™½¹ÐµÍ•µ¥‰½±ˆûBBûFBûBÛBãBÔƒFBûBËBÃFF,ð½ Èø((€€€€€€ñ‘¥ØØµ¥˜ô‰Í¥µ¥±…ÉA•¹‘¥¹œˆ±…ÍÌô‰É¥…À´ÌÉ¥µ½±Ì´ÈµéÉ¥µ½±Ì´Ì±œéÉ¥µ½±Ì´Øˆø(€€€€€€€€ñAÉ½‘ÕÑ…É‘M­•±•Ñ½¸Øµ™½Èô‰¸¥¸€Øˆ€é­•äô‰¸ˆ€¼ø(€€€€€€ð½‘¥Øø((€€€€€€ñ‘¥ØØµ•±Í”±…ÍÌô‰É¥…À´ÌÉ¥µ½±Ì´ÈµéÉ¥µ½±Ì´Ì±œéÉ¥µ½±Ì´Øˆø(€€€€€€€€ñAÉ½‘ÕÑ…ÉØµ™½Èô‰À¥¸Í¥µ¥±…Èˆ€é­•äô‰À¹¥ˆ€éÁÉ½‘ÕÐô‰Àˆ€éµ½‘”ô‰ÁÉ¥•5½‘”ˆ€éÁÉ•™•Ñ ô‰ÑÉÕ”ˆ€¼ø(€€€€€€ð½‘¥Øø(€€€€ð½Í•Ñ¥½¸ø((€€€€ð„´´±Í¼É•½µµ•¹€¡½Ñ¡•È…Ñ•½É¥•Ì¤€´´ø(€€€€ñÍ•Ñ¥½¸±…ÍÌô‰ÍÁ…”µä´ÌˆØµ¥˜ô‰É•½µµ•¹‘•‘A•¹‘¥¹œñðÉ•½µµ•¹‘•¹±•¹Ñ ˆø(€€€€€€ñ È±…ÍÌô‰Ñ•áÐµ‰…Í”™½¹ÐµÍ•µ¥‰½±ˆûB‹BÃBëBÛBÔƒFB×BëBûBóB×B÷BÓFB×Bðð½ Èø((€€€€€€ñ‘¥ØØµ¥˜ô‰É•½µµ•¹‘•‘A•¹‘¥¹œˆ±…ÍÌô‰É¥…À´ÌÉ¥µ½±Ì´ÈµéÉ¥µ½±Ì´Ì±œéÉ¥µ½±Ì´Ðˆø(€€€€€€€€ñAÉ½‘ÕÑ…É‘M­•±•Ñ½¸Øµ™½Èô‰¸¥¸€Ðˆ€é­•äô‰¸ˆ€¼ø(€€€€€€ð½‘¥Øø((€€€€€€ñ‘¥ØØµ•±Í”±…ÍÌô‰É¥…À´ÌÉ¥µ½±Ì´ÈµéÉ¥µ½±Ì´Ì±œéÉ¥µ½±Ì´Ðˆø(€€€€€€€€ñAÉ½‘ÕÑ…ÉØµ™½Èô‰À¥¸É•½µµ•¹‘•ˆ€é­•äô‰À¹¥ˆ€éÁÉ½‘ÕÐô‰Àˆ€éµ½‘”ô‰ÁÉ¥•5½‘”ˆ€éÁÉ•™•Ñ ô‰ÑÉÕ”ˆ€¼ø(€€€€€€ð½‘¥Øø(€€€€ð½Í•Ñ¥½¸ø((€€€€ð„´´I•Ù¥•ÝÌ€´´ø(€€€€ñÍ•Ñ¥½¸€é¥ô‰É•Ù¥•ÝÍ±%ˆ±…ÍÌô‰ÍÉ½±°µµÐ´ÈÐˆø(€€€€€€ñAÉ½‘ÕÑI•Ù¥•ÝÍ	…Í¥Œ€éÁÉ½‘ÕÐµ¥ô‰ÁÉ½‘ÕÐ¹¥ˆ€éÁÉ½‘ÕÐµ¹…µ”ô‰ÁÉ½‘ÕÐ¹¹…µ”ˆ€¼ø(€€€€ð½Í•Ñ¥½¸ø((€€€€ð„´´5½‰¥±”ÍÑ¥­ä‰Õä‰…È€´´ø(€€€€ñ±¥•¹Ñ=¹±äø(€€€€€€ñ‘¥Ø±…ÍÌô‰±œé¡¥‘‘•¸™¥á•‰½ÑÑ½´´À±•™Ð´ÀÉ¥¡Ð´Àè´ÐÀ‰½É‘•ÈµÐ‰½É‘•ÈµÉ…ä´ÈÀÀ‰œµÝ¡¥Ñ”¼äÔ‰…­‘É½Àµ‰±ÕÈˆø(€€€€€€€€ñ‘¥Ø±…ÍÌô‰µ…àµÜ´Ùá°µàµ…ÕÑ¼Áà´ÐÁä´Ì™±•à¥Ñ•µÌµ•¹Ñ•È…À´Ìˆø(€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰µ¥¸µÜ´Àˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµáÌÑ•áÐµÉ…ä´ÔÀÀˆûB›B×B÷BÀð½‘¥Øø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÌô‰Ñ•áÐµ‰…Í”™½¹ÐµÍ•µ¥‰½±Ñ•áÐµÍ±…Ñ”´äÀÀ±•…‘¥¹œ´Ôˆø(€€€€€€€€€€€€€íìÁÉ¥•5½‘”€ôôô€ˆÉˆœ€˜˜Ý¡½±•Í…±•AÉ¥”€üÝ¡½±•Í…±•AÉ¥”€èÉ•Ñ…¥±AÉ¥”õôƒŠ
-ô(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€ð½‘¥Øø((€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€Øµ¥˜ô‰¥¹…ÉÑEÑä€ôôô€Àˆ(€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€±…ÍÌô‰µ°µ…ÕÑ¼¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ•¹Ñ•ÈÉ½Õ¹‘•µá°‰œµÍ±…Ñ”´äÀÀÁà´ÔÁä´ÈÑ•áÐµÍ´™½¹Ðµµ•‘¥Õ´Ñ•áÐµÝ¡¥Ñ”‘¥Í…‰±•é½Á…¥Ñä´ØÀ‘¥Í…‰±•éÕÉÍ½Èµ¹½Ðµ…±±½Ý•ˆ(€€€€€€€€€€€€é‘¥Í…‰±•ôˆ……¹=É‘•Èñð…‘‘¥¹Q½…ÉÐˆ(€€€€€€€€€€€±¥¬ô‰…‘‘Q½…ÉÐˆ(€€€€€€€€€€ø(€€€€€€€€€€€íì…¹=É‘•È€ü€ŸBHƒBëBûFBßBãB÷Fœ€è€ŸB{BÛBãBÓBÃB×BðƒBÿBûFFFBÿBïB×B÷BãBÔœõô(€€€€€€€€€€ð½‰ÕÑÑ½¸ø((€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€Øµ•±Í”(€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€±…ÍÌô‰µ°µ…ÕÑ¼¥¹±¥¹”µ™±•à¥Ñ•µÌµ•¹Ñ•È©ÕÍÑ¥™äµ•¹Ñ•ÈÉ½Õ¹‘•µá°‰½É‘•È‰½É‘•ÈµÉ•´ÈÀÀÑ•áÐµÉ•´ÜÀÀÁà´ÔÁä´ÈÑ•áÐµÍ´™½¹Ðµµ•‘¥Õ´¡½Ù•Èé‰œµÉ•´ÔÀˆ(€€€€€€€€€€€±¥¬ô‰É•µ½Ù•É½µ…ÉÐˆ(€€€€€€€€€€ø(€€€€€€€€€€€ƒBBÓBÃBïBãFF0€¡íì¥¹…ÉÑEÑäõô¤(€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€ð½‘¥Øø(€€€€€€ð½‘¥Øø(€€€€€€ñ‘¥Ø±…ÍÌô‰±œé¡¥‘‘•¸ ´ÄØˆ€¼ø(€€€€ð½±¥•¹Ñ=¹±äø(€€ð½Í•Ñ¥½¸ø(ð½Ñ•µÁ±…Ñ”ø
+      .map((k) => ({
+        label: k.key === 'Ð¦Ð²ÐµÑ‚' ? colorSpecTitle.value : k.label,
+        value: s[k.key],
+      }))
+      .filter((x) => !!x.value)
+    if (rows.length) out.push({ title: g.title, rows: rows as any })
+  }
+
+  // show any extra keys not in schema at the end
+  const known = new Set(SPEC_GROUPS.flatMap((g) => g.keys.map((k) => k.key)))
+  const extras = Object.keys(s)
+    .filter((k) => !known.has(k) && k !== 'ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð±Ð»Ð¾ÐºÐ° Ñ†Ð²ÐµÑ‚Ð°')
+    .sort((a, b) => a.localeCompare(b))
+    .map((k) => ({ label: k, value: s[k] }))
+  if (extras.length) out.push({ title: 'Ð”Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾', rows: extras })
+  return out
+})
+
+const quickSpecs = computed(() => {
+  const s = specsData.value
+  const pick = [
+    { key: '__article', label: 'ÐÑ€Ñ‚Ð¸ÐºÑƒÐ»' },
+    { key: 'Ð¡ÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚', label: 'Ð¡ÐµÑ€Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ‚' },
+    { key: 'Ð¡Ñ‚Ñ€Ð°Ð½Ð° Ð¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð´Ð¸Ñ‚ÐµÐ»ÑŒ', label: 'Ð¡Ñ‚Ñ€Ð°Ð½Ð° Ð¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð´Ð¸Ñ‚ÐµÐ»ÑŒ' },
+    { key: 'Ð¡Ð¾ÑÑ‚Ð°Ð²', label: 'Ð¡Ð¾ÑÑ‚Ð°Ð²' },
+    { key: 'Ð¡ÐµÑ€Ð¸Ñ', label: 'Ð¡ÐµÑ€Ð¸Ñ' },
+  ]
+  return pick.map((p) => ({ ...p, value: s[p.key] })).filter((x) => !!x.value)
+})
+
+watch(
+  () => inCartQty.value,
+  (q) => {
+    // ÐµÑÐ»Ð¸ Ñ‚Ð¾Ð²Ð°Ñ€Ð° Ð½ÐµÑ‚ Ð² ÐºÐ¾Ñ€Ð·Ð¸Ð½Ðµ â€” Ð´ÐµÑ€Ð¶Ð¸Ð¼ Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾ Ð¼Ð¸Ð½Ð¸Ð¼Ð°Ð»ÑŒÐ½Ð¾ 1
+    if (q <= 0 && qty.value < 1) qty.value = 1
+  },
+  { immediate: true }
+)
+
+function addToCart() {
+  if (!product.value || !canOrder.value) return
+  addError.value = null
+  addingToCart.value = true
+  try {
+    cartStore.addItem(
+      {
+        id: product.value.id,
+        name: product.value.name,
+        price: Number(product.value.price),
+        wholesalePrice:
+          product.value.wholesalePrice == null ? null : Number(product.value.wholesalePrice),
+        article: product.value.article,
+        imageUrl: images.value[0]?.url ?? null,
+        categorySlug: product.value?.category?.slug ?? null,
+        categoryName: product.value?.category?.name ?? null,
+      },
+      Math.max(1, qty.value)
+    )
+
+    pushToast({
+      type: 'success',
+      title: 'Ð”Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾ Ð² ÐºÐ¾Ñ€Ð·Ð¸Ð½Ñƒ',
+      message: `${product.value.name} â€¢ ${Math.max(1, qty.value)} ÑˆÑ‚.`,
+    })
+  } catch (e) {
+    addError.value = 'ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ Ð´Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ñ‚Ð¾Ð²Ð°Ñ€ Ð² ÐºÐ¾Ñ€Ð·Ð¸Ð½Ñƒ'
+    pushToast({
+      type: 'error',
+      title: 'ÐžÑˆÐ¸Ð±ÐºÐ°',
+      message: 'ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ Ð´Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ñ‚Ð¾Ð²Ð°Ñ€ Ð² ÐºÐ¾Ñ€Ð·Ð¸Ð½Ñƒ',
+    })
+  } finally {
+    addingToCart.value = false
+  }
+}
+
+function decQty() {
+  if (!product.value) return
+  // ÐµÑÐ»Ð¸ Ñ‚Ð¾Ð²Ð°Ñ€ ÑƒÐ¶Ðµ Ð² ÐºÐ¾Ñ€Ð·Ð¸Ð½Ðµ â€” ÑƒÐ¼ÐµÐ½ÑŒÑˆÐ°ÐµÐ¼ Ð¿Ñ€ÑÐ¼Ð¾ Ñ‚Ð°Ð¼, Ð° 0 -> ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ
+  if (inCartQty.value > 0) {
+    const next = inCartQty.value - 1
+    if (next <= 0) {
+      cartStore.removeItem(product.value.id)
+      pushToast({
+        type: 'info',
+        title: 'Ð£Ð´Ð°Ð»ÐµÐ½Ð¾ Ð¸Ð· ÐºÐ¾Ñ€Ð·Ð¸Ð½Ñ‹',
+        message: product.value.name,
+      })
+    } else {
+      cartStore.setQuantity(product.value.id, next)
+    }
+    return
+  }
+  // ÐµÑÐ»Ð¸ ÐµÑ‰Ñ‘ Ð½Ðµ Ð² ÐºÐ¾Ñ€Ð·Ð¸Ð½Ðµ â€” Ð¼ÐµÐ½ÑÐµÐ¼ Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾, Ð¼Ð¸Ð½Ð¸Ð¼ÑƒÐ¼ 1
+  qty.value = Math.max(1, qty.value - 1)
+}
+
+function incQty() {
+  if (!product.value) return
+  if (inCartQty.value > 0) {
+    cartStore.setQuantity(product.value.id, inCartQty.value + 1)
+    return
+  }
+  qty.value = qty.value + 1
+}
+
+function removeFromCart() {
+  if (!product.value) return
+  cartStore.removeItem(product.value.id)
+  pushToast({
+    type: 'info',
+    title: 'Ð£Ð´Ð°Ð»ÐµÐ½Ð¾ Ð¸Ð· ÐºÐ¾Ñ€Ð·Ð¸Ð½Ñ‹',
+    message: product.value.name,
+  })
+}
+
+function starFill(idx: number) {
+  // idx: 1..5
+  const r = Math.max(0, Math.min(5, Number(displayedRating.value) || 0))
+  const full = r - (idx - 1)
+  return Math.max(0, Math.min(1, full))
+}
+</script>
+
+<template>
+  <section v-if="pending" class="text-sm text-gray-500">
+    Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ñ‚Ð¾Ð²Ð°Ñ€Ð°...
+  </section>
+
+  <section v-else-if="error || !product" class="text-sm text-gray-500">
+    Ð¢Ð¾Ð²Ð°Ñ€ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½
+  </section>
+
+  <section v-else class="space-y-4">
+    <!-- Ð¥Ð»ÐµÐ±Ð½Ñ‹Ðµ ÐºÑ€Ð¾ÑˆÐºÐ¸: ÐºÐ°Ðº Ð½Ð° Ð´Ñ€ÑƒÐ³Ð¸Ñ… ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ð°Ñ… ÐºÐ°Ñ‚Ð°Ð»Ð¾Ð³Ð° -->
+    <nav class="text-xs text-gray-500">
+      <NuxtLink to="/catalog" class="hover:text-slate-900">ÐšÐ°Ñ‚Ð°Ð»Ð¾Ð³</NuxtLink>
+      <template v-for="bc in breadcrumbs" :key="bc.slug">
+        <span class="mx-1">/</span>
+        <NuxtLink :to="`/catalog/${bc.slug}`" class="hover:text-slate-900">
+          {{ bc.name }}
+        </NuxtLink>
+      </template>
+      <span v-if="product?.name" class="mx-1">/</span>
+      <span v-if="product?.name" class="text-gray-900 font-medium">
+        {{ product.name }}
+      </span>
+    </nav>
+
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_340px] items-start">
+      <!-- Ð“Ð°Ð»ÐµÑ€ÐµÑ Ð¸Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ð¹ -->
+      <ProductGallery :images="images" :alt="product.name" />
+
+      <!-- ÐžÑÐ½Ð¾Ð²Ð½Ð°Ñ Ð¸Ð½Ñ„Ð¾Ñ€Ð¼Ð°Ñ†Ð¸Ñ -->
+      <div class="space-y-4">
+        <header class="space-y-2">
+          <h1 class="text-xl font-semibold leading-snug">
+            {{ product.name }}
+          </h1>
+
+          <!-- Rating / reviews like marketplace -->
+          <div class="flex flex-wrap items-center gap-3 text-sm">
+            <button type="button" class="inline-flex items-center gap-2" @click="scrollToReviews">
+              <span class="inline-flex items-center gap-0.5">
+                <span v-for="i in 5" :key="i" class="relative inline-flex">
+                  <svg width="16" height="16" viewBox="0 0 20 20" class="block">
+                    <defs>
+                      <linearGradient :id="`g_${product.id}_${i}`" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#facc15" />
+                        <stop :offset="`${starFill(i) * 100}%`" stop-color="#facc15" />
+                        <stop :offset="`${starFill(i) * 100}%`" stop-color="#e5e7eb" />
+                        <stop offset="100%" stop-color="#e5e7eb" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      :fill="`url(#g_${product.id}_${i})`"
+                      d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.5L10 14.9l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z"
+                    />
+                  </svg>
+                </span>
+              </span>
+              <span class="font-semibold text-gray-900">{{ displayedRating || 0 }}</span>
+            </button>
+
+            <button type="button" class="text-xs text-gray-500 hover:text-slate-900" @click="scrollToReviews">
+              {{ displayedReviewCount }} Ð¾Ñ‚Ð·Ñ‹Ð²Ð¾Ð²
+            </button>
+            <span class="text-xs text-gray-500">{{ questionsCount }} Ð²Ð¾Ð¿Ñ€Ð¾ÑÐ°</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs text-gray-500">
+            <span>ÐÑ€Ñ‚: {{ product.article }}</span>
+            <span v-if="product.category">Â· {{ product.category.name }}</span>
+            <span v-if="specsData['Ð¦Ð²ÐµÑ‚']">Â· {{ specsData['Ð¦Ð²ÐµÑ‚'] }}</span>
+          </div>
+        </header>
+
+        <!-- Quick specs (ÐºÐ°Ðº Ð½Ð° Ð¼Ð°Ñ€ÐºÐµÑ‚Ð¿Ð»ÐµÐ¹ÑÐµ) -->
+        <div v-if="quickSpecs.length" class="rounded-2xl border border-gray-200 bg-white">
+          <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+            <div class="text-sm font-semibold">Ð¥Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸</div>
+            <button
+              v-if="groupedSpecs.length"
+              type="button"
+              class="text-xs text-sky-700 hover:underline"
+              @click="scrollToDetails('specs')"
+            >
+              Ð’ÑÐµ Ñ…Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸
+            </button>
+          </div>
+          <div class="px-4 py-2">
+            <div v-for="row in quickSpecs" :key="row.key" class="grid grid-cols-2 gap-3 py-2 text-sm border-b border-gray-100 last:border-b-0">
+              <div class="text-gray-500">{{ row.label }}</div>
+              <div class="text-right font-medium text-gray-900">{{ row.value }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description moved below (tabs like on marketplace) -->
+      </div>
+
+      <!-- Price / buy card (sticky on desktop) -->
+      <aside class="lg:sticky lg:top-4">
+        <div class="rounded-2xl border border-gray-200 bg-white p-4 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <ProductPriceBlock
+              :retail-price="retailPrice"
+              :wholesale-price="wholesalePrice"
+              :mode="priceMode"
+            />
+            <ProductAvailabilityBadge
+              :status="availabilityStatus"
+              :can-order="canOrder"
+              :is-available="isAvailable"
+              :hint="availabilityHint"
+              :finished-qty="finishedQty"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex items-center rounded-full border border-gray-200 bg-white overflow-hidden">
+              <button
+                type="button"
+                class="px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-60"
+                :disabled="!canOrder"
+                @click="decQty"
+              >
+                -
+              </button>
+              <input
+                class="w-14 text-center text-sm py-2 outline-none"
+                :value="inCartQty > 0 ? inCartQty : qty"
+                readonly
+              />
+              <button
+                type="button"
+                class="px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-60"
+                :disabled="!canOrder"
+                @click="incQty"
+              >
+                +
+              </button>
+            </div>
+
+
+            <button
+              v-if="inCartQty === 0 && canOrder"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-2 text-sm font-medium text-white hover:bg-slate-800"
+              @click="addToCart"
+            >
+              <span v-if="addingToCart">Ð”Ð¾Ð±Ð°Ð²Ð»ÑÐµÐ¼...</span>
+              <span v-else>Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ð² ÐºÐ¾Ñ€Ð·Ð¸Ð½Ñƒ</span>
+            </button>
+            <button
+              v-else-if="inCartQty === 0 && !canOrder"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center rounded-xl bg-gray-300 px-6 py-2 text-sm font-medium text-gray-500 cursor-default select-none"
+              disabled
+              tabindex="-1"
+            >
+              ÐžÐ¶Ð¸Ð´Ð°ÐµÐ¼ Ð¿Ð¾ÑÑ‚ÑƒÐ¿Ð»ÐµÐ½Ð¸Ñ
+            </button>
+
+            <button
+              v-else
+              type="button"
+              class="flex-1 inline-flex items-center justify-center rounded-xl border border-red-200 text-red-700 px-6 py-2 text-sm font-medium hover:bg-red-50"
+              @click="removeFromCart"
+            >
+              ðŸ—‘ Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ
+            </button>
+          </div>
+
+          <p v-if="addError" class="text-xs text-red-500">
+            {{ addError }}
+          </p>
+
+          <div v-if="specsData['__weight']" class="text-xs text-gray-500">
+            Ð’ÐµÑ: {{ specsData['__weight'] }}
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Details tabs (ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ / Ð¥Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸) like on marketplace -->
+    <section :id="detailsElId" class="rounded-2xl border border-gray-200 bg-white scroll-mt-24">
+      <div class="flex items-center gap-6 px-4 pt-4 border-b border-gray-100">
+        <button
+          type="button"
+          class="relative pb-3 text-sm font-medium"
+          :class="detailsTab === 'description' ? 'text-slate-900' : 'text-gray-500 hover:text-slate-900'"
+          @click="detailsTab = 'description'"
+        >
+          ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ
+          <span
+            v-if="detailsTab === 'description'"
+            class="absolute left-0 right-0 -bottom-px h-0.5 bg-sky-600"
+          />
+        </button>
+
+        <button
+          type="button"
+          class="relative pb-3 text-sm font-medium"
+          :class="detailsTab === 'specs' ? 'text-slate-900' : 'text-gray-500 hover:text-slate-900'"
+          @click="detailsTab = 'specs'"
+        >
+          Ð¥Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸
+          <span
+            v-if="detailsTab === 'specs'"
+            class="absolute left-0 right-0 -bottom-px h-0.5 bg-sky-600"
+          />
+        </button>
+      </div>
+
+      <div class="p-4">
+        <div v-if="detailsTab === 'description'" class="space-y-3">
+          <div class="text-sm text-gray-800 whitespace-pre-line leading-relaxed">
+            <template v-if="descriptionText">
+              {{ descriptionShown }}
+            </template>
+            <template v-else>
+              <span class="text-gray-500">ÐžÐ¿Ð¸ÑÐ°Ð½Ð¸Ðµ Ð¾Ñ‚ÑÑƒÑ‚ÑÑ‚Ð²ÑƒÐµÑ‚</span>
+            </template>
+          </div>
+
+          <button
+            v-if="descriptionText && descriptionNeedsClamp"
+            type="button"
+            class="text-sm text-sky-700 hover:underline"
+            @click="descExpanded = !descExpanded"
+          >
+            {{ descExpanded ? 'Ð¡Ð²ÐµÑ€Ð½ÑƒÑ‚ÑŒ' : 'ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð¿Ð¾Ð»Ð½Ð¾ÑÑ‚ÑŒÑŽ' }}
+          </button>
+        </div>
+
+        <div v-else class="space-y-6">
+          <div v-for="g in groupedSpecs" :key="g.title" class="space-y-2">
+            <div class="text-sm font-semibold text-gray-900">{{ g.title }}</div>
+            <dl class="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
+              <div v-for="row in g.rows" :key="row.label" class="grid grid-cols-2 gap-3 px-3 py-2 text-sm">
+                <dt class="text-gray-500">{{ row.label }}</dt>
+                <dd class="font-medium text-gray-900 text-right">{{ row.value }}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div v-if="!groupedSpecs.length" class="text-sm text-gray-500">Ð¥Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸ Ð½Ðµ Ð·Ð°Ð¿Ð¾Ð»Ð½ÐµÐ½Ñ‹.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal: full specs -->
+    <Teleport to="body">
+      <div v-if="specsModalOpen" class="fixed inset-0 z-50">
+        <div class="absolute inset-0 bg-black/40" @click="specsModalOpen = false" />
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+          <div class="w-full max-w-3xl max-h-[85vh] overflow-hidden rounded-2xl bg-white shadow-xl">
+            <div class="flex items-center justify-between gap-3 p-4 border-b border-gray-100">
+              <div class="text-base font-semibold">Ð¥Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸ Ñ‚Ð¾Ð²Ð°Ñ€Ð°</div>
+              <button class="px-2 py-1 rounded-lg hover:bg-gray-100" @click="specsModalOpen = false">âœ•</button>
+            </div>
+            <div class="p-4 overflow-auto max-h-[calc(85vh-64px)] space-y-6">
+              <div v-for="g in groupedSpecs" :key="g.title" class="space-y-2">
+                <div class="text-sm font-semibold">{{ g.title }}</div>
+                <dl class="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
+                  <div v-for="row in g.rows" :key="row.label" class="grid grid-cols-2 gap-3 px-3 py-2 text-sm">
+                    <dt class="text-gray-500">{{ row.label }}</dt>
+                    <dd class="font-medium text-gray-900 text-right">{{ row.value }}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div v-if="!groupedSpecs.length" class="text-sm text-gray-500">Ð¥Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð¸ÑÑ‚Ð¸ÐºÐ¸ Ð½Ðµ Ð·Ð°Ð¿Ð¾Ð»Ð½ÐµÐ½Ñ‹.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
+    <!-- Recommendations -->
+    <section class="space-y-3" v-if="similarPending || similar.length">
+      <h2 class="text-base font-semibold">ÐŸÐ¾Ñ…Ð¾Ð¶Ð¸Ðµ Ñ‚Ð¾Ð²Ð°Ñ€Ñ‹</h2>
+
+      <div v-if="similarPending" class="grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+        <ProductCardSkeleton v-for="n in 6" :key="n" />
+      </div>
+
+      <div v-else class="grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+        <ProductCard v-for="p in similar" :key="p.id" :product="p" :mode="priceMode" :prefetch="true" />
+      </div>
+    </section>
+
+    <!-- Also recommend (other categories) -->
+    <section class="space-y-3" v-if="recommendedPending || recommended.length">
+      <h2 class="text-base font-semibold">Ð¢Ð°ÐºÐ¶Ðµ Ñ€ÐµÐºÐ¾Ð¼ÐµÐ½Ð´ÑƒÐµÐ¼</h2>
+
+      <div v-if="recommendedPending" class="grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <ProductCardSkeleton v-for="n in 4" :key="n" />
+      </div>
+
+      <div v-else class="grid gap-3 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <ProductCard v-for="p in recommended" :key="p.id" :product="p" :mode="priceMode" :prefetch="true" />
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section :id="reviewsElId" class="scroll-mt-24">
+      <ProductReviewsBasic :product-id="product.id" :product-name="product.name" />
+    </section>
+
+    <!-- Mobile sticky buy bar -->
+    <ClientOnly>
+      <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+          <div class="min-w-0">
+            <div class="text-xs text-gray-500">Ð¦ÐµÐ½Ð°</div>
+            <div class="text-base font-semibold text-slate-900 leading-5">
+              {{ priceMode === 'b2b' && wholesalePrice ? wholesalePrice : retailPrice }} â‚½
+            </div>
+          </div>
+
+          <button
+            v-if="inCartQty === 0"
+            type="button"
+            class="ml-auto inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-2 text-sm font-medium text-white disabled:opacity-60 disabled:cursor-not-allowed"
+            :disabled="!canOrder || addingToCart"
+            @click="addToCart"
+          >
+            {{ canOrder ? 'Ð’ ÐºÐ¾Ñ€Ð·Ð¸Ð½Ñƒ' : 'ÐžÐ¶Ð¸Ð´Ð°ÐµÐ¼ Ð¿Ð¾ÑÑ‚ÑƒÐ¿Ð»ÐµÐ½Ð¸Ðµ' }}
+          </button>
+
+          <button
+            v-else
+            type="button"
+            class="ml-auto inline-flex items-center justify-center rounded-xl border border-red-200 text-red-700 px-5 py-2 text-sm font-medium hover:bg-red-50"
+            @click="removeFromCart"
+          >
+            Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ ({{ inCartQty }})
+          </button>
+        </div>
+      </div>
+      <div class="lg:hidden h-16" />
+    </ClientOnly>
+  </section>
+</template>

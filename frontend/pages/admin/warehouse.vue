@@ -423,12 +423,705 @@ useAdminQuerySync(route, router, {
   },
   dateFrom: {
     ref: dateFrom,
-    defaÁûΩ∂âûÀk∫wµÁE—î¯((ÄÄÄÄÑ¥¥Å5ΩŸïµïπ—ÃÅQÖàÄ¥¥¯(ÄÄÄÄÒ—ïµ¡±Ö—îÅÿµï±Õîµ•òÙâ—ÖàÄÙÙÙÄùµΩŸïµïπ—Ãúà¯(ÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâÕ—•ç≠‰Å—Ω¿¥»¿ÅË¥»¿à¯(ÄÄÄÄÄÄÄÄÒëµ•πÖ…ê¯(ÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâô±ï‡Åô±ï‡µ›…Ö¿Å•—ïµÃµïπêÅùÖ¿¥–à¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒÅôΩπ–µµïë•’¥Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà˚BáBÎBÔB√B–Ω±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•πMï±ïç–Ä(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅÿµµΩëï∞Ùâµ]Ö…ï°Ω’ÕîàÄ(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅç°ÖπùîÙâΩπ5ΩŸïµïπ—Õ]Ö…ï°Ω’Õï°Öπùïêà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈΩ¡—•ΩπÃÙâl(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄù	19-Lú∞Å±Öâï∞ËÄüB_B√BœB˚FB˚BÀBÎB‡úÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄù%9%M!ú∞Å±Öâï∞ËÄüBOB˚FB˚BÀB√F<ÉBˇFB˚B”FBÎFB„F<úÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄùPú∞Å±Öâï∞ËÄüBGFB√BËúÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅtà(ÄÄÄÄÄÄÄÄÄÄÄÄº¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒÅôΩπ–µµïë•’¥Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà˚BSB√FB¿ÉFΩ±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•π%π¡’–ÅÿµµΩëï∞ÙâëÖ—ï…Ω¥àÅ—Â¡îÙâëÖ—îàÄº¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒÅôΩπ–µµïë•’¥Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà˚BSB√FB¿ÉBˇB¯Ω±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•π%π¡’–ÅÿµµΩëï∞ÙâëÖ—ïQºàÅ—Â¡îÙâëÖ—îàÄº¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒÅôΩπ–µµïë•’¥Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà˘A…Ωë’ç–Å%Ω±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•π%π¡’–ÅÿµµΩëï∞Ùâ¡…Ωë’ç—%êàÅ¡±Öçï°Ω±ëï»ÙãB˜B√BˇFB„BÛB◊F Äƒ»àÄº¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒÅôΩπ–µµïë•’¥Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà˚B_B√BÎB√B‹Ω±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•π%π¡’–ÅÿµµΩëï∞ÙâΩ…ëï…%êàÅ¡±Öçï°Ω±ëï»ÙàåàÄº¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒÅôΩπ–µµïë•’¥Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà˘]<Ω±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•π%π¡’–ÅÿµµΩëï∞Ùâ›Ω…≠=…ëï…%êàÅ¡±Öçï°Ω±ëï»ÙàåàÄº¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒÅôΩπ–µµïë•’¥Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà˚BwB¿ÉFFFB√B˜B„FB‘Ω±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•πMï±ïç–(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈµΩëï∞µŸÖ±’îÙâµΩŸïµïπ—ÕAï…AÖùîà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅ’¡ëÖ—îÈµΩëï±YÖ±’îÙâµΩŸïµïπ—ÕAï…AÖùîÄÙÅ9’µâï»†ëïŸïπ–§à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈΩ¡—•ΩπÃÙâl(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄ»¿∞Å±Öâï∞ËÄú»¿úÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄ‘¿∞Å±Öâï∞ËÄú‘¿úÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄƒ¿¿∞Å±Öâï∞ËÄúƒ¿¿úÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅtà(ÄÄÄÄÄÄÄÄÄÄÄÄº¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÄÄÄÄÒëµ•π	’——Ω∏Åç±•ç¨Ùâ±ΩÖë5ΩŸïµïπ—Ã°ÏÅôΩ…çîËÅ—…’îÅÙ§àÄÈ±ΩÖë•πúÙâµΩŸïµïπ—Õ1ΩÖë•πúàÅç±ÖÕÃÙâµ∞µÖ’—ºà¯(ÄÄÄÄÄÄÄÄÄÄÄÉB{B«B˜B˚BÀB„FF0(ÄÄÄÄÄÄÄÄÄÄΩëµ•π	’——Ω∏¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄΩëµ•πÖ…ê¯(ÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâµΩŸïµïπ—Õ……Ω»àÅç±ÖÕÃÙâ…Ω’πëïêµ·∞ÅâΩ…ëï»ÅâΩ…ëï»µ…ïê¥»¿¿Åâúµ…ïê¥‘¿Å¡‡¥–Å¡‰¥ÃÅ—ï·–µÕ¥Å—ï·–µ…ïê¥‹¿¿Åô±ï‡Å•—ïµÃµçïπ—ï»ÅùÖ¿¥»à¯(ÄÄÄÄÄÄÄÄÒÕ¡Ö∏˚äv0ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÅÌÏÅµΩŸïµïπ—Õ……Ω»ÅıÙ(ÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÒëµ•πÖ…êÄÈ¡Öëë•πúÙâôÖ±Õîà¯(ÄÄÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâµΩŸïµïπ—Õ1ΩÖë•πúàÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥ƒ»Å—ï·–µçïπ—ï»Å—ï·–µÕ±Ö—î¥‘¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâô±ï‡Å•—ïµÃµçïπ—ï»Å©’Õ—•ô‰µçïπ—ï»ÅùÖ¿¥Ãà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒÕŸúÅç±ÖÕÃÙâÖπ•µÖ—îµÕ¡•∏Å‹¥‘Å†¥‘àÅô•±∞ÙâπΩπîàÅŸ•ï›	Ω‡Ùà¿Ä¿Ä»–Ä»–à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒç•…ç±îÅç±ÖÕÃÙâΩ¡Öç•—‰¥»‘àÅç‡Ùàƒ»àÅç‰Ùàƒ»àÅ»Ùàƒ¿àÅÕ—…Ω≠îÙâç’……ïπ—Ω±Ω»àÅÕ—…Ω≠îµ›•ë—†Ùà–à¯Ωç•…ç±î¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ¡Ö—†Åç±ÖÕÃÙâΩ¡Öç•—‰¥‹‘àÅô•±∞Ùâç’……ïπ—Ω±Ω»àÅêÙâ4–Äƒ…Ñ‡Ä‡Ä¿Ä¿ƒ‡¥·X¡‘∏Ã‹ÃÄ¿Ä¿Ä‘∏Ã‹ÃÄ¿Äƒ…†—Ëà¯Ω¡Ö—†¯(ÄÄÄÄÄÄÄÄÄÄÄÄΩÕŸú¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏˚B_B√BœFFBﬂBÎB√äòΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÒë•ÿÅÿµï±Õîµ•òÙâµΩŸïµïπ—Ãπ±ïπù—†ÄÙÙÙÄ¿àÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥ƒ»Å—ï·–µçïπ—ï»Å—ï·–µÕ±Ö—î¥‘¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–¥—·∞Åµà¥»à˚¬~RΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿ˚BSBÀB„B€B◊B˜B„F<ÉB˜B‘ÉB˜B√BÁB”B◊B˜F,Ωë•ÿ¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÄÄÒë•ÿÅÿµï±ÕîÅç±ÖÕÃÙâë•Ÿ•ëîµ‰Åë•Ÿ•ëîµÕ±Ö—î¥ƒ¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿÅÿµôΩ»Ùâ¥Å•∏ÅµΩŸïµïπ—ÃàÄÈ≠ï‰Ùâ¥π•êàÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥–Å°ΩŸï»ÈâúµÕ±Ö—î¥‘¿º‹¿Å—…ÖπÕ•—•Ω∏µçΩ±Ω…Ãà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâô±ï‡Å•—ïµÃµÕ—Ö…–Å©’Õ—•ô‰µâï—›ïï∏ÅùÖ¿¥Ãà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâµ•∏µ‹¥¿à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâô±ï‡Å•—ïµÃµçïπ—ï»ÅùÖ¿¥»Åô±ï‡µ›…Ö¿à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâ•π±•πîµô±ï‡Å•—ïµÃµçïπ—ï»Å¡‡¥»∏‘Å¡‰¥ƒÅ…Ω’πëïêµ±úÅâΩ…ëï»Å—ï·–µ·ÃÅôΩπ–µµïë•’¥àÄÈç±ÖÕÃÙâ—Â¡ï	Öëùï±ÖÕÃ°¥π—Â¡î§à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÌÏÅ—Â¡ï1Öâï∞°¥π—Â¡î§ÅıÙ(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâôΩπ–µâΩ±êÅ—ï·–µÕ±Ö—î¥‰¿¿à˘ÌÏÅ¥π≈—‰ÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâ—ï·–µÕ±Ö—î¥–¿¿à˚
-‹ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâôΩπ–µµïë•’¥Å—ï·–µÕ±Ö—î¥‹¿¿Å—…’πçÖ—îà˘ÌÏÅ¥π¡…Ωë’ç–¸ππÖµîÅÒÄ†ù¡…Ωë’ç–åúÄ¨Å¥π¡…Ωë’ç—%ê§ÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åÿµ•òÙâ¥π¡…Ωë’ç–¸πÖ…—•ç±îàÅç±ÖÕÃÙâ—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿à˘M-TËÅÌÏÅ¥π¡…Ωë’ç–πÖ…—•ç±îÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâµ–¥»Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åô±ï‡Åô±ï‡µ›…Ö¿Å•—ïµÃµçïπ—ï»ÅùÖ¿¥»à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏˘ÌÏÅπï‹ÅÖ—î°¥πç…ïÖ—ïë–§π—Ω1ΩçÖ±ïM—…•πú†§ÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâ—ï·–µÕ±Ö—î¥Ã¿¿à˚
-‹ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏˘ÌÏÅ›°1Öâï∞°¥π›Ö…ï°Ω’Õî§ÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—ïµ¡±Ö—îÅÿµ•òÙâ¥πΩ…ëï…%êà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâ—ï·–µÕ±Ö—î¥Ã¿¿à˚
-‹ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ9’·—1•π¨Åç±ÖÕÃÙâ—ï·–µÕ±Ö—î¥‹¿¿Å°ΩŸï»È’πëï…±•πîàÄÈ—ºÙâÏÅ¡Ö—†ËÄúΩÖëµ•∏ΩΩ…ëï…Ãú∞Å≈’ï…‰ËÅÏÅƒËÅM—…•πú°¥πΩ…ëï…%ê§ÅÙÅÙà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÉB_B√BÎB√B‹ÄçÌÏÅ¥πΩ…ëï…%êÅıÙ(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ9’·—1•π¨¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—ïµ¡±Ö—î¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—ïµ¡±Ö—îÅÿµ•òÙâ¥π›Ω…≠=…ëï…%êà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâ—ï·–µÕ±Ö—î¥Ã¿¿à˚
-‹ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ9’·—1•π¨Åç±ÖÕÃÙâ—ï·–µÕ±Ö—î¥‹¿¿Å°ΩŸï»È’πëï…±•πîàÄÈ—ºÙâÏÅ¡Ö—†ËÄúΩÖëµ•∏Ω¡…Ωë’ç—•Ω∏ú∞Å≈’ï…‰ËÅÏÅƒËÅM—…•πú°¥π›Ω…≠=…ëï…%ê§ÅÙÅÙà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅ]<ÄçÌÏÅ¥π›Ω…≠=…ëï…%êÅıÙ(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ9’·—1•π¨¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—ïµ¡±Ö—î¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—ïµ¡±Ö—îÅÿµ•òÙâ¥π’Õï»à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâ—ï·–µÕ±Ö—î¥Ã¿¿à˚
-‹ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏˘â‰ÅÌÏÅ¥π’Õï»¸ππÖµîÅÒÅ¥π’Õï»¸πïµÖ•∞ÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—ïµ¡±Ö—î¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—ïµ¡±Ö—îÅÿµ•òÙâ¥ππΩ—îà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâ—ï·–µÕ±Ö—î¥Ã¿¿à˚
-‹ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏Åç±ÖÕÃÙâ—…’πçÖ—îà˘ÌÏÅ¥ππΩ—îÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—ïµ¡±Ö—î¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥–¿¿Å›°•—ïÕ¡ÖçîµπΩ›…Ö¿à¯çÌÏÅ¥π•êÅıÙΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄΩëµ•πÖ…ê¯((ÄÄÄÄÄÄÒëµ•πÖ…êÅÿµ•òÙâµΩŸïµïπ—ÕQΩ—Ö±AÖùïÃÄ¯Äƒà¯(ÄÄÄÄÄÄÄÄÒëµ•πAÖù•πÖ—•Ω∏(ÄÄÄÄÄÄÄÄÄÅÿµµΩëï∞È¡ÖùîÙâµΩŸïµïπ—ÕAÖùîà(ÄÄÄÄÄÄÄÄÄÄÈ—Ω—Ö∞µ¡ÖùïÃÙâµΩŸïµïπ—ÕQΩ—Ö±AÖùïÃà(ÄÄÄÄÄÄÄÄÄÄÈ—Ω—Ö∞µ•—ïµÃÙâµΩŸïµïπ—ÕQΩ—Ö∞à(ÄÄÄÄÄÄÄÄÄÄÈ¡ï»µ¡ÖùîÙâµΩŸïµïπ—ÕAï…AÖùîà(ÄÄÄÄÄÄÄÄº¯(ÄÄÄÄÄÄΩëµ•πÖ…ê¯(ÄÄÄÄΩ—ïµ¡±Ö—î¯((ÄÄÄÄÑ¥¥Å%πŸïπ—Ω…‰ÅQÖàÄ¥¥¯(ÄÄÄÄÒ—ïµ¡±Ö—îÅÿµï±Õî¯(ÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâÕ—•ç≠‰Å—Ω¿¥»¿ÅË¥»¿à¯(ÄÄÄÄÄÄÄÄÒëµ•πÖ…ê¯(ÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâô±ï‡Åô±ï‡µ›…Ö¿Å•—ïµÃµïπêÅùÖ¿¥–à¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒÅôΩπ–µµïë•’¥Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà˚BáBÎBÔB√B–Ω±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•πMï±ïç–Ä(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅÿµµΩëï∞Ùâ•πŸ]Ö…ï°Ω’ÕîàÄ(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅç°ÖπùîÙâΩπ%πŸ]Ö…ï°Ω’Õï°Öπùïêà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈΩ¡—•ΩπÃÙâl(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄù	19-Lú∞Å±Öâï∞ËÄüB_B√BœB˚FB˚BÀBÎB‡úÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄù%9%M!ú∞Å±Öâï∞ËÄüBOB˚FB˚BÀB√F<ÉBˇFB˚B”FBÎFB„F<úÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÏÅŸÖ±’îËÄùPú∞Å±Öâï∞ËÄüBGFB√BËúÅÙ∞(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅtà(ÄÄÄÄÄÄÄÄÄÄÄÄº¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÄÄÄÄÒëµ•π	’——Ω∏ÅŸÖ…•Öπ–Ùâ¡…•µÖ…‰àÅç±•ç¨Ùâç…ïÖ—ï%πŸïπ—Ω…‰àÄÈ±ΩÖë•πúÙâ•πŸ1ΩÖë•πúà¯(ÄÄÄÄÄÄÄÄÄÄÄÉBáB˚BﬂB”B√FF0ÉB„B˜BÀB◊B˜FB√FB„BﬂB√FB„F8(ÄÄÄÄÄÄÄÄÄÄΩëµ•π	’——Ω∏¯((ÄÄÄÄÄÄÄÄÄÄÒëµ•π	’——Ω∏Åÿµ•òÙâ•πŸMïÕÕ•Ωπ%êàÅç±•ç¨Ùâ±ΩÖë%πŸïπ—Ω…‰°•πŸMïÕÕ•Ωπ%ê§àÄÈ±ΩÖë•πúÙâ•πŸ1ΩÖë•πúà¯(ÄÄÄÄÄÄÄÄÄÄÄÉB{B«B˜B˚BÀB„FF0(ÄÄÄÄÄÄÄÄÄÄΩëµ•π	’——Ω∏¯((ÄÄÄÄÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâ•πÿàÅç±ÖÕÃÙâµ∞µÖ’—ºÅô±ï‡Å•—ïµÃµçïπ—ï»ÅùÖ¿¥»Å—ï·–µÕ¥Å—ï·–µÕ±Ö—î¥ÿ¿¿ÅâúµÕ±Ö—î¥ƒ¿¿Å¡‡¥ÃÅ¡‰¥»Å…Ω’πëïêµ·∞à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏˚BáB◊FFB„F<ÄçÌÏÅ•πÿπ•êÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒëµ•πM—Ö—’Õ	ÖëùîÄÈÕ—Ö—’ÃÙâ•πÿπÕ—Ö—’ÃàÄÈµÖ¿ÙâÏÅë…Öô–ËÅÏÅ±Öâï∞ËÄüBüB◊FB˜B˚BÀB„BËú∞ÅçΩ±Ω»ËÄùÖµâï»úÅÙ∞ÅÖ¡¡±•ïêËÅÏÅ±Öâï∞ËÄüBFB„BÛB◊B˜B◊B˜B¯ú∞ÅçΩ±Ω»ËÄùù…ïï∏úÅÙÅÙàÄº¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏˘ÌÏÅ›°1Öâï∞°•πÿπ›Ö…ï°Ω’Õî¸πçΩëî§ÅıÙΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄΩëµ•πÖ…ê¯(ÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâ•πŸQΩÖÕ–àÅç±ÖÕÃÙâ…Ω’πëïêµ·∞ÅâΩ…ëï»ÅâΩ…ëï»µù…ïï∏¥»¿¿Åâúµù…ïï∏¥‘¿Å¡‡¥–Å¡‰¥ÃÅ—ï·–µÕ¥Å—ï·–µù…ïï∏¥‹¿¿Åô±ï‡Å•—ïµÃµçïπ—ï»ÅùÖ¿¥»à¯(ÄÄÄÄÄÄÄÄÒÕ¡Ö∏˚ärΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÅÌÏÅ•πŸQΩÖÕ–ÅıÙ(ÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâ•πŸ……Ω»àÅç±ÖÕÃÙâ…Ω’πëïêµ·∞ÅâΩ…ëï»ÅâΩ…ëï»µ…ïê¥»¿¿Åâúµ…ïê¥‘¿Å¡‡¥–Å¡‰¥ÃÅ—ï·–µÕ¥Å—ï·–µ…ïê¥‹¿¿Åô±ï‡Å•—ïµÃµçïπ—ï»ÅùÖ¿¥»à¯(ÄÄÄÄÄÄÄÄÒÕ¡Ö∏˚äv0ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÅÌÏÅ•πŸ……Ω»ÅıÙ(ÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâ•πŸ]Ö…π•πùÃπ±ïπù—†àÅç±ÖÕÃÙâ…Ω’πëïêµ·∞ÅâΩ…ëï»ÅâΩ…ëï»µÖµâï»¥»¿¿ÅâúµÖµâï»¥‘¿Å¡‡¥–Å¡‰¥ÃÅ—ï·–µÕ¥Å—ï·–µÖµâï»¥‹¿¿Åô±ï‡Å•—ïµÃµçïπ—ï»ÅùÖ¿¥»à¯(ÄÄÄÄÄÄÄÄÒÕ¡Ö∏˚äjÉæ‚<ΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÉBWFFF0ÉBˇB˚BﬂB„FB„B‡∞ÉBœB”B‘ÄÒà˚BìB√BÎFÄô±–ÏÉBÉB◊BﬂB◊FB»Ωà¯ËÅÌÏÅ•πŸ]Ö…π•πùÃπ±ïπù—†ÅıÙ(ÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÒëµ•πÖ…êÄÈ¡Öëë•πúÙâôÖ±Õîà¯(ÄÄÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâ•πŸ1ΩÖë•πúàÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥ƒ»Å—ï·–µçïπ—ï»Å—ï·–µÕ±Ö—î¥‘¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâô±ï‡Å•—ïµÃµçïπ—ï»Å©’Õ—•ô‰µçïπ—ï»ÅùÖ¿¥Ãà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒÕŸúÅç±ÖÕÃÙâÖπ•µÖ—îµÕ¡•∏Å‹¥‘Å†¥‘àÅô•±∞ÙâπΩπîàÅŸ•ï›	Ω‡Ùà¿Ä¿Ä»–Ä»–à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒç•…ç±îÅç±ÖÕÃÙâΩ¡Öç•—‰¥»‘àÅç‡Ùàƒ»àÅç‰Ùàƒ»àÅ»Ùàƒ¿àÅÕ—…Ω≠îÙâç’……ïπ—Ω±Ω»àÅÕ—…Ω≠îµ›•ë—†Ùà–à¯Ωç•…ç±î¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ¡Ö—†Åç±ÖÕÃÙâΩ¡Öç•—‰¥‹‘àÅô•±∞Ùâç’……ïπ—Ω±Ω»àÅêÙâ4–Äƒ…Ñ‡Ä‡Ä¿Ä¿ƒ‡¥·X¡‘∏Ã‹ÃÄ¿Ä¿Ä‘∏Ã‹ÃÄ¿Äƒ…†—Ëà¯Ω¡Ö—†¯(ÄÄÄÄÄÄÄÄÄÄÄÄΩÕŸú¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒÕ¡Ö∏˚B_B√BœFFBﬂBÎB√äòΩÕ¡Ö∏¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÒë•ÿÅÿµï±Õîµ•òÙàÖ•πŸMïÕÕ•Ωπ%êàÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥ƒ»Å—ï·–µçïπ—ï»Å—ï·–µÕ±Ö—î¥‘¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–¥—·∞Åµà¥»à˚¬~N(Ωë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿ˚BáB˚BﬂB”B√B‰ÉFB◊FFB„F8ÉB„B˜BÀB◊B˜FB√FB„BﬂB√FB„B‡ÉäPÉFB„FFB◊BÛB¿ÉFB”B◊BÔB√B◊FÅÕπÖ¡Õ°Ω–ÉB˚FFB√FBÎB˚B»Ωë•ÿ¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÒë•ÿÅÿµï±Õî¯(ÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ°•ëëï∏ÅµêÈâ±Ωç¨ÅΩŸï…ô±Ω‹µ‡µÖ’—ºà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ—Öâ±îÅç±ÖÕÃÙâ‹µô’±∞Å—ï·–µÕ¥à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ—°ïÖêÅç±ÖÕÃÙââúµÕ±Ö—î¥‘¿Å—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥ÿ¿¿Å’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—»¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—†Åç±ÖÕÃÙâ—ï·–µ±ïô–Å¡‡¥‘Å¡‰¥Ã∏‘ÅôΩπ–µÕïµ•âΩ±êà˚BãB˚BÀB√F Ω—†¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—†Åç±ÖÕÃÙâ—ï·–µ…•ù°–Å¡‡¥‘Å¡‰¥Ã∏‘ÅôΩπ–µÕïµ•âΩ±êà˚BáB„FFB◊BÛB¿Ω—†¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—†Åç±ÖÕÃÙâ—ï·–µ…•ù°–Å¡‡¥‘Å¡‰¥Ã∏‘ÅôΩπ–µÕïµ•âΩ±êà˚BÉB◊BﬂB◊FB»Ω—†¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—†Åç±ÖÕÃÙâ—ï·–µ…•ù°–Å¡‡¥‘Å¡‰¥Ã∏‘ÅôΩπ–µÕïµ•âΩ±êà˚BìB√BÎFΩ—†¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—†Åç±ÖÕÃÙâ—ï·–µ…•ù°–Å¡‡¥‘Å¡‰¥Ã∏‘ÅôΩπ–µÕïµ•âΩ±êà˚:PΩ—†¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—»¯(ÄÄÄÄÄÄÄÄÄÄÄÄΩ—°ïÖê¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒ—âΩë‰¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—»Åÿµ•òÙâ•πŸ1•πïÃπ±ïπù—†ÄÙÙÙÄ¿à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—êÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥ƒ»Å—ï·–µçïπ—ï»Å—ï·–µÕ±Ö—î¥‘¿¿àÅçΩ±Õ¡Ö∏Ùà‘à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–¥—·∞Åµà¥»à˚¬~N(Ωë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿ˚BwB◊FÉBˇB˚BﬂB„FB„B‰Ωë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—ê¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—»¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—»(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÿµôΩ»Ùâ∞Å•∏Å•πŸ1•πïÃà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈ≠ï‰Ùâ∞π•êà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅç±ÖÕÃÙââΩ…ëï»µ–ÅâΩ…ëï»µÕ±Ö—î¥ƒ¿¿Å°ΩŸï»ÈâúµÕ±Ö—î¥‘¿º‹¿Å—…ÖπÕ•—•Ω∏µçΩ±Ω…Ãà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈç±ÖÕÃÙâ∞π›Ö…π•πùÖç—1ïÕÕQ°ÖπIïÕï…ŸïêÄ¸ÄùâúµÖµâï»¥‘¿º‘¿úÄËÄúúà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—êÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥–à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâôΩπ–µÕïµ•âΩ±êÅ—ï·–µÕ±Ö—î¥‰¿¿à˘ÌÏÅ∞π¡…Ωë’ç–¸ππÖµîÅÒÄ†ù¡…Ωë’ç–åúÄ¨Å∞π¡…Ωë’ç—%ê§ÅıÙΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿à˘%ËÅÌÏÅ∞π¡…Ωë’ç—%êÅıÙÉ
-‹ÅM-TËÅÌÏÅ∞π¡…Ωë’ç–¸πÕ≠‘ÅıÙΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—ê¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—êÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥–Å—ï·–µ…•ù°–ÅôΩπ–µµïë•’¥Å—ï·–µÕ±Ö—î¥‹¿¿à˘ÌÏÅ∞πÕÂÕ—ïµE—‰ÅıÙΩ—ê¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—êÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥–Å—ï·–µ…•ù°–Å—ï·–µÖµâï»¥ÿ¿¿ÅôΩπ–µµïë•’¥à˘ÌÏÅ∞π…ïÕï…ŸïêÅıÙΩ—ê¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—êÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥–Å—ï·–µ…•ù°–à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ•π¡’–(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÿµµΩëï∞ππ’µâï»Ùâ∞πôÖç—E—‰à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅ—Â¡îÙâπ’µâï»à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅµ•∏Ùà¿à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅç±ÖÕÃÙââΩ…ëï»ÅâΩ…ëï»µÕ±Ö—î¥»¿¿Å…Ω’πëïêµ±úÅ¡‡¥ÃÅ¡‰¥»Å‹¥»–Å—ï·–µ…•ù°–ÅÕ°ÖëΩ‹µÕ¥ÅôΩç’ÃÈ…•πú¥»ÅôΩç’ÃÈ…•πúµÕ±Ö—î¥»¿¿ÅôΩç’ÃÈâΩ…ëï»µÕ±Ö—î¥–¿¿Å—…ÖπÕ•—•Ω∏µÖ±∞à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈë•ÕÖâ±ïêÙâ•πÿ¸πÕ—Ö—’ÃÄÑÙÙÄùë…Öô–úà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄº¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—ê¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ—êÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥–Å—ï·–µ…•ù°–ÅôΩπ–µâΩ±êàÄÈç±ÖÕÃÙâ9’µâï»°∞πëï±—Ñ§ÄÄ¿Ä¸Äù—ï·–µ…ïê¥ÿ¿¿úÄËÄù—ï·–µïµï…Ö±ê¥ÿ¿¿úà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÌÏÅ∞πôÖç—E—‰ÄÙÙÅπ’±∞Ä¸ÄüäPúÄËÅ∞πëï±—ÑÅıÙ(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—ê¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩ—»¯(ÄÄÄÄÄÄÄÄÄÄÄÄΩ—âΩë‰¯(ÄÄÄÄÄÄÄÄÄÄÄÄΩ—Öâ±î¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯((ÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâµêÈ°•ëëï∏Åë•Ÿ•ëîµ‰Åë•Ÿ•ëîµÕ±Ö—î¥ƒ¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâ•πŸ1•πïÃπ±ïπù—†ÄÙÙÙÄ¿àÅç±ÖÕÃÙâ¡‡¥‘Å¡‰¥ƒ»Å—ï·–µçïπ—ï»Å—ï·–µÕ±Ö—î¥‘¿¿à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–¥—·∞Åµà¥»à˚¬~N(Ωë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿ˚BwB◊FÉBˇB˚BﬂB„FB„B‰Ωë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿ(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅÿµôΩ»Ùâ∞Å•∏Å•πŸ1•πïÃà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈ≠ï‰Ùâ∞π•êà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÅç±ÖÕÃÙâ¿¥–ÅÕ¡Öçîµ‰¥»à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈç±ÖÕÃÙâ∞π›Ö…π•πùÖç—1ïÕÕQ°ÖπIïÕï…ŸïêÄ¸ÄùâúµÖµâï»¥‘¿º‘¿úÄËÄúúà(ÄÄÄÄÄÄÄÄÄÄÄÄ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâôΩπ–µÕïµ•âΩ±êÅ—ï·–µÕ±Ö—î¥‰¿¿à˘ÌÏÅ∞π¡…Ωë’ç–¸ππÖµîÅÒÄ†ù¡…Ωë’ç–åúÄ¨Å∞π¡…Ωë’ç—%ê§ÅıÙΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿à˘%ËÅÌÏÅ∞π¡…Ωë’ç—%êÅıÙÉ
-‹ÅM-TËÅÌÏÅ∞π¡…Ωë’ç–¸πÕ≠‘ÅÒÄüäPúÅıÙΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâù…•êÅù…•êµçΩ±Ã¥ÃÅùÖ¿¥»Å—ï·–µÕ¥à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ…Ω’πëïêµ·∞ÅâΩ…ëï»ÅâΩ…ëï»µÕ±Ö—î¥»¿¿ÅâúµÕ±Ö—î¥‘¿Å¡‡¥»Å¡‰¥»Å—ï·–µçïπ—ï»à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–µlƒ≈¡·tÅ’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîÅ—ï·–µÕ±Ö—î¥‘¿¿à˚BáB„FFB◊BÛB¿Ωë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâôΩπ–µÕïµ•âΩ±êÅ—ï·–µÕ±Ö—î¥‰¿¿à˘ÌÏÅ∞πÕÂÕ—ïµE—‰ÅıÙΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ…Ω’πëïêµ·∞ÅâΩ…ëï»ÅâΩ…ëï»µÖµâï»¥»¿¿ÅâúµÖµâï»¥‘¿º‘¿Å¡‡¥»Å¡‰¥»Å—ï·–µçïπ—ï»à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–µlƒ≈¡·tÅ’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîÅ—ï·–µÖµâï»¥‹¿¿à˚BÉB◊BﬂB◊FB»Ωë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâôΩπ–µÕïµ•âΩ±êÅ—ï·–µÖµâï»¥‹¿¿à˘ÌÏÅ∞π…ïÕï…ŸïêÅıÙΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ…Ω’πëïêµ·∞ÅâΩ…ëï»ÅâΩ…ëï»µÕ±Ö—î¥»¿¿ÅâúµÕ±Ö—î¥‘¿Å¡‡¥»Å¡‰¥»Å—ï·–µçïπ—ï»à¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–µlƒ≈¡·tÅ’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîÅ—ï·–µÕ±Ö—î¥‘¿¿à˚:PΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâôΩπ–µâΩ±êàÄÈç±ÖÕÃÙâ9’µâï»°∞πëï±—Ñ§ÄÄ¿Ä¸Äù—ï·–µ…ïê¥ÿ¿¿úÄËÄù—ï·–µïµï…Ö±ê¥ÿ¿¿úà¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÌÏÅ∞πôÖç—E—‰ÄÙÙÅπ’±∞Ä¸ÄüäPúÄËÅ∞πëï±—ÑÅıÙ(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ±Öâï∞Åç±ÖÕÃÙââ±Ωç¨Å—ï·–µlƒ≈¡·tÅ’¡¡ï…çÖÕîÅ—…Öç≠•πúµ›•ëîÅ—ï·–µÕ±Ö—î¥‘¿¿Åµà¥ƒà˚BìB√BÎFΩ±Öâï∞¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÒ•π¡’–(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅÿµµΩëï∞ππ’µâï»Ùâ∞πôÖç—E—‰à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅ—Â¡îÙâπ’µâï»à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅµ•∏Ùà¿à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÅç±ÖÕÃÙââΩ…ëï»ÅâΩ…ëï»µÕ±Ö—î¥»¿¿Å…Ω’πëïêµ±úÅ¡‡¥ÃÅ¡‰¥»Å‹µô’±∞Å—ï·–µ…•ù°–ÅÕ°ÖëΩ‹µÕ¥ÅôΩç’ÃÈ…•πú¥»ÅôΩç’ÃÈ…•πúµÕ±Ö—î¥»¿¿ÅôΩç’ÃÈâΩ…ëï»µÕ±Ö—î¥–¿¿Å—…ÖπÕ•—•Ω∏µÖ±∞à(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÈë•ÕÖâ±ïêÙâ•πÿ¸πÕ—Ö—’ÃÄÑÙÙÄùë…Öô–úà(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄº¯(ÄÄÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄΩëµ•πÖ…ê¯((ÄÄÄÄÄÄÒë•ÿÅÿµ•òÙâ•πŸMïÕÕ•Ωπ%êàÅç±ÖÕÃÙâô±ï‡Å•—ïµÃµçïπ—ï»ÅùÖ¿¥Ãà¯(ÄÄÄÄÄÄÄÄÒëµ•π	’——Ω∏Åç±•ç¨ÙâÕÖŸï%πŸïπ—Ω…ÂÖç—ÃàÄÈ±ΩÖë•πúÙâ•πŸMÖŸï1ΩÖë•πúàÄÈë•ÕÖâ±ïêÙâ•πÿ¸πÕ—Ö—’ÃÄÑÙÙÄùë…Öô–úà¯(ÄÄÄÄÄÄÄÄÄÉ¬~J¯ÉBáB˚FFB√B˜B„FF0ÉFB√BÎF(ÄÄÄÄÄÄÄÄΩëµ•π	’——Ω∏¯((ÄÄÄÄÄÄÄÄÒëµ•π	’——Ω∏Ä(ÄÄÄÄÄÄÄÄÄÅŸÖ…•Öπ–Ùâ¡…•µÖ…‰à(ÄÄÄÄÄÄÄÄÄÅç±•ç¨ÙâÖ¡¡±Â%πŸïπ—Ω…‰àÄ(ÄÄÄÄÄÄÄÄÄÄÈ±ΩÖë•πúÙâ•πŸ¡¡±Â1ΩÖë•πúàÄ(ÄÄÄÄÄÄÄÄÄÄÈë•ÕÖâ±ïêÙâ•πÿ¸πÕ—Ö—’ÃÄÑÙÙÄùë…Öô–úà(ÄÄÄÄÄÄÄÄ¯(ÄÄÄÄÄÄÄÄÄÉärÉBFB„BÛB◊B˜B„FF0ÉFB√FFB˚B€B”B◊B˜B„F<(ÄÄÄÄÄÄÄÄΩëµ•π	’——Ω∏¯((ÄÄÄÄÄÄÄÄÒë•ÿÅç±ÖÕÃÙâ—ï·–µ·ÃÅ—ï·–µÕ±Ö—î¥‘¿¿à¯(ÄÄÄÄÄÄÄÄÄÉBsB√FFB◊F ËÉFB˚BﬂB”B√FF0ÉäHÉFBÀB◊FB„FF0ÉFB√BÎFÉäHÉBˇFB„BÛB◊B˜B„FF0∏ÉBSBÀB„B€B◊B˜B„F<ÉBˇB„F#FFFF<ÉBÎB√BËÄÒà˘•πŸïπ—Ω…Â}Öë©’Õ–Ωà¯∏(ÄÄÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄÄÄΩë•ÿ¯(ÄÄÄÄΩ—ïµ¡±Ö—î¯(ÄÄΩÕïç—•Ω∏¯(Ω—ïµ¡±Ö—î¯
+    defaultValue: '',
+  },
+  dateTo: {
+    ref: dateTo,
+    defaultValue: '',
+  },
+  productId: {
+    ref: productId,
+    defaultValue: '',
+  },
+  orderId: {
+    ref: orderId,
+    defaultValue: '',
+  },
+  workOrderId: {
+    ref: workOrderId,
+    defaultValue: '',
+  },
+  itemsPage: {
+    ref: itemsPage,
+    defaultValue: 1,
+    parse: (raw) => {
+      const value = Number(raw || 1)
+      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 1
+    },
+    serialize: (value) => (value > 1 ? String(value) : undefined),
+  },
+  itemsPerPage: {
+    ref: itemsPerPage,
+    defaultValue: 20,
+    parse: (raw) => {
+      const value = Number(raw || 20)
+      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 20
+    },
+    serialize: (value) => (value !== 20 ? String(value) : undefined),
+  },
+  movementsPage: {
+    ref: movementsPage,
+    defaultValue: 1,
+    parse: (raw) => {
+      const value = Number(raw || 1)
+      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 1
+    },
+    serialize: (value) => (value > 1 ? String(value) : undefined),
+  },
+  movementsPerPage: {
+    ref: movementsPerPage,
+    defaultValue: 20,
+    parse: (raw) => {
+      const value = Number(raw || 20)
+      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 20
+    },
+    serialize: (value) => (value !== 20 ? String(value) : undefined),
+  },
+})
+
+watch(warehouse, (value) => {
+  mWarehouse.value = value
+  invWarehouse.value = value
+})
+
+watch([deficitOnly, withReservedOnly, warehouse], () => {
+  if (tab.value !== 'items') return
+  const shouldReloadDirectly = itemsPage.value === 1
+  itemsPage.value = 1
+  clearItemsCache()
+  if (shouldReloadDirectly) loadItems()
+})
+
+watch([itemsPage, itemsPerPage], async () => {
+  if (tab.value !== 'items') return
+  await loadItems()
+})
+
+watch([dateFrom, dateTo, debouncedProductId, debouncedOrderId, debouncedWorkOrderId, mWarehouse], () => {
+  if (tab.value !== 'movements') return
+  const shouldReloadDirectly = movementsPage.value === 1
+  movementsPage.value = 1
+  if (shouldReloadDirectly) loadMovements()
+})
+
+watch([movementsPage, movementsPerPage], async () => {
+  if (tab.value !== 'movements') return
+  await loadMovements()
+})
+
+watch([warehouse, tab], async () => {
+  if (tab.value === 'items') await loadItems()
+})
+
+watch([mWarehouse, tab], async () => {
+  if (tab.value === 'movements') await loadMovements()
+})
+
+onMounted(async () => {
+  // normalize
+  if (!['BLANKS', 'FINISHED', 'DEFECT'].includes(warehouse.value)) warehouse.value = 'BLANKS'
+  if (!['BLANKS', 'FINISHED', 'DEFECT'].includes(mWarehouse.value)) mWarehouse.value = 'BLANKS'
+  if (!['BLANKS', 'FINISHED', 'DEFECT'].includes(invWarehouse.value)) invWarehouse.value = 'BLANKS'
+  if (!['items', 'movements', 'inventory'].includes(tab.value)) tab.value = 'items'
+  await loadCategories()
+  if (tab.value === 'items') await loadItems()
+  if (tab.value === 'movements') await loadMovements()
+  if (tab.value === 'inventory' && invSessionId.value) await loadInventory(invSessionId.value)
+})
+
+function setTab(t: Tab) {
+  tab.value = t
+  if (t === 'movements') mWarehouse.value = warehouse.value
+  if (t === 'inventory') invWarehouse.value = warehouse.value
+}
+
+function onWarehouseChanged() {
+  mWarehouse.value = warehouse.value
+  invWarehouse.value = warehouse.value
+  clearItemsCache()
+}
+
+function onMovementsWarehouseChanged() {
+  warehouse.value = mWarehouse.value
+  invWarehouse.value = mWarehouse.value
+}
+
+function onInvWarehouseChanged() {
+  warehouse.value = invWarehouse.value
+  mWarehouse.value = invWarehouse.value
+}
+</script>
+
+<template>
+  <section class="space-y-6">
+    <!-- Header -->
+    <AdminPageHeader 
+      title="–°–∫–ª–∞–¥" 
+      description="–û—Å—Ç–∞—Ç–∫–∏, –¥–≤–∏–∂–µ–Ω–∏—è –∏ –∏–Ω–≤–µ–Ω—Ç–∞—Ä–∏–∑–∞—Ü–∏—è" 
+      icon="üì¶"
+    />
+
+    <!-- Tabs -->
+    <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 w-full sm:w-fit overflow-x-auto">
+      <button
+        class="px-4 py-2 rounded-lg text-sm font-medium transition-all"
+        :class="tab === 'items' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'"
+        @click="setTab('items')"
+      >
+        –¢–æ–≤–∞—Ä—ã
+      </button>
+      <button
+        class="px-4 py-2 rounded-lg text-sm font-medium transition-all"
+        :class="tab === 'movements' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'"
+        @click="setTab('movements')"
+      >
+        –î–≤–∏–∂–µ–Ω–∏—è
+      </button>
+    </div>
+
+    <!-- Items Tab -->
+    <template v-if="tab === 'items'">
+      <div class="sticky top-20 z-20">
+        <AdminCard>
+        <div class="flex flex-wrap items-end gap-4">
+          <div class="flex-1 min-w-[220px]">
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–ü–æ–∏—Å–∫</label>
+            <AdminInput v-model="itemsSearch" placeholder="–ù–∞–∑–≤–∞–Ω–∏–µ –∏–ª–∏ –∞—Ä—Ç–∏–∫—É–ª" @keydown.enter="clearItemsCache(); loadItems()" />
+          </div>
+
+          <div class="min-w-[200px]">
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–ö–∞—Ç–µ–≥–æ—Ä–∏—è</label>
+            <AdminSelect
+              v-model="itemsCategoryId"
+              :options="[{ value: '', label: '–í—Å–µ –∫–∞—Ç–µ–≥–æ—Ä–∏–∏' }, ...categories.map(c => ({ value: c.id, label: c.name }))]"
+              @update:modelValue="clearItemsCache(); loadItems()"
+            />
+          </div>
+
+          <div class="flex-1 min-w-[200px]">
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–°–∫–ª–∞–¥</label>
+            <AdminSelect 
+              v-model="warehouse" 
+              @change="onWarehouseChanged"
+              :options="[
+                { value: 'BLANKS', label: '–ó–∞–≥–æ—Ç–æ–≤–∫–∏' },
+                { value: 'FINISHED', label: '–ì–æ—Ç–æ–≤–∞—è –ø—Ä–æ–¥—É–∫—Ü–∏—è' },
+                { value: 'DEFECT', label: '–ë—Ä–∞–∫' },
+              ]"
+            />
+          </div>
+
+          <label class="flex items-center gap-2 text-sm select-none px-4 py-2.5 rounded-xl border border-slate-200 bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition-colors">
+            <input v-model="deficitOnly" type="checkbox" class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" />
+            <span class="text-slate-700">–î–µ—Ñ–∏—Ü–∏—Ç</span>
+          </label>
+          <label class="flex items-center gap-2 text-sm select-none px-4 py-2.5 rounded-xl border border-slate-200 bg-white shadow-sm cursor-pointer hover:bg-slate-50 transition-colors">
+            <input v-model="withReservedOnly" type="checkbox" class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" />
+            <span class="text-slate-700">–° —Ä–µ–∑–µ—Ä–≤–æ–º</span>
+          </label>
+
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–ù–∞ —Å—Ç—Ä–∞–Ω–∏—Ü–µ</label>
+            <AdminSelect
+              :model-value="itemsPerPage"
+              @update:modelValue="itemsPerPage = Number($event)"
+              :options="[
+                { value: 20, label: '20' },
+                { value: 50, label: '50' },
+                { value: 100, label: '100' },
+              ]"
+            />
+          </div>
+
+          <AdminButton @click="clearItemsCache(); loadItems()" :loading="loading" class="ml-auto">
+            –û–±–Ω–æ–≤–∏—Ç—å
+          </AdminButton>
+          <AdminButton variant="primary" @click="openReceiptModal">
+            –ü—Ä–∏—Ö–æ–¥
+          </AdminButton>
+        </div>
+        </AdminCard>
+      </div>
+
+      <div v-if="error" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
+        <span>‚ùå</span>
+        {{ error }}
+      </div>
+
+      <AdminCard :padding="false">
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
+              <tr>
+                <th class="text-left px-5 py-3.5 font-semibold">–¢–æ–≤–∞—Ä</th>
+                <th class="text-left px-5 py-3.5 font-semibold">SKU</th>
+                <th class="text-left px-5 py-3.5 font-semibold">–¢–∏–ø</th>
+                <th class="text-right px-5 py-3.5 font-semibold">–ö–æ–ª-–≤–æ</th>
+                <th class="text-right px-5 py-3.5 font-semibold">–†–µ–∑–µ—Ä–≤</th>
+                <th class="text-right px-5 py-3.5 font-semibold">–°–≤–æ–±–æ–¥–Ω–æ</th>
+                <th class="text-right px-5 py-3.5 font-semibold">–ü—Ä–∏—Ö–æ–¥</th>
+                <th class="text-right px-5 py-3.5 font-semibold">–§–∞–∫—Ç</th>
+                <th v-if="warehouse === 'BLANKS'" class="text-left px-5 py-3.5 font-semibold">–ó–∞–∫—É–ø–∫–∞</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="loading">
+                <td class="px-5 py-12 text-center text-slate-500" :colspan="warehouse === 'BLANKS' ? 9 : 8">
+                  <div class="flex items-center justify-center gap-3">
+                    <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span>–ó–∞–≥—Ä—É–∑–∫–∞‚Ä¶</span>
+                  </div>
+                </td>
+              </tr>
+              <tr v-else-if="items.length === 0">
+                <td class="px-5 py-12 text-center text-slate-500" :colspan="warehouse === 'BLANKS' ? 9 : 8">
+                  <div class="text-4xl mb-2">üì¶</div>
+                  <div>–¢–æ–≤–∞—Ä—ã –Ω–µ –Ω–∞–π–¥–µ–Ω—ã</div>
+                </td>
+              </tr>
+              <tr v-for="it in items" :key="it.product.id" class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors">
+                <td class="px-5 py-4">
+                  <div class="font-semibold text-slate-900">{{ it.product.name }}</div>
+                  <div class="text-xs text-slate-500">ID: {{ it.product.id }} ¬∑ {{ whLabel(warehouse) }}</div>
+                </td>
+                <td class="px-5 py-4 text-slate-600">{{ it.product.sku }}</td>
+                <td class="px-5 py-4 text-slate-600">{{ it.product.kind }}</td>
+                <td class="px-5 py-4 text-right font-medium text-slate-900">{{ it.qty }}</td>
+                <td class="px-5 py-4 text-right text-amber-600 font-medium">{{ it.reserved }}</td>
+                <td class="px-5 py-4 text-right font-bold text-slate-900">{{ it.free }}</td>
+                <td class="px-5 py-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <input
+                      v-model.number="row(it.product.id).receiveQty"
+                      type="number"
+                      min="0"
+                      class="w-20 border border-slate-200 rounded-lg px-2 py-1 text-right"
+                    />
+                    <button
+                      class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs"
+                      @click="quickReceive(it.product.id)"
+                    >
+                      +
+                    </button>
+                  </div>
+                </td>
+                <td class="px-5 py-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <input
+                      v-model.number="row(it.product.id).actualQty"
+                      type="number"
+                      min="0"
+                      class="w-20 border border-slate-200 rounded-lg px-2 py-1 text-right"
+                    />
+                    <button
+                      class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs"
+                      @click="quickSetActual(it.product.id, it.qty)"
+                    >
+                      –û–ö
+                    </button>
+                  </div>
+                </td>
+                <td v-if="warehouse === 'BLANKS'" class="px-5 py-4">
+                  <AdminStatusBadge 
+                    :status="it.purchaseNeeded ? 'deficit' : 'ok'" 
+                    :map="{ 
+                      deficit: { label: '–ù—É–∂–Ω–æ', color: 'amber' }, 
+                      ok: { label: '–û–∫', color: 'green' } 
+                    }"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="md:hidden divide-y divide-slate-100">
+          <div v-if="loading" class="px-5 py-12 text-center text-slate-500">
+            <div class="flex items-center justify-center gap-3">
+              <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+              </svg>
+              <span>–ó–∞–≥—Ä—É–∑–∫–∞‚Ä¶</span>
+            </div>
+          </div>
+          <div v-else-if="items.length === 0" class="px-5 py-12 text-center text-slate-500">
+            <div class="text-4xl mb-2">üì¶</div>
+            <div>–¢–æ–≤–∞—Ä—ã –Ω–µ –Ω–∞–π–¥–µ–Ω—ã</div>
+          </div>
+          <div v-for="it in items" :key="it.product.id" class="p-4 space-y-2">
+            <div class="font-semibold text-slate-900">{{ it.product.name }}</div>
+            <div class="text-xs text-slate-500">ID: {{ it.product.id }} ¬∑ SKU: {{ it.product.sku || '‚Äî' }}</div>
+            <div class="text-xs text-slate-500">{{ whLabel(warehouse) }} ¬∑ {{ it.product.kind || '‚Äî' }}</div>
+            <div class="grid grid-cols-3 gap-2 text-sm">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500">–ö–æ–ª-–≤–æ</div>
+                <div class="font-semibold text-slate-900">{{ it.qty }}</div>
+              </div>
+              <div class="rounded-xl border border-amber-200 bg-amber-50/50 px-2 py-2 text-center">
+                <div class="text-[11px] uppercase tracking-wide text-amber-700">–†–µ–∑–µ—Ä–≤</div>
+                <div class="font-semibold text-amber-700">{{ it.reserved }}</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500">–°–≤–æ–±–æ–¥–Ω–æ</div>
+                <div class="font-bold text-slate-900">{{ it.free }}</div>
+              </div>
+            </div>
+            <div v-if="warehouse === 'BLANKS'" class="pt-1">
+              <AdminStatusBadge 
+                :status="it.purchaseNeeded ? 'deficit' : 'ok'" 
+                :map="{ 
+                  deficit: { label: '–ù—É–∂–Ω–æ', color: 'amber' }, 
+                  ok: { label: '–û–∫', color: 'green' } 
+                }"
+              />
+            </div>
+          </div>
+        </div>
+      </AdminCard>
+
+      <AdminCard v-if="itemsTotalPages > 1">
+        <AdminPagination
+          v-model:page="itemsPage"
+          :total-pages="itemsTotalPages"
+          :total-items="itemsTotal"
+          :per-page="itemsPerPage"
+        />
+      </AdminCard>
+
+      <div v-if="receiptModalOpen" class="fixed inset-0 z-[1200] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/30" @click="receiptModalOpen = false"></div>
+        <div class="relative w-full max-w-md rounded-2xl border border-gray-200 bg-white shadow-xl p-4 space-y-3">
+          <div class="text-sm font-semibold">–ü—Ä–∏—Ö–æ–¥</div>
+          <div class="text-xs text-gray-500">–í—ã–±–µ—Ä–∏—Ç–µ —Ç–æ–≤–∞—Ä –∏ –∫–æ–ª–∏—á–µ—Å—Ç–≤–æ, —á—Ç–æ–±—ã –¥–æ–±–∞–≤–∏—Ç—å –æ—Å—Ç–∞—Ç–æ–∫ –Ω–∞ —Ç–µ–∫—É—â–∏–π —Å–∫–ª–∞–¥.</div>
+
+          <AdminSelect
+            v-model="receiptProductId"
+            :options="items.map(it => ({ value: it.product.id, label: `${it.product.name} (${it.product.sku || '‚Äî'})` }))"
+          />
+
+          <AdminInput v-model="receiptQty" type="number" placeholder="–ö–æ–ª–∏—á–µ—Å—Ç–≤–æ" />
+          <AdminInput v-model="receiptNote" placeholder="–ö–æ–º–º–µ–Ω—Ç–∞—Ä–∏–π (–Ω–µ–æ–±—è–∑–∞—Ç–µ–ª—å–Ω–æ)" />
+
+          <div class="flex items-center justify-end gap-2">
+            <AdminButton @click="receiptModalOpen = false">–û—Ç–º–µ–Ω–∞</AdminButton>
+            <AdminButton variant="primary" @click="submitReceiptModal">–ü—Ä–æ–≤–µ—Å—Ç–∏</AdminButton>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Movements Tab -->
+    <template v-else-if="tab === 'movements'">
+      <div class="sticky top-20 z-20">
+        <AdminCard>
+        <div class="flex flex-wrap items-end gap-4">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–°–∫–ª–∞–¥</label>
+            <AdminSelect 
+              v-model="mWarehouse" 
+              @change="onMovementsWarehouseChanged"
+              :options="[
+                { value: 'BLANKS', label: '–ó–∞–≥–æ—Ç–æ–≤–∫–∏' },
+                { value: 'FINISHED', label: '–ì–æ—Ç–æ–≤–∞—è –ø—Ä–æ–¥—É–∫—Ü–∏—è' },
+                { value: 'DEFECT', label: '–ë—Ä–∞–∫' },
+              ]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–î–∞—Ç–∞ —Å</label>
+            <AdminInput v-model="dateFrom" type="date" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–î–∞—Ç–∞ –ø–æ</label>
+            <AdminInput v-model="dateTo" type="date" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">Product ID</label>
+            <AdminInput v-model="productId" placeholder="–Ω–∞–ø—Ä–∏–º–µ—Ä 12" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–ó–∞–∫–∞–∑</label>
+            <AdminInput v-model="orderId" placeholder="#" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">WO</label>
+            <AdminInput v-model="workOrderId" placeholder="#" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–ù–∞ —Å—Ç—Ä–∞–Ω–∏—Ü–µ</label>
+            <AdminSelect
+              :model-value="movementsPerPage"
+              @update:modelValue="movementsPerPage = Number($event)"
+              :options="[
+                { value: 20, label: '20' },
+                { value: 50, label: '50' },
+                { value: 100, label: '100' },
+              ]"
+            />
+          </div>
+
+          <AdminButton @click="loadMovements({ force: true })" :loading="movementsLoading" class="ml-auto">
+            –û–±–Ω–æ–≤–∏—Ç—å
+          </AdminButton>
+        </div>
+        </AdminCard>
+      </div>
+
+      <div v-if="movementsError" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
+        <span>‚ùå</span>
+        {{ movementsError }}
+      </div>
+
+      <AdminCard :padding="false">
+        <div v-if="movementsLoading" class="px-5 py-12 text-center text-slate-500">
+          <div class="flex items-center justify-center gap-3">
+            <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            <span>–ó–∞–≥—Ä—É–∑–∫–∞‚Ä¶</span>
+          </div>
+        </div>
+        <div v-else-if="movements.length === 0" class="px-5 py-12 text-center text-slate-500">
+          <div class="text-4xl mb-2">üîÑ</div>
+          <div>–î–≤–∏–∂–µ–Ω–∏—è –Ω–µ –Ω–∞–π–¥–µ–Ω—ã</div>
+        </div>
+
+        <div v-else class="divide-y divide-slate-100">
+          <div v-for="m in movements" :key="m.id" class="px-5 py-4 hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-xs font-medium" :class="typeBadgeClass(m.type)">
+                    {{ typeLabel(m.type) }}
+                  </span>
+                  <span class="font-bold text-slate-900">{{ m.qty }}</span>
+                  <span class="text-slate-400">¬∑</span>
+                  <span class="font-medium text-slate-700 truncate">{{ m.product?.name || ('product#' + m.productId) }}</span>
+                  <span v-if="m.product?.article" class="text-xs text-slate-500">SKU: {{ m.product.article }}</span>
+                </div>
+
+                <div class="mt-2 text-xs text-slate-500 flex flex-wrap items-center gap-2">
+                  <span>{{ new Date(m.createdAt).toLocaleString() }}</span>
+                  <span class="text-slate-300">¬∑</span>
+                  <span>{{ whLabel(m.warehouse) }}</span>
+                  <template v-if="m.orderId">
+                    <span class="text-slate-300">¬∑</span>
+                    <NuxtLink class="text-slate-700 hover:underline" :to="{ path: '/admin/orders', query: { q: String(m.orderId) } }">
+                      –ó–∞–∫–∞–∑ #{{ m.orderId }}
+                    </NuxtLink>
+                  </template>
+                  <template v-if="m.workOrderId">
+                    <span class="text-slate-300">¬∑</span>
+                    <NuxtLink class="text-slate-700 hover:underline" :to="{ path: '/admin/production', query: { q: String(m.workOrderId) } }">
+                      WO #{{ m.workOrderId }}
+                    </NuxtLink>
+                  </template>
+                  <template v-if="m.user">
+                    <span class="text-slate-300">¬∑</span>
+                    <span>by {{ m.user?.name || m.user?.email }}</span>
+                  </template>
+                  <template v-if="m.note">
+                    <span class="text-slate-300">¬∑</span>
+                    <span class="truncate">{{ m.note }}</span>
+                  </template>
+                </div>
+              </div>
+
+              <div class="text-xs text-slate-400 whitespace-nowrap">#{{ m.id }}</div>
+            </div>
+          </div>
+        </div>
+      </AdminCard>
+
+      <AdminCard v-if="movementsTotalPages > 1">
+        <AdminPagination
+          v-model:page="movementsPage"
+          :total-pages="movementsTotalPages"
+          :total-items="movementsTotal"
+          :per-page="movementsPerPage"
+        />
+      </AdminCard>
+    </template>
+
+    <!-- Inventory Tab -->
+    <template v-else>
+      <div class="sticky top-20 z-20">
+        <AdminCard>
+        <div class="flex flex-wrap items-end gap-4">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1 font-medium uppercase tracking-wide">–°–∫–ª–∞–¥</label>
+            <AdminSelect 
+              v-model="invWarehouse" 
+              @change="onInvWarehouseChanged"
+              :options="[
+                { value: 'BLANKS', label: '–ó–∞–≥–æ—Ç–æ–≤–∫–∏' },
+                { value: 'FINISHED', label: '–ì–æ—Ç–æ–≤–∞—è –ø—Ä–æ–¥—É–∫—Ü–∏—è' },
+                { value: 'DEFECT', label: '–ë—Ä–∞–∫' },
+              ]"
+            />
+          </div>
+
+          <AdminButton variant="primary" @click="createInventory" :loading="invLoading">
+            –°–æ–∑–¥–∞—Ç—å –∏–Ω–≤–µ–Ω—Ç–∞—Ä–∏–∑–∞—Ü–∏—é
+          </AdminButton>
+
+          <AdminButton v-if="invSessionId" @click="loadInventory(invSessionId)" :loading="invLoading">
+            –û–±–Ω–æ–≤–∏—Ç—å
+          </AdminButton>
+
+          <div v-if="inv" class="ml-auto flex items-center gap-2 text-sm text-slate-600 bg-slate-100 px-3 py-2 rounded-xl">
+            <span>–°–µ—Å—Å–∏—è #{{ inv.id }}</span>
+            <AdminStatusBadge :status="inv.status" :map="{ draft: { label: '–ß–µ—Ä–Ω–æ–≤–∏–∫', color: 'amber' }, applied: { label: '–ü—Ä–∏–º–µ–Ω–µ–Ω–æ', color: 'green' } }" />
+            <span>{{ whLabel(inv.warehouse?.code) }}</span>
+          </div>
+        </div>
+        </AdminCard>
+      </div>
+
+      <div v-if="invToast" class="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 flex items-center gap-2">
+        <span>‚úÖ</span>
+        {{ invToast }}
+      </div>
+      <div v-if="invError" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 flex items-center gap-2">
+        <span>‚ùå</span>
+        {{ invError }}
+      </div>
+
+      <div v-if="invWarnings.length" class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700 flex items-center gap-2">
+        <span>‚ö†Ô∏è</span>
+        –ï—Å—Ç—å –ø–æ–∑–∏—Ü–∏–∏, –≥–¥–µ <b>–§–∞–∫—Ç &lt; –†–µ–∑–µ—Ä–≤</b>: {{ invWarnings.length }}
+      </div>
+
+      <AdminCard :padding="false">
+        <div v-if="invLoading" class="px-5 py-12 text-center text-slate-500">
+          <div class="flex items-center justify-center gap-3">
+            <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            <span>–ó–∞–≥—Ä—É–∑–∫–∞‚Ä¶</span>
+          </div>
+        </div>
+        <div v-else-if="!invSessionId" class="px-5 py-12 text-center text-slate-500">
+          <div class="text-4xl mb-2">üìä</div>
+          <div>–°–æ–∑–¥–∞–π —Å–µ—Å—Å–∏—é –∏–Ω–≤–µ–Ω—Ç–∞—Ä–∏–∑–∞—Ü–∏–∏ ‚Äî —Å–∏—Å—Ç–µ–º–∞ —Å–¥–µ–ª–∞–µ—Ç snapshot –æ—Å—Ç–∞—Ç–∫–æ–≤</div>
+        </div>
+        <div v-else>
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-xs text-slate-600 uppercase tracking-wide">
+              <tr>
+                <th class="text-left px-5 py-3.5 font-semibold">–¢–æ–≤–∞—Ä</th>
+                <th class="text-right px-5 py-3.5 font-semibold">–°–∏—Å—Ç–µ–º–∞</th>
+                <th class="text-right px-5 py-3.5 font-semibold">–†–µ–∑–µ—Ä–≤</th>
+                <th class="text-right px-5 py-3.5 font-semibold">–§–∞–∫—Ç</th>
+                <th class="text-right px-5 py-3.5 font-semibold">Œî</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="invLines.length === 0">
+                <td class="px-5 py-12 text-center text-slate-500" colspan="5">
+                  <div class="text-4xl mb-2">üìä</div>
+                  <div>–ù–µ—Ç –ø–æ–∑–∏—Ü–∏–π</div>
+                </td>
+              </tr>
+              <tr
+                v-for="l in invLines"
+                :key="l.id"
+                class="border-t border-slate-100 hover:bg-slate-50/70 transition-colors"
+                :class="l.warningFactLessThanReserved ? 'bg-amber-50/50' : ''"
+              >
+                <td class="px-5 py-4">
+                  <div class="font-semibold text-slate-900">{{ l.product?.name || ('product#' + l.productId) }}</div>
+                  <div class="text-xs text-slate-500">ID: {{ l.productId }} ¬∑ SKU: {{ l.product?.sku }}</div>
+                </td>
+                <td class="px-5 py-4 text-right font-medium text-slate-700">{{ l.systemQty }}</td>
+                <td class="px-5 py-4 text-right text-amber-600 font-medium">{{ l.reserved }}</td>
+                <td class="px-5 py-4 text-right">
+                  <input
+                    v-model.number="l.factQty"
+                    type="number"
+                    min="0"
+                    class="border border-slate-200 rounded-lg px-3 py-2 w-24 text-right shadow-sm focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition-all"
+                    :disabled="inv?.status !== 'draft'"
+                  />
+                </td>
+                <td class="px-5 py-4 text-right font-bold" :class="Number(l.delta) < 0 ? 'text-red-600' : 'text-emerald-600'">
+                  {{ l.factQty == null ? '‚Äî' : l.delta }}
+                </td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+
+          <div class="md:hidden divide-y divide-slate-100">
+            <div v-if="invLines.length === 0" class="px-5 py-12 text-center text-slate-500">
+              <div class="text-4xl mb-2">üìä</div>
+              <div>–ù–µ—Ç –ø–æ–∑–∏—Ü–∏–π</div>
+            </div>
+            <div
+              v-for="l in invLines"
+              :key="l.id"
+              class="p-4 space-y-2"
+              :class="l.warningFactLessThanReserved ? 'bg-amber-50/50' : ''"
+            >
+              <div class="font-semibold text-slate-900">{{ l.product?.name || ('product#' + l.productId) }}</div>
+              <div class="text-xs text-slate-500">ID: {{ l.productId }} ¬∑ SKU: {{ l.product?.sku || '‚Äî' }}</div>
+              <div class="grid grid-cols-3 gap-2 text-sm">
+                <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
+                  <div class="text-[11px] uppercase tracking-wide text-slate-500">–°–∏—Å—Ç–µ–º–∞</div>
+                  <div class="font-semibold text-slate-900">{{ l.systemQty }}</div>
+                </div>
+                <div class="rounded-xl border border-amber-200 bg-amber-50/50 px-2 py-2 text-center">
+                  <div class="text-[11px] uppercase tracking-wide text-amber-700">–†–µ–∑–µ—Ä–≤</div>
+                  <div class="font-semibold text-amber-700">{{ l.reserved }}</div>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-center">
+                  <div class="text-[11px] uppercase tracking-wide text-slate-500">Œî</div>
+                  <div class="font-bold" :class="Number(l.delta) < 0 ? 'text-red-600' : 'text-emerald-600'">
+                    {{ l.factQty == null ? '‚Äî' : l.delta }}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wide text-slate-500 mb-1">–§–∞–∫—Ç</label>
+                <input
+                  v-model.number="l.factQty"
+                  type="number"
+                  min="0"
+                  class="border border-slate-200 rounded-lg px-3 py-2 w-full text-right shadow-sm focus:ring-2 focus:ring-slate-200 focus:border-slate-400 transition-all"
+                  :disabled="inv?.status !== 'draft'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </AdminCard>
+
+      <div v-if="invSessionId" class="flex items-center gap-3">
+        <AdminButton @click="saveInventoryFacts" :loading="invSaveLoading" :disabled="inv?.status !== 'draft'">
+          üíæ –°–æ—Ö—Ä–∞–Ω–∏—Ç—å —Ñ–∞–∫—Ç
+        </AdminButton>
+
+        <AdminButton 
+          variant="primary"
+          @click="applyInventory" 
+          :loading="invApplyLoading" 
+          :disabled="inv?.status !== 'draft'"
+        >
+          ‚úÖ –ü—Ä–∏–º–µ–Ω–∏—Ç—å —Ä–∞—Å—Ö–æ–∂–¥–µ–Ω–∏—è
+        </AdminButton>
+
+        <div class="text-xs text-slate-500">
+          –ú–∞—Å—Ç–µ—Ä: —Å–æ–∑–¥–∞—Ç—å ‚Üí —Å–≤–µ—Ä–∏—Ç—å —Ñ–∞–∫—Ç ‚Üí –ø—Ä–∏–º–µ–Ω–∏—Ç—å. –î–≤–∏–∂–µ–Ω–∏—è –ø–∏—à—É—Ç—Å—è –∫–∞–∫ <b>inventory_adjust</b>.
+        </div>
+      </div>
+    </template>
+  </section>
+</template>

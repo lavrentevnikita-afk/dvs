@@ -397,7 +397,1539 @@ export class CatalogService implements OnModuleInit {
 
   private applySpecsFilters(qb: any, query: GetProductsQueryDto) {
     const specFilters = this.safeJson<Record<string, string[]>>(query.specs, {})
-    const ranges = t×õêÚ$z{-®éÜj×p ¢6öç7B&WòÒÖævW"òÖævW"ævWE&W÷6—F÷'’…&öGV7B’¢F†—2ç&öGV7G5&Wğ¢òòÔ‚‡7Æ—E÷'B†'F–6ÆRÂrÒrÃ"“£¦–çB’v†W&R7Æ—E÷'B†'F–6ÆRÂrÒrÃ“Ó§&0¢6öç7B&÷rÒv—B&Wğ¢æ7&VFUVW'”'V–ÆFW"‚wr¢ç6VÆV7B‚$Ô‚„45B„åTÄÄ”b‡7Æ—E÷'B‡æ'F–6ÆRÂrÒrÂ"’Ârr’2–çB’’"ÂvÖ†çVÒr¢çv†W&R‚'7Æ—E÷'B‡æ'F–6ÆRÂrÒrÂ’Ò§&2"Â²&2Ò¢ææEv†W&R‚'æ'F–6ÆRâuå³Ó•Ò²Õ³Ó•Ò²r"¢ævWE&töæR‚ ¢6öç7BÖ†çVÒÒçVÖ&W"‡&÷sòæÖ†çVÒóò&÷sòæÖ†çVÒ’ÇÂ ¢&WGW&âÖ†çVÒ²¢Ğ ¢7–æ27&VFU&öGV7B†GFó¢7&VFU&öGV7DGFòÂW6W$–C¢çVÖ&W"ÂçVÆÂÒçVÆÂ’°¢6öç7B6FVv÷'’Òv—BF†—2æ6FVv÷&–W5&Wòæf–æDöæR‡²v†W&S¢²–C¢GFòæ6FVv÷'”–BÒÒ¢–b‚6FVv÷'’’F‡&÷ræWræ÷Df÷VæDW†6WF–öâ‚t6FVv÷'’æ÷Bf÷VæBr ¢6öç7B6—G’ÒGFòæ6—G’ò7G&–ær†GFòæ6—G’’çG&–Ò‚’çFõWW$66R‚’¢çVÆÀ¢6öç7B'F–6ÆU&rÒ7G&–ær‚†GFò2ç’’æ'F–6ÆRÇÂrr’çG&–Ò‚¢6öç7B'F–6ÆRÒ'F–6ÆU&rò'F–6ÆU&r¢†v—BF†—2ç&W6W'fTæW‡D'F–6ÆR†6—G’’’æ'F–6ÆP ¢6öç7BFW6—&VE6ÇVrÒ7G&–ær‚†GFò2ç’’ç6ÇVrÇÂGFòææÖRÇÂrr’çG&–Ò‚¢6öç7B6ÇVrÒv—BF†—2æÖ¶UVæ—VU&öGV7E6ÇVr†FW6—&VE6ÇVr ¢6öç7B&öGV7BÒF†—2ç&öGV7G5&Wòæ7&VFR‡°¢6ÇVrÀ¢æÖS¢GFòææÖRÀ¢'F–6ÆRÀ¢&–6S¢GFòç&–6RÀ¢òòçVÆÆ&ÆR–âD#²öÖ—Bv†Vâæ÷B&÷f–FV@¢vV–v‡C¢GFòçvV–v‡BÀ¢6—G’À¢FW67&—F–öã¢GFòæFW67&—F–öâóòçVÆÂÀ¢7V73¢GFòç7V72óòçVÆÂÀ¢—4f–Æ&ÆS¢GFòæ—4f–Æ&ÆRóòG'VRÀ¢—47F—fS¢GFòæ—47F—fRóòG'VRÀ¢¶–æC¢†GFòæ¶–æBÓÓÒv&Ææ²rÇÂGFòæ¶–æBÓÓÒvf–æ—6†VBr’òGFòæ¶–æB¢vf–æ—6†VBrÀ¢6FVv÷'’À¢÷VÆ&—G“¢À¢Ò ¢v—BF†—2ç&öGV7G5&Wòç6fR‡&öGV7B ¢òò
-İ-ò#¢*µ7Fö6²-]=M=]--=],+²(	B--íí}MİR-í­‚7Fö6²G“Ó ¢6öç7B¶–æBÒ‡&öGV7B2ç’’æ¶–æBÓÓÒv&Ææ²ròv&Ææ²r¢vf–æ—6†VBp¢6öç7BF&vWEv&V†÷W6RÒ¶–æBÓÓÒv&Ææ²ròt$T„õU4Uô4ôDU2ä$Ääµ2¢t$T„õU4Uô4ôDU2äd”ä•4„T@¢v—BF†—2æVç7W&U7Fö6µ&÷r‡&öGV7BÂF&vWEv&V†÷W6R ¢v—BF†—2çw&—FTVF—B‡W6W$–BÂv6FÆörç&öGV7Bæ7&VFRrÂw&öGV7BrÂ°¢&öGV7D–C¢&öGV7Bæ–BÀ¢æÖS¢&öGV7BææÖRÀ¢6ÇVs¢&öGV7Bç6ÇVrÀ¢'F–6ÆS¢&öGV7Bæ'F–6ÆRÀ¢Ò¢6öç7B6fVBÒv—BF†—2ç&öGV7G5&Wòæf–æDöæR‡²v†W&S¢²–C¢&öGV7Bæ–BÒÂ&VÆF–öç3¢²v6FVv÷'’rÂv–ÖvW2uÒÒ¢&WGW&â²&öGV7C¢6fVBĞ¢Ğ ¢7–æ2WFFU&öGV7B†–C¢çVÖ&W"ÂGFó¢WFFU&öGV7DGFòÂW6W$–C¢çVÖ&W"ÂçVÆÂÒçVÆÂ’°¢6öç7B&öGV7BÒv—BF†—2ç&öGV7G5&Wòæf–æDöæR‡²v†W&S¢²–BÒÂ&VÆF–öç3¢²v6FVv÷'’rÂv–ÖvW2uÒÒ¢–b‚&öGV7B’F‡&÷ræWræ÷Df÷VæDW†6WF–öâ‚u&öGV7Bæ÷Bf÷VæBr ¢6öç7B&Vf÷&S¢ç’Ò°¢6ÇVs¢&öGV7Bç6ÇVrÀ¢æÖS¢&öGV7BææÖRÀ¢'F–6ÆS¢&öGV7Bæ'F–6ÆRÀ¢&–6S¢&öGV7Bç&–6RÀ¢vV–v‡C¢&öGV7BçvV–v‡BÀ¢6—G“¢&öGV7Bæ6—G’À¢FW67&—F–öã¢&öGV7BæFW67&—F–öâÀ¢7V73¢&öGV7Bç7V72À¢—4f–Æ&ÆS¢&öGV7Bæ—4f–Æ&ÆRÀ¢—47F—fS¢&öGV7Bæ—47F—fRÀ¢&6†—fVC¢‡&öGV7B2ç’’æ&6†—fVBóòfÇ6RÀ¢¶–æC¢&öGV7Bæ¶–æBÀ¢6FVv÷'”–C¢&öGV7Bæ6FVv÷'“òæ–BóòçVÆÂÀ¢Ğ ¢–b‡G—VöbGFòç6ÇVrÓÓÒw7G&–ærr’°¢6öç7BFW6—&VBÒ7G&–ær†GFòç6ÇVrÇÂrr’çG&–Ò‚’ÇÂ&öGV7Bç6ÇVp¢&öGV7Bç6ÇVrÒv—BF†—2æÖ¶UVæ—VU&öGV7E6ÇVr†FW6—&VBÂ–B¢Ğ¢–b‡G—VöbGFòææÖRÓÓÒw7G&–ærr’&öGV7BææÖRÒGFòææÖP¢–b‡G—VöbGFòæ'F–6ÆRÓÓÒw7G&–ærr’&öGV7Bæ'F–6ÆRÒGFòæ'F–6ÆP¢–b‡G—VöbGFòç&–6RÓÓÒw7G&–ærr’&öGV7Bç&–6RÒGFòç&–6P¢–b†GFòçvV–v‡BÓÒVæFVf–æVB’&öGV7BçvV–v‡BÒGFòçvV–v‡@¢–b†GFòæ6—G’ÓÒVæFVf–æVB’&öGV7Bæ6—G’ÒGFòæ6—G’ò7G&–ær†GFòæ6—G’’çG&–Ò‚’çFõWW$66R‚’¢çVÆÀ¢–b†GFòæFW67&—F–öâÓÒVæFVf–æVB’&öGV7BæFW67&—F–öâÒGFòæFW67&—F–öâóòçVÆÀ¢–b†GFòç7V72ÓÒVæFVf–æVB’&öGV7Bç7V72ÒGFòç7V72óòçVÆÀ¢–b‡G—VöbGFòæ—4f–Æ&ÆRÓÓÒv&ööÆVâr’&öGV7Bæ—4f–Æ&ÆRÒGFòæ—4f–Æ&ÆP¢–b‡G—Vöb†GFò2ç’’æ—47F—fRÓÓÒv&ööÆVâr’&öGV7Bæ—47F—fRÒ†GFò2ç’’æ—47F—fP¢–b‡G—Vöb†GFò2ç’’æ&6†—fVBÓÓÒv&ööÆVâr’‡&öGV7B2ç’’æ&6†—fVBÒ†GFò2ç’’æ&6†—fV@¢–b‡G—Vöb†GFò2ç’’æ¶–æBÓÓÒw7G&–ærr’°¢6öç7B²Ò7G&–ær‚†GFò2ç’’æ¶–æBÇÂrr’çG&–Ò‚’2ç¢–b†²ÓÓÒv&Ææ²rÇÂ²ÓÓÒvf–æ—6†VBr’&öGV7Bæ¶–æBÒ°¢Ğ ¢–b‚†GFò2ç’’æ6FVv÷'”–BÓÒVæFVf–æVB’°¢6öç7BæW‡D6FVv÷'”–BÒçVÖ&W"‚†GFò2ç’’æ6FVv÷'”–B¢–b„çVÖ&W"æ—4f–æ—FR†æW‡D6FVv÷'”–B’bbæW‡D6FVv÷'”–Bâ’°¢6öç7B6FVv÷'’Òv—BF†—2æ6FVv÷&–W5&Wòæf–æDöæR‡²v†W&S¢²–C¢æW‡D6FVv÷'”–BÒÒ¢–b‚6FVv÷'’’F‡&÷ræWræ÷Df÷VæDW†6WF–öâ‚t6FVv÷'’æ÷Bf÷VæBr¢&öGV7Bæ6FVv÷'’Ò6FVv÷'¢ÒVÇ6R°¢²‡&öGV7B2ç’’æ6FVv÷'’ÒçVÆÀ¢Ğ¢Ğ ¢6öç7BgFW#¢ç’Ò°¢6ÇVs¢&öGV7Bç6ÇVrÀ¢æÖS¢&öGV7BææÖRÀ¢'F–6ÆS¢&öGV7Bæ'F–6ÆRÀ¢&–6S¢&öGV7Bç&–6RÀ¢vV–v‡C¢&öGV7BçvV–v‡BÀ¢6—G“¢&öGV7Bæ6—G’À¢FW67&—F–öã¢&öGV7BæFW67&—F–öâÀ¢7V73¢&öGV7Bç7V72À¢—4f–Æ&ÆS¢&öGV7Bæ—4f–Æ&ÆRÀ¢—47F—fS¢&öGV7Bæ—47F—fRÀ¢&6†—fVC¢‡&öGV7B2ç’’æ&6†—fVBóòfÇ6RÀ¢¶–æC¢&öGV7Bæ¶–æBÀ¢6FVv÷'”–C¢&öGV7Bæ6FVv÷'“òæ–BóòçVÆÂÀ¢Ğ ¢v—BF†—2ç&öGV7G5&Wòç6fR‡&öGV7B ¢òòVF—Bf–VÆBÖÆWfVÂ6†ævW0¢6öç7Bf–VÆG2Òö&¦V7Bæ¶W—2†gFW"¢f÷"†6öç7Bf–VÆBöbf–VÆG2’°¢6öç7BÒgFW%¶f–VÆEĞ¢6öç7B"Ò&Vf÷&U¶f–VÆEĞ¢6öç7B6†ævVBÒ¥4ôâç7G&–æv–g’†’ÓÒ¥4ôâç7G&–æv–g’†"¢–b‚6†ævVB’6öçF–çVP¢v—BF†—2çw&—FTVF—B‡W6W$–BÂv6FÆörç&öGV7BçWFFRrÂw&öGV7BrÂ°¢&öGV7D–C¢–BÀ¢f–VÆBÀ¢g&öÓ¢"À¢Fó¢À¢Ò¢Ğ ¢6öç7B6fVBÒv—BF†—2ç&öGV7G5&Wòæf–æDöæR‡²v†W&S¢²–BÒÂ&VÆF–öç3¢²v6FVv÷'’rÂv–ÖvW2uÒÒ¢&WGW&â²&öGV7C¢6fVBĞ¢Ğ ¢ ¦7–æ2FVÆWFU&öGV7B†–C¢çVÖ&W"ÂW6W$–C¢çVÖ&W"ÂçVÆÂÒçVÆÂ’°¢òò&6·v&BÖ6ö×F–&ÆS¢DTÄUDRæ÷r&6†—fW2&öGV7B–ç7FVBöb†&BFVÆWFRà¢6öç7B&öGV7BÒv—BF†—2ç&öGV7G5&Wòæf–æDöæR‡²v†W&S¢²–BÒÂ&VÆF–öç3¢²v–ÖvW2uÒÒ¢–b‚&öGV7B’F‡&÷ræWræ÷Df÷VæDW†6WF–öâ‚u&öGV7Bæ÷Bf÷VæBr ¢–b‚‡&öGV7B2ç’’æ&6†—fVB’°¢&WGW&â²ö³¢G'VRÂÇ&VG“¢G'VRĞ¢Ğ ¢òò6ögBwV&C¢–b&öGV7B—2&VfW&Væ6VB–â÷&FW'2÷"†27Fö6²ÂFòæ÷BÆÆ÷r†&BFVÆWF–öâà¢òòvR&6†—fR–ç7FVBÂ6ò†—7F÷'’öæÇ—F–72&VÖ–â–çF7Bà¢²‡&öGV7B2ç’’æ&6†—fVBÒG'VP¢v—BF†—2ç&öGV7G5&Wòç6fR‡&öGV7B ¢v—BF†—2çw&—FTVF—B‡W6W$–BÂv6FÆörç&öGV7Bæ&6†—fRrÂw&öGV7BrÂ°¢&öGV7D–C¢–BÀ¢æÖS¢&öGV7BææÖRÀ¢6ÇVs¢&öGV7Bç6ÇVrÀ¢'F–6ÆS¢&öGV7Bæ'F–6ÆRÀ¢Ò ¢&WGW&â²ö³¢G'VRĞ¢Ğ ¢ò¢ ¢¢
-í}M"­½íÒ-í-­¢}]İí-¢­½"r­-½í=“ ¢¢Òİí-½’6ÇVr-½’²Ö6÷’¢¢Òİí-½’'F–6ÆR}]]râââ¢¢Ò—47F—fRÒfÇ6P¢¢ğ¢7–æ26ÆöæU&öGV7B€¢–C¢çVÖ&W"À¢W6W$–C¢çVÖ&W"ÂçVÆÂÒçVÆÂÀ¢÷G3ó¢²f–VÆG3ó¢7G&–æuµÓ²–æ6ÇVFT–ÖvW3ó¢&ööÆVâÒÀ¢’°¢6öç7B7&2Òv—BF†—2ç&öGV7G5&Wòæf–æDöæR‡²v†W&S¢²–BÒÂ&VÆF–öç3¢²v6FVv÷'’rÂv–ÖvW2uÒÒ¢–b‚7&2’F‡&÷ræWræ÷Df÷VæDW†6WF–öâ‚u&öGV7Bæ÷Bf÷VæBr ¢6öç7BÆÆ÷vVDf–VÆG2ÒæWr6WB…°¢væÖRrÀ¢w&–6RrÀ¢wvV–v‡BrÀ¢v6—G’rÀ¢v6FVv÷'”–BrÀ¢v—4f–Æ&ÆRrÀ¢v¶–æBrÀ¢vFW67&—F–öârÀ¢w7V72rÀ¢Ò¢6öç7Bf–VÆG2Ò'&’æ—4'&’†÷G3òæf–VÆG2¢ò÷G2æf–VÆG2æf–ÇFW"‚†b’ÓâÆÆ÷vVDf–VÆG2æ†2…7G&–ær†b’’¢¢'&’æg&öÒ†ÆÆ÷vVDf–VÆG2¢6öç7B6†÷VÆD6÷’Ò†c¢7G&–ær’Óâf–VÆG2æ–æ6ÇVFW2†b¢6öç7B–æ6ÇVFT–ÖvW2Ò÷G3òæ–æ6ÇVFT–ÖvW2ÓÒVæFVf–æVBò÷G2æ–æ6ÇVFT–ÖvW2¢G'VP ¢6öç7B6—G’Ò7&2æ6—G’ò7G&–ær‡7&2æ6—G’’çG&–Ò‚’çFõWW$66R‚’¢çVÆÀ¢6öç7B'F–6ÆRÒ†v—BF†—2ç&W6W'fTæW‡D'F–6ÆR†6—G’’’æ'F–6ÆP¢6öç7B6ÇVrÒv—BF†—2æÖ¶UVæ—VU&öGV7E6ÇVr†G·7&2ç6ÇVwÒÖ6÷– ¢6öç7B6ÆöæRÒF†—2ç&öGV7G5&Wòæ7&VFR‡°¢6ÇVrÀ¢æÖS¢6†÷VÆD6÷’‚væÖRr’òG·7&2ææÖWÒ­íıò–¢	İí-½’-í-G¶'F–6ÆWÖÀ¢'F–6ÆRÀ¢&–6S¢6†÷VÆD6÷’‚w&–6Rr’ò7&2ç&–6R¢sãrÀ¢vV–v‡C¢6†÷VÆD6÷’‚wvV–v‡Br’ò7&2çvV–v‡B¢VæFVf–æVBÀ¢6—G“¢6†÷VÆD6÷’‚v6—G’r’ò6—G’¢çVÆÂÀ¢FW67&—F–öã¢6†÷VÆD6÷’‚vFW67&—F–öâr’ò‡7&2æFW67&—F–öâóòçVÆÂ’¢çVÆÂÀ¢7V73¢6†÷VÆD6÷’‚w7V72r’ò‡7&2ç7V72óòçVÆÂ’¢çVÆÂÀ¢—4f–Æ&ÆS¢6†÷VÆD6÷’‚v—4f–Æ&ÆRr’ò‡7&2æ—4f–Æ&ÆRóòG'VR’¢G'VRÀ¢òò}]İí-¢İ­½íÒ-]=M­½"Â}-í²İR½íÍ-Â--İ0¢—47F—fS¢fÇ6RÀ¢¶–æC¢6†÷VÆD6÷’‚v¶–æBr’ò‚‡7&2æ¶–æBÓÓÒv&Ææ²rÇÂ7&2æ¶–æBÓÓÒvf–æ—6†VBr’ò7&2æ¶–æB¢vf–æ—6†VBr’¢vf–æ—6†VBrÀ¢òò6FVv÷'’6â&RW†6ÇVFVB–â6ÆöæR÷F–öç2à¢6FVv÷'“¢6†÷VÆD6÷’‚v6FVv÷'”–Br’ò‡7&2æ6FVv÷'’óòçVÆÂ’¢çVÆÂÀ¢÷VÆ&—G“¢À¢Ò ¢v—BF†—2ç&öGV7G5&Wòç6fR†6ÆöæR ¢–b†–æ6ÇVFT–ÖvW2bb'&’æ—4'&’‡7&2æ–ÖvW2’bb7&2æ–ÖvW2æÆVæwF‚â’°¢6öç7B–ÖvW2Ò7&2æ–ÖvW0¢ç6Æ–6R‚¢ç6÷'B‚†Â"’Óâ†ç6÷'D÷&FW"óò’Ò†"ç6÷'D÷&FW"óò’¢æÖ‚†–Ör’Óà¢F†—2æ–ÖvW5&Wòæ7&VFR‡°¢W&Ã¢–ÖrçW&ÂÀ¢6÷'D÷&FW#¢–Örç6÷'D÷&FW"óòÀ¢&öGV7C¢6ÆöæRÀ¢Ò’À¢¢v—BF†—2æ–ÖvW5&Wòç6fR†–ÖvW2¢v—BF†—2çw&—FTVF—B‡W6W$–BÂv6FÆörç&öGV7Bæ–ÖvRæ6ÆöæRrÂw&öGV7BrÂ°¢&öGV7D–C¢6ÆöæRæ–BÀ¢6÷W&6U&öGV7D–C¢7&2æ–BÀ¢6÷VçC¢–ÖvW2æÆVæwF‚À¢Ò¢Ğ ¢òò6÷’$ôÒf÷"f–æ—6†VB&öGV7G26ò6ÆöæVB4µR¶VW2Æ–æ¶VB&Ææ·2à¢–b‚†6ÆöæR2ç’’æ¶–æBÓÓÒvf–æ—6†VBr’°¢6öç7B7&4&öÒÒv—BF†—2æ&öÕ&Wòæf–æB‡²v†W&S¢²&öGV7D–C¢7&2æ–BÒ2ç’Ò¢–b‡7&4&öÒæÆVæwF‚’°¢6öç7B&öÕ&÷w2Ò7&4&öÒæÖ‚‡ƒ¢ç’’Óà¢F†—2æ&öÕ&Wòæ7&VFR‡°¢&öGV7D–C¢6ÆöæRæ–BÀ¢6ö×öæVçE&öGV7D–C¢çVÖ&W"‡‚æ6ö×öæVçE&öGV7D–B’À¢G“¢7G&–ær‡‚çG’’À¢Ò’À¢¢v—BF†—2æ&öÕ&Wòç6fR†&öÕ&÷w2¢v—BF†—2çw&—FTVF—B‡W6W$–BÂw&öGV7Bæ&öÒæ6ÆöæRrÂw&öGV7BrÂ°¢&öGV7D–C¢6ÆöæRæ–BÀ¢6÷W&6U&öGV7D–C¢7&2æ–BÀ¢6÷VçC¢&öÕ&÷w2æÆVæwF‚À¢Ò¢Ğ¢Ğ¢v—BF†—2çw&—FTVF—B‡W6W$–BÂv6FÆörç&öGV7Bæ6ÆöæRrÂw&öGV7BrÂ°¢&öGV7D–C¢6ÆöæRæ–BÀ¢6÷W&6U&öGV7D–C¢7&2æ–BÀ¢æÖS¢6ÆöæRææÖRÀ¢6ÇVs¢6ÆöæRç6ÇVrÀ¢'F–6ÆS¢6ÆöæRæ'F–6ÆRÀ¢f–VÆG2À¢–æ6ÇVFT–ÖvW2À¢Ò¢6öç7B6fVBÒv—BF†—2ç&öGV7G5&Wòæf–æDöæR‡²v†W&S¢²–C¢6ÆöæRæ–BÒÂ&VÆF–öç3¢²v6FVv÷'’rÂv–ÖvW2uÒÒ¢&WGW&â²&öGV7C¢6fVBĞ¢Ğ ¢7–æ2WÆöE&öGV7D–ÖvR‡&öGV7D–C¢çVÖ&W"Âf–ÆS¢ç’ÂW6W$–C¢çVÖ&W"ÂçVÆÂÒçVÆÂ’°¢–b‚f–ÆR’°¢&WGW&â²ö³¢fÇ6RÂÖW76vS¢}
-M²İRıí½=}]ÒrĞ¢Ğ ¢6öç7B&öGV7BÒv—BF†—2ç&öGV7G5&Wòæf–æDöæR‡²v†W&S¢²–C¢&öGV7D–BÒÂ&VÆF–öç3¢²v–ÖvW2uÒÒ¢–b‚&öGV7B’F‡&÷ræWræ÷Df÷VæDW†6WF–öâ‚u&öGV7Bæ÷Bf÷VæBr ¢6öç7BW6TÆö6ÂÒ‡&ö6W72æVçbäTä$ÄUôÄô4ÅõUÄôE2ÇÂrr’çFôÆ÷vW$66R‚’ÓÓÒwG'VRp ¢òòÒÒÒ7F÷&R–ÖvR†Æö6Â÷"ö&¦V7B7F÷&vR¢ÆWBW&Ã¢7G&–æp¢–b‡W6TÆö6Â’°¢6öç7BföÆFW"Ò¦ö–â‡&W6öÇfUWÆöG5&ö÷DF—"‚’Âw7FF–2rÂw&öGV7G2r¢–b‚g2æW†—7G57–æ2†föÆFW"’’g2æÖ¶F—%7–æ2†föÆFW"Â²&V7W'6—fS¢G'VRÒ ¢6öç7BW‡BÒW‡FæÖR…7G&–ær†f–ÆRæ÷&–v–æÆæÖRÇÂrr’’çFôÆ÷vW$66R‚’ÇÂræ&–âp¢6öç7BG2ÒFFRææ÷r‚¢6öç7B&æBÒÖF‚ç&æFöÒ‚’çFõ7G&–ærƒb’ç6Æ–6Rƒ"¢6öç7Bf–ÆVæÖRÒG·G7ÒÒG·&æGÒG¶W‡GÖ  ¢6öç7Bf–ÆUF‚Ò¦ö–â†föÆFW"Âf–ÆVæÖR¢g2çw&—FTf–ÆU7–æ2†f–ÆUF‚Âf–ÆRæ'VffW"¢W&ÂÒ÷WÆöG2÷7FF–2÷&öGV7G2òG¶f–ÆVæÖWÖ ¢ÒVÇ6R°¢òòWÆöBFò–æFW‚ö&¦V7B7F÷&vR…32Ö6ö×F–&ÆR’à¢òò–bö&¦V7B7F÷&vR—2Vç&V6†&ÆRöFVæ–VBvRF‡&÷r6ÆV"C–ç7FVBöb†æv–ærà¢G'’°¢6öç7BWÆöFVBÒv—BF†—2æö&¦V7E7F÷&vRçWÆöEV&Æ–2‡°¢'VffW#¢f–ÆRæ'VffW"À¢Ö–ÖWG—S¢f–ÆRæÖ–ÖWG—RÀ¢÷&–v–æÆæÖS¢f–ÆRæ÷&–v–æÆæÖRÀ¢&Vf—ƒ¢w&öGV7G2rÀ¢Ò¢W&ÂÒWÆöFVBçW&À¢Ò6F6‚†S¢ç’’°¢6öç7B×6rÒSòææÖRòG¶RææÖWÓ¢G¶RæÖW76vRÇÂwWÆöBf–ÆVBwÖ¢SòæÖW76vRÇÂwWÆöBf–ÆVBp¢F‡&÷ræWr&E&WVW7DW†6WF–öâ†	İR=M½íÂ}==}-Â}ím]İR"í½­ââG¶×6wÖ¢Ğ¢Ğ ¢6öç7B7W'&VçDÖ‚ÒÖF‚æÖ‚ƒÂâââ‡&öGV7Bæ–ÖvW2ÇÂµÒ’æÖ‚†’’ÓâçVÖ&W"†’ç6÷'D÷&FW"’ÇÂ’¢6öç7B–ÖvRÒF†—2æ–ÖvW5&Wòæ7&VFR‡°¢&öGV7BÀ¢W&ÂÀ¢6÷'D÷&FW#¢7W'&VçDÖ‚²À¢Ò¢v—BF†—2æ–ÖvW5&Wòç6fR†–ÖvR ¢v—BF†—2çw&—FTVF—B‡W6W$–BÂv6FÆörç&öGV7Bæ–ÖvRçWÆöBrÂw&öGV7BrÂ°¢&öGV7D–BÀ¢–ÖvT–C¢–ÖvRæ–BÀ¢W&Ã¢–ÖvRçW&ÂÀ¢6÷'D÷&FW#¢–ÖvRç6÷'D÷&FW"À¢Ò ¢6öç7B6fVBÒv—BF†—2ç&öGV7G5&Wòæf–æDöæR‡²v†W&S¢²–C¢&öGV7D–BÒÂ&VÆF–öç3¢²v6FVv÷'’rÂv–ÖvW2uÒÒ¢&WGW&â²&öGV7C¢6fVBĞ¢Ğ ¢7–æ2WFFT–ÖvR†–C¢çVÖ&W"ÂGFó¢WFFT–ÖvTGFòÂW6W$–C¢çVÖ&W"ÂçVÆÂÒçVÆÂ’°¢6öç7B–ÖvRÒv—BF†—2æ–ÖvW5&Wòæf–æDöæR‡²v†W&S¢²–BÒÂ&VÆF–öç3¢²w&öGV7BuÒÒ¢–b‚–ÖvR’F‡&÷ræWræ÷Df÷VæDW†6WF–öâ‚t–ÖvRæ÷Bf÷VæBr¢6öç7B&Vf÷&U6÷'BÒ–ÖvRç6÷'D÷&FW ¢–b†GFòç6÷'D÷&FW"ÓÒVæFVf–æVB’–ÖvRç6÷'D÷&FW"ÒGFòç6÷'D÷&FW ¢v—BF†—2æ–ÖvW5&Wòç6fR†–ÖvR ¢–b†GFòç6÷'D÷&FW"ÓÒVæFVf–æVBbb&Vf÷&U6÷'BÓÒ–ÖvRç6÷'D÷&FW"’°¢v—BF†—2çw&—FTVF—B‡W6W$–BÂv6FÆörç&öGV7Bæ–ÖvRç&V÷&FW"rÂw&öGV7BrÂ°¢&öGV7D–C¢–ÖvRç&öGV7Còæ–BóòçVÆÂÀ¢–ÖvT–C¢–ÖvRæ–BÀ¢g&öÓ¢&Vf÷&U6÷'BÀ¢Fó¢–ÖvRç6÷'D÷&FW"À¢Ò¢Ğ¢&WGW&â²–ÖvRĞ¢Ğ ¢7–æ2FVÆWFT–ÖvR†–C¢çVÖ&W"ÂW6W$–C¢çVÖ&W"ÂçVÆÂÒçVÆÂ’°¢6öç7B–ÖvRÒv—BF†—2æ–ÖvW5&Wòæf–æDöæR‡²v†W&S¢²–BÒÂ&VÆF–öç3¢²w&öGV7BuÒÒ¢–b‚–ÖvR’F‡&÷ræWræ÷Df÷VæDW†6WF–öâ‚t–ÖvRæ÷Bf÷VæBr ¢v—BF†—2çw&—FTVF—B‡W6W$–BÂv6FÆörç&öGV7Bæ–ÖvRæFVÆWFRrÂw&öGV7BrÂ°¢&öGV7D–C¢–ÖvRç&öGV7Còæ–BóòçVÆÂÀ¢–ÖvT–C¢–ÖvRæ–BÀ¢W&Ã¢–ÖvRçW&ÂÀ¢6÷'D÷&FW#¢–ÖvRç6÷'D÷&FW"À¢Ò ¢v—BF†—2æ–ÖvW5&Wòç&VÖ÷fR†–ÖvR¢&WGW&â²ö³¢G'VRĞ¢Ğ ¢7–æ2vWE&öGV7D†—7F÷'’‡&öGV7D–C¢çVÖ&W"ÂÆ–Ö—BÒ#’°¢6öç7B&÷w2Òv—BF†—2æVF—E&Wğ¢æ7&VFUVW'”'V–ÆFW"‚vr¢æÆVgD¦ö–â…W6W"ÂwRrÂwRæ–BÒçW6W$–Br¢ç6VÆV7B…°¢væ–B2–BrÀ¢væ7F–öâ27F–öârÀ¢væVçF—G’2VçF—G’rÀ¢væÖWF2ÖWFrÀ¢væ7&VFVDB27&VFVDBrÀ¢vçW6W$–B2W6W$–BrÀ¢wRææÖR2W6W$æÖRrÀ¢wRæVÖ–Â2W6W$VÖ–ÂrÀ¢Ò¢çv†W&R‚væVçF—G’Ò¦VçF—G’rÂ²VçF—G“¢w&öGV7BrÒ¢ææEv†W&R‚&æÖWFÓãâw&öGV7D–BrÒ§–B"Â²–C¢7G&–ær‡&öGV7D–B’Ò¢æ÷&FW$'’‚væ7&VFVDBrÂtDU42r¢æÆ–Ö—B†Æ–Ö—B¢ævWE&tÖç’‚ ¢6öç7BWfVçG2Ò&÷w2æÖ‚‡#¢ç’’Óâ‡°¢–C¢çVÖ&W"‡"æ–B’À¢7F–öã¢"æ7F–öâÀ¢7&VFVDC¢"æ7&VFVDBÀ¢W6W#¢"çW6W$–Bò²–C¢çVÖ&W"‡"çW6W$–B’ÂæÖS¢"çW6W$æÖRÇÂ"çW6W$VÖ–ÂÇÂ2G·"çW6W$–GÖÒ¢çVÆÂÀ¢ÖWF¢"æÖWFóòçVÆÂÀ¢Ò’ ¢&WGW&â²WfVçG2Ğ¢Ğ§Ğ 
+    const ranges = this.safeJson<Record<string, { min?: number; max?: number }>>(query.specRanges, {})
+
+    let idx = 0
+    for (const [key, valuesRaw] of Object.entries(specFilters)) {
+      const values = (Array.isArray(valuesRaw) ? valuesRaw : []).map((v) => String(v)).filter(Boolean)
+      if (!key || values.length === 0) continue
+      idx += 1
+      qb.andWhere(`(product.specs ->> :specKey_${idx}) IN (:...specVals_${idx})`, {
+        [`specKey_${idx}`]: key,
+        [`specVals_${idx}`]: values,
+      })
+    }
+
+    for (const [key, r] of Object.entries(ranges)) {
+      const min = r?.min
+      const max = r?.max
+      if (!key || (min == null && max == null)) continue
+      idx += 1
+      // Store specs as strings, so cast to numeric where possible.
+      // Non-numeric values will become NULL and won't pass the comparisons.
+      const expr = `NULLIF(regexp_replace(product.specs ->> :rangeKey_${idx}, '[^0-9\\.,-]+', '', 'g'), '')::numeric`
+      qb.setParameter(`rangeKey_${idx}`, key)
+      if (typeof min === 'number' && Number.isFinite(min)) {
+        qb.andWhere(`${expr} >= :rangeMin_${idx}`, { [`rangeMin_${idx}`]: min })
+      }
+      if (typeof max === 'number' && Number.isFinite(max)) {
+        qb.andWhere(`${expr} <= :rangeMax_${idx}`, { [`rangeMax_${idx}`]: max })
+      }
+    }
+  }
+
+  /**
+   * Public categories tree:
+   * returns only root categories (parent IS NULL) and their children.
+   */
+  async getCategoriesTree() {
+    const categories = await this.categoriesRepo.find({
+      where: { parent: IsNull(), isActive: true } as any,
+      relations: ['children'],
+      order: {
+        sortOrder: 'ASC',
+        name: 'ASC',
+        children: {
+          sortOrder: 'ASC',
+          name: 'ASC',
+        },
+      } as any,
+    })
+
+    // hide inactive children without extra queries
+    for (const c of categories as any[]) {
+      c.children = (c.children || []).filter((x: any) => x.isActive !== false)
+    }
+
+    // Attach product counts per category (used by header + /catalog page UI)
+    // IMPORTANT: counts must include products from nested descendants (not only direct children).
+    const catRows = await this.categoriesRepo
+      .createQueryBuilder('c')
+      .select('c.id', 'id')
+      .addSelect('"c"."parent_id"', 'parentId')
+      .where('c.isActive = true')
+      .getRawMany<{ id: number; parentId: number | null }>()
+
+    const childrenByParent = new Map<number, number[]>()
+    for (const r of catRows) {
+      const p = r.parentId == null ? 0 : Number(r.parentId)
+      const arr = childrenByParent.get(p) ?? []
+      arr.push(Number(r.id))
+      childrenByParent.set(p, arr)
+    }
+
+    const allCatIds = catRows.map((r) => Number(r.id))
+    const directCounts = new Map<number, number>()
+    if (allCatIds.length) {
+      const rows = await this.productsRepo
+        .createQueryBuilder('p')
+        .select('p.categoryId', 'categoryId')
+        .addSelect('COUNT(*)', 'cnt')
+        .where('p.categoryId IN (:...ids)', { ids: allCatIds })
+        .groupBy('p.categoryId')
+        .getRawMany<{ categoryId: string; cnt: string }>()
+      for (const r of rows) directCounts.set(Number(r.categoryId), Number(r.cnt))
+    }
+
+    const totalCountMemo = new Map<number, number>()
+    const computeTotal = (id: number): number => {
+      const cached = totalCountMemo.get(id)
+      if (cached != null) return cached
+      let total = directCounts.get(id) ?? 0
+      const kids = childrenByParent.get(id) ?? []
+      for (const kid of kids) total += computeTotal(kid)
+      totalCountMemo.set(id, total)
+      return total
+    }
+
+    for (const root of categories as any[]) {
+      root.productsCount = computeTotal(root.id)
+      for (const ch of (root.children || [])) {
+        ch.productsCount = computeTotal(ch.id)
+      }
+    }
+
+    return { categories }
+  }
+
+  /**
+   * Public: category details + breadcrumb chain.
+   * Breadcrumbs: [root ... current]
+   */
+  async getCategoryBySlug(slugRaw: string) {
+    const slug = String(slugRaw || '').trim()
+    const cat = await this.categoriesRepo.findOne({
+      where: { slug } as any,
+      relations: ['parent', 'children'],
+    })
+
+    if (!cat) {
+      throw new NotFoundException('Category not found')
+    }
+
+    // Walk parents to root (no depth limit)
+    const chain: Category[] = []
+    let cur: Category | null = cat
+    while (cur) {
+      chain.push(cur)
+      if (!cur.parent) break
+      // eslint-disable-next-line no-await-in-loop
+      cur = await this.categoriesRepo.findOne({ where: { id: cur.parent.id } as any, relations: ['parent'] })
+    }
+
+    const breadcrumbs = chain
+      .reverse()
+      .map((c) => ({ id: c.id, name: c.name, slug: c.slug }))
+
+    // If root category â€“ include children with product counts (+ optional preview image).
+    let children: Array<{ id: number; name: string; slug: string | null; productsCount: number; previewImageUrl?: string | null }> = []
+    if (!cat.parent && Array.isArray((cat as any).children) && (cat as any).children.length) {
+      // Counts must include nested descendants.
+      const catRows = await this.categoriesRepo
+        .createQueryBuilder('c')
+        .select('c.id', 'id')
+        .addSelect('"c"."parent_id"', 'parentId')
+        .where('c.isActive = true')
+        .getRawMany<{ id: number; parentId: number | null }>()
+
+      const childrenByParent = new Map<number, number[]>()
+      for (const r of catRows) {
+        const p = r.parentId == null ? 0 : Number(r.parentId)
+        const arr = childrenByParent.get(p) ?? []
+        arr.push(Number(r.id))
+        childrenByParent.set(p, arr)
+      }
+
+      const allCatIds = catRows.map((r) => Number(r.id))
+      const directCounts = new Map<number, number>()
+      if (allCatIds.length) {
+        const rows = await this.productsRepo
+          .createQueryBuilder('p')
+          .select('p.categoryId', 'categoryId')
+          .addSelect('COUNT(*)', 'cnt')
+          .where('p.categoryId IN (:...ids)', { ids: allCatIds })
+          .groupBy('p.categoryId')
+          .getRawMany<{ categoryId: string; cnt: string }>()
+        for (const r of rows) directCounts.set(Number(r.categoryId), Number(r.cnt))
+      }
+
+      const totalCountMemo = new Map<number, number>()
+      const computeTotal = (id: number): number => {
+        const cached = totalCountMemo.get(id)
+        if (cached != null) return cached
+        let total = directCounts.get(id) ?? 0
+        const kids = childrenByParent.get(id) ?? []
+        for (const kid of kids) total += computeTotal(kid)
+        totalCountMemo.set(id, total)
+        return total
+      }
+
+      // Preview images (best-effort): take first product image from each child category.
+      const preview = new Map<number, string | null>()
+      for (const child of (cat as any).children as Category[]) {
+        // eslint-disable-next-line no-await-in-loop
+        const p = await this.productsRepo.findOne({
+          where: { category: { id: child.id } } as any,
+          relations: ['images'],
+          order: { id: 'DESC' } as any,
+        })
+        const img = (p as any)?.images?.[0]?.url ?? (p as any)?.images?.[0]?.imageUrl ?? null
+        preview.set(child.id, img)
+      }
+
+      children = (cat as any).children
+        .slice()
+        .sort((a: Category, b: Category) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0) || a.name.localeCompare(b.name))
+        .map((c: Category) => ({
+          id: c.id,
+          name: c.name,
+          slug: (c as any).slug ?? null,
+          productsCount: computeTotal(c.id),
+          previewImageUrl: preview.get(c.id) ?? null,
+        }))
+    }
+
+    return {
+      category: { id: cat.id, name: cat.name, slug: cat.slug, parentId: cat.parent ? cat.parent.id : null },
+      breadcrumbs,
+      children,
+    }
+  }
+
+  /**
+   * Admin list: flat categories with parent relation.
+   * (UI can build tree/indentation on its side)
+   */
+  async adminGetCategories() {
+    const categories = await this.categoriesRepo.find({
+      relations: ['parent'],
+      order: { sortOrder: 'ASC', name: 'ASC', id: 'ASC' } as any,
+    })
+    return { categories }
+  }
+
+  async getProducts(query: GetProductsQueryDto, user?: any | null) {
+    const qb = this.productsRepo
+      .createQueryBuilder('product')
+      .leftJoinAndSelect('product.category', 'category')
+      .leftJoinAndSelect('product.images', 'images')
+
+    // ÑĞºÑ€Ñ‹Ñ‚Ñ‹Ğµ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹ Ğ½Ğµ Ğ¿Ğ¾ĞºĞ°Ğ·Ñ‹Ğ²Ğ°ĞµĞ¼ Ğ² Ğ²Ğ¸Ñ‚Ñ€Ğ¸Ğ½Ğµ
+    qb.andWhere('product.isActive = true')
+    qb.andWhere('product.archived = false')
+
+    // Guardrail: Ğ¿Ğ¾Ğ´ÑĞºĞ°Ğ·ĞºĞ¸ Ğ¿Ğ¾Ğ¸ÑĞºĞ° Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ¿Ğ¾ Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ñ‹Ğ¼ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°Ğ¼.
+    qb.andWhere("product.kind = 'finished'")
+
+    // Guardrail: Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸ (blank) Ğ½Ğ¸ĞºĞ¾Ğ³Ğ´Ğ° Ğ½Ğµ Ğ¿Ğ¾Ğ¿Ğ°Ğ´Ğ°ÑÑ‚ Ğ² Ğ¿ÑƒĞ±Ğ»Ğ¸Ñ‡Ğ½Ñ‹Ğ¹ ĞºĞ°Ñ‚Ğ°Ğ»Ğ¾Ğ³.
+    // Ğ”Ğ°Ğ¶Ğµ ĞµÑĞ»Ğ¸ ĞºÑ‚Ğ¾-Ñ‚Ğ¾ Ğ·Ğ°Ğ±ÑƒĞ´ĞµÑ‚ Ñ„Ğ¸Ğ»ÑŒÑ‚Ñ€ Ğ½Ğ° ÑƒÑ€Ğ¾Ğ²Ğ½Ğµ ĞºĞ¾Ğ½Ñ‚Ñ€Ğ¾Ğ»Ğ»ĞµÑ€Ğ°/ĞºĞ»Ğ¸ĞµĞ½Ñ‚Ğ° â€” SQL Ğ²ÑÑ‘ Ñ€Ğ°Ğ²Ğ½Ğ¾ Ğ¾Ñ‚ÑĞµÑ‡Ñ‘Ñ‚ Ğ¸Ñ….
+    qb.andWhere("product.kind = 'finished'")
+
+    // Ğ“Ğ¾Ñ€Ğ¾Ğ´ Ğ² ÑˆĞ°Ğ¿ĞºĞµ Ğ²Ğ»Ğ¸ÑĞµÑ‚ Ğ½Ğ° Ğ²Ñ‹Ğ´Ğ°Ñ‡Ñƒ Ğ’Ğ¡Ğ•Ğ“Ğ”Ğ:
+    // - Ğ¿Ğ¾ ÑƒĞ¼Ğ¾Ğ»Ñ‡Ğ°Ğ½Ğ¸Ñ: Ğ¿Ñ€Ğ¾ÑÑ‚Ğ¾ Ğ¿Ñ€Ğ¸Ğ¾Ñ€Ğ¸Ñ‚Ğ¸Ğ·Ğ¸Ñ€ÑƒĞµĞ¼ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹ Ğ²Ñ‹Ğ±Ñ€Ğ°Ğ½Ğ½Ğ¾Ğ³Ğ¾ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ°
+    // - ĞµÑĞ»Ğ¸ Ğ²ĞºĞ»ÑÑ‡Ñ‘Ğ½ onlyMyCity: Ñ„Ğ¸Ğ»ÑŒÑ‚Ñ€ÑƒĞµĞ¼ Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ²Ñ‹Ğ±Ñ€Ğ°Ğ½Ğ½Ñ‹Ğ¹ Ğ³Ğ¾Ñ€Ğ¾Ğ´
+    if (query.city) {
+      qb.setParameter('city', query.city)
+      qb.addSelect('CASE WHEN product.city = :city THEN 1 ELSE 0 END', 'citymatch')
+
+      // ĞŸÑ€Ğ¸Ğ¾Ñ€Ğ¸Ñ‚Ğ¸Ğ·Ğ°Ñ†Ğ¸Ñ: ÑĞ½Ğ°Ñ‡Ğ°Ğ»Ğ° Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹ Ğ²Ñ‹Ğ±Ñ€Ğ°Ğ½Ğ½Ğ¾Ğ³Ğ¾ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ°.
+      // ĞÑÑ‚Ğ°Ñ‚ĞºĞ¸ Ğ²ĞµĞ´Ñ‘Ğ¼ Ğ½Ğ° Â«Ğ¶Ñ‘ÑÑ‚ĞºĞ¸Ñ…Â» ÑĞºĞ»Ğ°Ğ´Ğ°Ñ… (FINISHED/BLANKS/DEFECT), Ğ¿Ğ¾ÑÑ‚Ğ¾Ğ¼Ñƒ Ğ³Ğ¾Ñ€Ğ¾Ğ´ÑĞºĞ¾Ğ¹ stock Ğ±Ğ¾Ğ»ÑŒÑˆĞµ Ğ½Ğµ ÑƒÑ‡Ğ°ÑÑ‚Ğ²ÑƒĞµÑ‚.
+      qb.orderBy('citymatch', 'DESC')
+
+      if (query.onlyMyCity === 'true') {
+        qb.andWhere('product.city = :city')
+      }
+    }
+
+    if (query.category) {
+      const slug = String(query.category).trim()
+      const cat = await this.categoriesRepo.findOne({
+        where: { slug } as any,
+        relations: ['children', 'parent'],
+      })
+      if (cat) {
+        // ĞšĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ Ğ¼Ğ¾Ğ¶ĞµÑ‚ Ğ±Ñ‹Ñ‚ÑŒ Ñ€Ğ¾Ğ´Ğ¸Ñ‚ĞµĞ»ÑŒÑĞºĞ¾Ğ¹ (Ğ² Ñ‚.Ñ‡. Ñ Ğ½ĞµÑĞºĞ¾Ğ»ÑŒĞºĞ¸Ğ¼Ğ¸ ÑƒÑ€Ğ¾Ğ²Ğ½ÑĞ¼Ğ¸ Ğ²Ğ»Ğ¾Ğ¶ĞµĞ½Ğ½Ğ¾ÑÑ‚Ğ¸).
+        // Ğ’ Ñ‚Ğ°ĞºĞ¾Ğ¼ ÑĞ»ÑƒÑ‡Ğ°Ğµ Ğ¿Ğ¾ĞºĞ°Ğ·Ñ‹Ğ²Ğ°ĞµĞ¼ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹ Ğ¸Ğ· Ğ’Ğ¡Ğ•Ğ¥ Ğ¿Ğ¾Ñ‚Ğ¾Ğ¼ĞºĞ¾Ğ², Ğ° Ğ½Ğµ Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ¸Ğ· Ğ¿Ñ€ÑĞ¼Ñ‹Ñ… Ğ´ĞµÑ‚ĞµĞ¹.
+        const collectDescendantIds = async (rootId: number) => {
+          const ids = new Set<number>([rootId])
+          let frontier: number[] = [rootId]
+          while (frontier.length) {
+            // parentId ĞºĞ¾Ğ»Ğ¾Ğ½ĞºĞ° ĞµÑÑ‚ÑŒ Ğ² Ñ‚Ğ°Ğ±Ğ»Ğ¸Ñ†Ğµ categories (Ğ¾Ğ±Ñ‹Ñ‡Ğ½Ğ°Ñ adjacency list)
+            const rows: Array<{ id: number }> = await this.categoriesRepo
+              .createQueryBuilder('c')
+              // IMPORTANT: our DB column is `parent_id` (snake_case). Using `c.parentId` as a raw
+              // SQL identifier produces `c.parentId` in SQL and fails on Postgres.
+              // We select an explicit alias to keep raw mapping stable.
+              .select('c.id', 'id')
+              .where('"c"."parent_id" IN (:...pids)', { pids: frontier })
+              .getRawMany()
+
+            const next: number[] = []
+            for (const r of rows) {
+              const cid = Number((r as any).id)
+              if (cid && !ids.has(cid)) {
+                ids.add(cid)
+                next.push(cid)
+              }
+            }
+            frontier = next
+          }
+          return Array.from(ids)
+        }
+
+        const ids = (cat.children?.length ? await collectDescendantIds(cat.id) : [cat.id])
+        qb.andWhere('category.id IN (:...ids)', { ids })
+      } else {
+        // fallback: keep old behaviour
+        qb.andWhere('category.slug = :slug', { slug })
+      }
+    }
+
+    if (typeof query.minPrice === 'number') {
+      qb.andWhere('product.price >= :minPrice', { minPrice: query.minPrice })
+    }
+
+    if (typeof query.maxPrice === 'number') {
+      qb.andWhere('product.price <= :maxPrice', { maxPrice: query.maxPrice })
+    }
+
+    if (query.inStock === 'true') {
+      qb.andWhere('product.isAvailable = true')
+    }
+
+    // Dynamic specs filters (left sidebar UI)
+    this.applySpecsFilters(qb, query)
+
+    // Sorting (ĞµÑĞ»Ğ¸ Ğ³Ğ¾Ñ€Ğ¾Ğ´ Ğ·Ğ°Ğ´Ğ°Ğ» Ğ¿ĞµÑ€Ğ²Ğ¸Ñ‡Ğ½Ñ‹Ğ¹ Ğ¿Ğ¾Ñ€ÑĞ´Ğ¾Ğº â€” Ğ´Ğ¾Ğ±Ğ°Ğ²Ğ»ÑĞµĞ¼ ĞºĞ°Ğº Ğ²Ñ‚Ğ¾Ñ€Ğ¸Ñ‡Ğ½Ñ‹Ğ¹)
+    // Ğ•ÑĞ»Ğ¸ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ° Ğ½ĞµÑ‚ â€” ÑĞ¾Ñ€Ñ‚Ğ¸Ñ€Ğ¾Ğ²ĞºĞ° ÑÑ‚Ğ°Ğ½Ğ¾Ğ²Ğ¸Ñ‚ÑÑ Ğ¾ÑĞ½Ğ¾Ğ²Ğ½Ğ¾Ğ¹.
+    const hasCitySort = !!query.city
+    const order = (col: string, dir: 'ASC' | 'DESC') =>
+      hasCitySort ? qb.addOrderBy(col, dir) : qb.orderBy(col, dir)
+
+    switch (query.sort) {
+      case 'price':
+        order('product.price', 'ASC')
+        break
+      case 'new':
+        order('product.createdAt', 'DESC')
+        break
+      case 'popularity':
+      default:
+        order('product.popularity', 'DESC')
+        break
+    }
+
+    const limit = query.limit ?? 24
+    const page = query.page ?? 1
+    qb.take(limit).skip((page - 1) * limit)
+
+    const [items, total] = await qb.getManyAndCount()
+
+    // Ğ Ğ°Ğ½ÑŒÑˆĞµ Ñ‚ÑƒÑ‚ Ğ±Ñ‹Ğ»Ğ° Â«Ğ¿Ñ€Ğ¸Ğ¾Ñ€Ğ¸Ñ‚Ğ¸Ğ·Ğ°Ñ†Ğ¸ÑÂ» Ğ¿Ğ¾ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ñƒ Ğ² JS.
+    // Ğ¢ĞµĞ¿ĞµÑ€ÑŒ Ğ¿Ğ¾ Ñ‚Ñ€ĞµĞ±Ğ¾Ğ²Ğ°Ğ½Ğ¸Ñ â€” Ğ¸Ğ¼ĞµĞ½Ğ½Ğ¾ Ñ„Ğ¸Ğ»ÑŒÑ‚Ñ€Ğ°Ñ†Ğ¸Ñ Ğ½Ğ° ÑƒÑ€Ğ¾Ğ²Ğ½Ğµ SQL (ÑĞ¼. Ğ²Ñ‹ÑˆĞµ).
+
+    for (const p of items as any[]) {
+      const retailRaw = Number(p.price)
+      const retailRounded = Number.isFinite(retailRaw) ? Math.round(retailRaw) : 0
+      p.retailPrice = retailRounded
+      p.priceInfo = { retail: retailRounded, discountPercent: 0, discount: 0, final: retailRounded }
+      p.wholesalePrice = retailRounded
+      p.price = retailRounded
+    }
+
+    return {
+      total,
+      page,
+      limit,
+      products: items
+    }
+  }
+
+  /**
+   * Facets for catalog: build available specs (enum values) and numeric ranges.
+   * This endpoint is meant for the left filters sidebar UI.
+   */
+  async getFilters(query: GetProductsQueryDto) {
+    const qb = this.productsRepo
+      .createQueryBuilder('product')
+      .leftJoinAndSelect('product.category', 'category')
+
+    qb.andWhere('product.isActive = true')
+    qb.andWhere('product.archived = false')
+
+    // Guardrail: Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸ (blank) Ğ½Ğµ ÑƒÑ‡Ğ°ÑÑ‚Ğ²ÑƒÑÑ‚ Ğ² Ğ¿ÑƒĞ±Ğ»Ğ¸Ñ‡Ğ½Ñ‹Ñ… Ñ„Ğ¸Ğ»ÑŒÑ‚Ñ€Ğ°Ñ….
+    qb.andWhere("product.kind = 'finished'")
+
+    // Reuse base filters (category/city/onlyMyCity/price/inStock), but DO NOT apply specs filters
+    // so the UI can show full available range in the current category.
+    if (query.city) {
+      qb.setParameter('city', query.city)
+      if (query.onlyMyCity === 'true') {
+        qb.andWhere('product.city = :city')
+      }
+    }
+
+    if (query.category) {
+      const slug = String(query.category).trim()
+      const cat = await this.categoriesRepo.findOne({ where: { slug } as any, relations: ['children', 'parent'] })
+      if (cat) {
+        if (!cat.parent) {
+          const ids = [cat.id, ...((cat.children || []).map((c) => c.id))]
+          qb.andWhere('category.id IN (:...ids)', { ids })
+        } else {
+          qb.andWhere('category.id = :cid', { cid: cat.id })
+        }
+      } else {
+        qb.andWhere('category.slug = :slug', { slug })
+      }
+    }
+
+    if (typeof query.minPrice === 'number') qb.andWhere('product.price >= :minPrice', { minPrice: query.minPrice })
+    if (typeof query.maxPrice === 'number') qb.andWhere('product.price <= :maxPrice', { maxPrice: query.maxPrice })
+    if (query.inStock === 'true') qb.andWhere('product.isAvailable = true')
+
+    // Pull only fields we need
+    qb.select(['product.id', 'product.specs'])
+
+    // Safety cap for facets: enough for UI, avoids heavy scans on big catalogs
+    qb.take(3000)
+
+    const items = await qb.getMany()
+
+    const buckets = new Map<string, { values: Map<string, number>; nums: number[] }>()
+
+    const extractNumber = (v: any): number | null => {
+      if (v == null) return null
+      const s = String(v).replace(',', '.')
+      const m = s.match(/-?\d+(?:\.\d+)?/)
+      if (!m) return null
+      const n = Number(m[0])
+      return Number.isFinite(n) ? n : null
+    }
+
+    for (const p of items as any[]) {
+      const specs = p?.specs
+      if (!specs || typeof specs !== 'object') continue
+      for (const [k, raw] of Object.entries(specs)) {
+        const key = String(k).trim()
+        if (!key) continue
+        const val = raw == null ? '' : String(raw).trim()
+        if (!val) continue
+
+        if (!buckets.has(key)) buckets.set(key, { values: new Map(), nums: [] })
+        const b = buckets.get(key)!
+        b.values.set(val, (b.values.get(val) || 0) + 1)
+        const num = extractNumber(val)
+        if (num != null) b.nums.push(num)
+      }
+    }
+
+    const specs: Record<
+      string,
+      | { type: 'enum'; values: { value: string; count: number }[] }
+      | { type: 'range'; min: number; max: number; step: number }
+    > = {}
+
+    const niceStep = (min: number, max: number) => {
+      const span = Math.abs(max - min)
+      if (span <= 1) return 0.01
+      if (span <= 10) return 0.1
+      if (span <= 100) return 1
+      if (span <= 500) return 5
+      return 10
+    }
+
+    for (const [key, b] of buckets.entries()) {
+      const uniq = [...b.values.entries()].sort((a, c) => c[1] - a[1]).slice(0, 80)
+      const numericRatio = b.nums.length / Math.max(1, [...b.values.keys()].length)
+      const min = b.nums.length ? Math.min(...b.nums) : NaN
+      const max = b.nums.length ? Math.max(...b.nums) : NaN
+
+      // Heuristic:
+      // - show slider only if values look numeric and there's a meaningful spread
+      // - otherwise show enum checkboxes
+      if (Number.isFinite(min) && Number.isFinite(max) && max > min && numericRatio >= 0.6) {
+        specs[key] = { type: 'range', min, max, step: niceStep(min, max) }
+      } else {
+        specs[key] = { type: 'enum', values: uniq.map(([value, count]) => ({ value, count })) }
+      }
+    }
+
+    return { specs }
+  }
+
+  async getProduct(id: number, user?: any | null) {
+    const product = await this.productsRepo.findOne({
+      where: { id },
+      relations: ['category', 'images']
+    })
+
+    if (!product) {
+      throw new NotFoundException('Product not found')
+    }
+
+    if ((product as any).isActive === false) {
+      throw new NotFoundException('Product not found')
+    }
+
+    // Guardrail: Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¸ (blank) Ğ½Ğµ Ğ´Ğ¾Ğ»Ğ¶Ğ½Ñ‹ Ğ±Ñ‹Ñ‚ÑŒ Ğ´Ğ¾ÑÑ‚ÑƒĞ¿Ğ½Ñ‹ Ñ‡ĞµÑ€ĞµĞ· Ğ¿ÑƒĞ±Ğ»Ğ¸Ñ‡Ğ½Ğ¾Ğµ API (ĞºĞ°Ñ€Ñ‚Ğ¾Ñ‡ĞºĞ° Ğ¿Ğ¾ Ğ¿Ñ€ÑĞ¼Ğ¾Ğ¹ ÑÑÑ‹Ğ»ĞºĞµ -> 404).
+    if ((product as any).kind !== 'finished') {
+      throw new NotFoundException('Product not found')
+    }
+
+    // Server-calculated pricing. Keep legacy fields (retailPrice/wholesalePrice) for UI compatibility.
+    const discountPercent = await this.getDiscountPercentForUser(user)
+    const isStore = Boolean(user && user?.role === 'store')
+    const wholesaleCoef = Number(process.env.WHOLESALE_COEF ?? '0.85')
+
+    const retailRaw = Number((product as any).price)
+    const retailRounded = Number.isFinite(retailRaw) ? Math.round(retailRaw) : 0
+    ;(product as any).price = retailRounded
+    ;(product as any).retailPrice = retailRounded
+
+    if (isStore) {
+      const pb = this.pricing.getPriceForContext(product as any, { discountPercent })
+      ;(product as any).priceInfo = pb
+      ;(product as any).wholesalePrice = pb.final
+    } else {
+      const approx = Math.round(retailRounded * wholesaleCoef)
+      ;(product as any).priceInfo = { retail: retailRounded, discountPercent: 0, discount: 0, final: retailRounded }
+      ;(product as any).wholesalePrice = approx
+    }
+
+    // Ğ”Ğ»Ñ ĞºĞ°Ñ€Ñ‚Ğ¾Ñ‡ĞºĞ¸ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ° quantity = 1
+    const availability = await this.computeAvailabilityForProduct(product.id, 1)
+    ;(product as any).availabilityStatus = availability.availabilityStatus
+    ;(product as any).canOrder = availability.canOrder
+
+    return { product }
+  }
+
+  async search(query: SearchQueryDto, user?: any | null) {
+    const limit = query.limit ?? 20
+    const q = query.query.trim()
+
+    if (!q) {
+      return { products: [] }
+    }
+
+    const qb = this.productsRepo.createQueryBuilder('product')
+      .leftJoinAndSelect('product.category', 'category')
+      .leftJoinAndSelect('product.images', 'images')
+      .where('product.isActive = true')
+      .andWhere('product.archived = false')
+      .andWhere("product.kind = 'finished'")
+      .andWhere('product.name ILIKE :q OR product.article ILIKE :q', { q: `%${q}%` })
+      .take(limit)
+
+    if (query.city) {
+      qb.setParameter('city', query.city)
+      qb.leftJoin(
+        'stocks',
+        'cityStock',
+        'cityStock.productId = product.id AND cityStock.warehouse = :city',
+      )
+      qb.addSelect('COALESCE(cityStock.qty, 0)', 'cityqty')
+      // ĞĞ½Ğ°Ğ»Ğ¾Ğ³Ğ¸Ñ‡Ğ½Ğ¾ ĞºĞ°Ñ‚Ğ°Ğ»Ğ¾Ğ³Ñƒ: ÑƒÑ‡Ğ¸Ñ‚Ñ‹Ğ²Ğ°ĞµĞ¼ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹, ĞºĞ¾Ñ‚Ğ¾Ñ€Ñ‹Ğµ "Ğ¿Ñ€Ğ¸Ğ²ÑĞ·Ğ°Ğ½Ñ‹" Ğº Ğ³Ğ¾Ñ€Ğ¾Ğ´Ñƒ Ñ‡ĞµÑ€ĞµĞ· product.city,
+      // Ğ´Ğ°Ğ¶Ğµ ĞµÑĞ»Ğ¸ Ğ´Ğ»Ñ Ğ½Ğ¸Ñ… ĞµÑ‰Ñ‘ Ğ½Ğµ Ğ·Ğ°Ğ²ĞµĞ´ĞµĞ½Ñ‹ ÑÑ‚Ñ€Ğ¾ĞºĞ¸ Ğ² stocks.
+      qb.andWhere('(product.city = :city OR COALESCE(cityStock.qty, 0) > 0)')
+      qb.addOrderBy('cityqty', 'DESC')
+    }
+
+    qb.addOrderBy('product.popularity', 'DESC')
+
+    const products = await qb.getMany()
+
+    const discountPercent = await this.getDiscountPercentForUser(user)
+    const isStore = Boolean(user && user?.role === 'store')
+    const wholesaleCoef = Number(process.env.WHOLESALE_COEF ?? '0.85')
+    for (const p of products as any[]) {
+      const retailRaw = Number(p.price)
+      const retailRounded = Number.isFinite(retailRaw) ? Math.round(retailRaw) : 0
+      p.price = retailRounded
+      p.retailPrice = retailRounded
+      if (isStore) {
+        const pb = this.pricing.getPriceForContext(p, { discountPercent })
+        p.priceInfo = pb
+        p.wholesalePrice = pb.final
+      } else {
+        const approx = Math.round(retailRounded * wholesaleCoef)
+        p.priceInfo = { retail: retailRounded, discountPercent: 0, discount: 0, final: retailRounded }
+        p.wholesalePrice = approx
+      }
+    }
+
+    return { products }
+  }
+
+  private normalizeQuery(input: string) {
+    return input
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .replace(/["'`]+/g, '')
+      .trim()
+  }
+
+  private swapKeyboardLayout(input: string) {
+    // Basic EN<->RU QWERTY swap, helps with "vbhf" -> "Ğ¼Ğ¸Ñ€" type queries.
+    const en = "`qwertyuiop[]asdfghjkl;'zxcvbnm,.~@#$^&".split('')
+    const ru = "Ñ‘Ğ¹Ñ†ÑƒĞºĞµĞ½Ğ³ÑˆÑ‰Ğ·Ñ…ÑŠÑ„Ñ‹Ğ²Ğ°Ğ¿Ñ€Ğ¾Ğ»Ğ´Ğ¶ÑÑÑ‡ÑĞ¼Ğ¸Ñ‚ÑŒĞ±Ñ.Ğ\"â„–;:?".split('')
+    const mapEnToRu = new Map(en.map((c, i) => [c, ru[i] ?? c]))
+    const mapRuToEn = new Map(ru.map((c, i) => [c, en[i] ?? c]))
+    const hasRu = /[Ğ°-ÑÑ‘]/i.test(input)
+    const hasEn = /[a-z]/i.test(input)
+    const map = hasEn && !hasRu ? mapEnToRu : hasRu && !hasEn ? mapRuToEn : null
+    if (!map) return input
+    return input
+      .split('')
+      .map((ch) => map.get(ch) ?? map.get(ch.toLowerCase()) ?? ch)
+      .join('')
+  }
+
+  private async fetchProductSuggestions(q: string, limit: number, city?: string) {
+    const qb = this.productsRepo
+      .createQueryBuilder('product')
+      .leftJoinAndSelect('product.category', 'category')
+      .leftJoinAndSelect('product.images', 'images')
+
+    qb.andWhere('product.isActive = true')
+    qb.andWhere('product.archived = false')
+
+    // Guardrail: Ğ¿Ğ¾Ğ´ÑĞºĞ°Ğ·ĞºĞ¸ Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ´Ğ»Ñ finished Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ¾Ğ².
+    qb.andWhere("product.kind = 'finished'")
+
+    // Score: prefix match > contains match > article match
+    qb.setParameter('qPrefix', `${q}%`)
+    qb.setParameter('qContains', `%${q}%`)
+    qb.addSelect(
+      `CASE
+        WHEN product.name ILIKE :qPrefix THEN 3
+        WHEN product.article ILIKE :qPrefix THEN 3
+        WHEN product.name ILIKE :qContains THEN 2
+        WHEN product.article ILIKE :qContains THEN 2
+        ELSE 0
+      END`,
+      'rank',
+    )
+    qb.where('product.name ILIKE :qContains OR product.article ILIKE :qContains')
+
+    if (city) {
+      qb.setParameter('city', city)
+      qb.leftJoin(
+        'stocks',
+        'cityStock',
+        'cityStock.productId = product.id AND cityStock.warehouse = :city',
+      )
+      qb.addSelect('COALESCE(cityStock.qty, 0)', 'cityqty')
+      qb.andWhere('(product.city = :city OR COALESCE(cityStock.qty, 0) > 0)')
+      qb.addOrderBy('cityqty', 'DESC')
+    }
+
+    qb.addOrderBy('rank', 'DESC')
+    qb.addOrderBy('product.popularity', 'DESC')
+    qb.take(limit)
+
+    const products = await qb.getMany()
+
+    const wholesaleCoef = Number(process.env.WHOLESALE_COEF ?? '0.85')
+    for (const p of products as any[]) {
+      const retail = Number(p.price)
+      p.retailPrice = p.price
+      if (Number.isFinite(retail)) {
+        p.wholesalePrice = (retail * wholesaleCoef).toFixed(2)
+      } else {
+        p.wholesalePrice = p.price
+      }
+    }
+
+    return products
+  }
+
+  private async fetchCategorySuggestions(q: string, limit: number) {
+    const qb = this.categoriesRepo.createQueryBuilder('category')
+    qb.setParameter('qPrefix', `${q}%`)
+    qb.setParameter('qContains', `%${q}%`)
+    qb.addSelect(
+      `CASE
+        WHEN category.name ILIKE :qPrefix THEN 3
+        WHEN category.slug ILIKE :qPrefix THEN 3
+        WHEN category.name ILIKE :qContains THEN 2
+        WHEN category.slug ILIKE :qContains THEN 2
+        ELSE 0
+      END`,
+      'rank',
+    )
+    qb.where('category.name ILIKE :qContains OR category.slug ILIKE :qContains')
+    qb.andWhere('category.isActive = true')
+    qb.addOrderBy('rank', 'DESC')
+    qb.addOrderBy('category.sortOrder', 'ASC')
+    qb.take(limit)
+    return qb.getMany()
+  }
+
+  async suggest(query: SuggestQueryDto, user?: any | null) {
+    const limit = query.limit ?? 8
+    const raw = String(query.query ?? '')
+    const q0 = this.normalizeQuery(raw)
+
+    if (!q0) {
+      return { products: [], categories: [], correctedQuery: null }
+    }
+
+    // Try original query, then keyboard-layout swapped variant.
+    const qSwap = this.normalizeQuery(this.swapKeyboardLayout(q0))
+    const variants = Array.from(new Set([q0, qSwap].filter(Boolean)))
+
+    let products: any[] = []
+    let categories: any[] = []
+    let used: string | null = null
+
+    for (const v of variants) {
+      products = await this.fetchProductSuggestions(v, limit, query.city)
+      categories = await this.fetchCategorySuggestions(v, 5)
+      if (products.length || categories.length) {
+        used = v
+        break
+      }
+    }
+
+    // De-dup products by id if we ever expand variants in the future
+    const seen = new Set<number>()
+    products = products.filter((p) => {
+      if (seen.has(p.id)) return false
+      seen.add(p.id)
+      return true
+    })
+
+    // Attach unified server-side pricing
+    const discountPercent = await this.getDiscountPercentForUser(user)
+    const isStore = Boolean(user && user?.role === 'store')
+    const wholesaleCoef = Number(process.env.WHOLESALE_COEF ?? '0.85')
+    for (const p of products as any[]) {
+      const retailRaw = Number(p.price)
+      const retailRounded = Number.isFinite(retailRaw) ? Math.round(retailRaw) : 0
+      p.price = retailRounded
+      p.retailPrice = retailRounded
+      if (isStore) {
+        const pb = this.pricing.getPriceForContext(p, { discountPercent })
+        p.priceInfo = pb
+        p.wholesalePrice = pb.final
+      } else {
+        const approx = Math.round(retailRounded * wholesaleCoef)
+        p.priceInfo = { retail: retailRounded, discountPercent: 0, discount: 0, final: retailRounded }
+        p.wholesalePrice = approx
+      }
+    }
+
+    return {
+      products,
+      categories,
+      correctedQuery: used && used !== q0 ? used : null,
+    }
+  }
+
+  // ----------------------
+  // Admin catalog (manager)
+  // ----------------------
+
+  async createCategory(dto: CreateCategoryDto) {
+    const baseSlug = String(dto.slug || '').trim() || this.slugify(dto.name)
+
+    // Ensure unique slug
+    let slug = baseSlug
+    let i = 2
+    while (await this.categoriesRepo.findOne({ where: { slug } as any })) {
+      slug = `${baseSlug}-${i++}`
+    }
+
+    let parent: Category | null = null
+    if (dto.parentId !== undefined && dto.parentId !== null) {
+      parent = await this.categoriesRepo.findOne({ where: { id: dto.parentId } })
+      if (!parent) throw new NotFoundException('Parent category not found')
+    }
+
+    const category = this.categoriesRepo.create({
+      slug,
+      name: dto.name,
+      description: dto.description ?? null,
+      imageUrl: dto.imageUrl ?? null,
+      parent,
+      sortOrder: dto.sortOrder ?? 0,
+      isActive: dto.isActive ?? true,
+    })
+    await this.categoriesRepo.save(category)
+    return { category }
+  }
+
+  async updateCategory(id: number, dto: UpdateCategoryDto) {
+    const category = await this.categoriesRepo.findOne({ where: { id } })
+    if (!category) throw new NotFoundException('Category not found')
+
+    if (typeof dto.slug === 'string') {
+      const next = dto.slug.trim() || this.slugify(dto.name ?? category.name)
+      category.slug = next
+    }
+    if (typeof dto.name === 'string') category.name = dto.name
+    if (dto.description !== undefined) category.description = dto.description ?? null
+    if (dto.imageUrl !== undefined) category.imageUrl = dto.imageUrl ?? null
+    if (dto.imageUrl !== undefined) category.imageUrl = dto.imageUrl ?? null
+
+    if (dto.parentId !== undefined) {
+      if (dto.parentId === null) {
+        category.parent = null
+      } else {
+        const parent = await this.categoriesRepo.findOne({ where: { id: dto.parentId } })
+        if (!parent) throw new NotFoundException('Parent category not found')
+        // prevent self-parenting
+        if (parent.id === category.id) {
+          throw new BadRequestException('Category cannot be parent of itself')
+        }
+        category.parent = parent
+      }
+    }
+
+    if (dto.sortOrder !== undefined) category.sortOrder = Number(dto.sortOrder) || 0
+    if (dto.isActive !== undefined) category.isActive = !!dto.isActive
+
+    // If slug is still empty/null (legacy), generate it
+    if (!category.slug) {
+      const base = this.slugify(category.name)
+      let slug = base
+      let i = 2
+      while (await this.categoriesRepo.findOne({ where: { slug } as any })) {
+        slug = `${base}-${i++}`
+      }
+      category.slug = slug
+    }
+
+    await this.categoriesRepo.save(category)
+    return { category }
+  }
+
+  async deleteCategory(id: number) {
+    const category = await this.categoriesRepo.findOne({ where: { id } })
+    if (!category) throw new NotFoundException('Category not found')
+
+    // ĞĞµ ÑƒĞ´Ğ°Ğ»ÑĞµĞ¼, ĞµÑĞ»Ğ¸ ĞµÑÑ‚ÑŒ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹ â€” Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ ÑĞ»ÑƒÑ‡Ğ°Ğ¹Ğ½Ğ¾ Ğ½Ğµ Â«ÑĞ»Ğ¾Ğ¼Ğ°Ñ‚ÑŒÂ» ĞºĞ°Ñ‚Ğ°Ğ»Ğ¾Ğ³.
+    const productsCount = await this.productsRepo.count({ where: { category: { id } as any } })
+    if (productsCount > 0) {
+      return {
+        ok: false,
+        message: 'ĞĞµĞ»ÑŒĞ·Ñ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚ÑŒ ĞºĞ°Ñ‚ĞµĞ³Ğ¾Ñ€Ğ¸Ñ Ñ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°Ğ¼Ğ¸. Ğ¡Ğ½Ğ°Ñ‡Ğ°Ğ»Ğ° Ğ¿ĞµÑ€ĞµĞ½ĞµÑĞ¸Ñ‚Ğµ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ñ‹ Ğ¸Ğ»Ğ¸ ÑƒĞ´Ğ°Ğ»Ğ¸Ñ‚Ğµ Ğ¸Ñ….',
+      }
+    }
+
+    await this.categoriesRepo.remove(category)
+    return { ok: true }
+  }
+
+  async adminListProducts(query: AdminProductsQueryDto) {
+    const qb = this.productsRepo
+      .createQueryBuilder('product')
+      .leftJoinAndSelect('product.category', 'category')
+      .leftJoinAndSelect('product.images', 'images')
+
+const showArchived = String((query as any).showArchived || '').toLowerCase()
+if (!(showArchived === 'true' || showArchived === '1')) {
+  qb.andWhere('product.archived = false')
+}
+
+
+    if (query.kind) {
+      qb.andWhere('product.kind = :kind', { kind: query.kind })
+    }
+
+    if (query.city) {
+      const city = String(query.city).trim().toUpperCase()
+      if (city) qb.andWhere('product.city = :city', { city })
+    }
+
+    // Optional: filter by computed issues
+    if (query.issue) {
+      const issue = String(query.issue).trim()
+      if (issue === 'no_price') {
+        qb.andWhere('(product.price IS NULL OR product.price::numeric <= 0)')
+      } else if (issue === 'no_image') {
+        // left join ensures images.id is NULL when there are no images
+        qb.andWhere('images.id IS NULL')
+      } else if (issue === 'no_category') {
+        qb.andWhere('product.categoryId IS NULL')
+      }
+    }
+
+    if (query.categoryId) {
+      const cid = Number(query.categoryId)
+      const cat = await this.categoriesRepo.findOne({ where: { id: cid } as any, relations: ['children', 'parent'] })
+      if (cat && !cat.parent) {
+        const ids = [cat.id, ...((cat.children || []).map((c) => c.id))]
+        qb.andWhere('category.id IN (:...cids)', { cids: ids })
+      } else {
+        qb.andWhere('category.id = :cid', { cid })
+      }
+    }
+
+    if (query.q) {
+      const q = String(query.q).trim()
+      if (q) {
+        qb.andWhere(
+          '(product.name ILIKE :q OR product.article ILIKE :q OR product.slug ILIKE :q)',
+          { q: `%${q}%` },
+        )
+      }
+    }
+
+    qb.orderBy('product.id', 'DESC')
+
+    const limit = query.limit ?? 50
+    const page = query.page ?? 1
+    qb.take(limit).skip((page - 1) * limit)
+
+    const [items, total] = await qb.getManyAndCount()
+    // attach stock qty for finished goods (sum across warehouses)
+    const ids = items.map((p) => p.id).filter(Boolean)
+    let stockMap: Record<number, number> = {}
+    if (ids.length) {
+      const rows = await this.stockRepo
+        .createQueryBuilder('s')
+        .select('s.productId', 'productId')
+        .addSelect('SUM(s.qty)', 'qty')
+        .where('s.productId IN (:...ids)', { ids })
+        .groupBy('s.productId')
+        .getRawMany()
+      stockMap = {}
+      for (const r of rows) {
+        const pid = Number(r.productId)
+        stockMap[pid] = Number(r.qty) || 0
+      }
+    }
+    // Attach BOM presence for finished products
+    let bomCountMap: Record<number, number> = {}
+    if (ids.length) {
+      const rows = await this.bomRepo
+        .createQueryBuilder('b')
+        .select('b.productId', 'productId')
+        .addSelect('COUNT(1)', 'cnt')
+        .where('b.productId IN (:...ids)', { ids })
+        .groupBy('b.productId')
+        .getRawMany()
+      for (const r of rows) {
+        bomCountMap[Number(r.productId)] = Number(r.cnt) || 0
+      }
+    }
+
+    const products = items.map((p: any) => {
+      const issues: string[] = []
+      const priceNum = Number(p.price)
+      if (!p.price || Number.isNaN(priceNum) || priceNum <= 0) issues.push('no_price')
+      if (!p.images || !Array.isArray(p.images) || p.images.length === 0) issues.push('no_image')
+      if (!p.category || !p.category?.id) issues.push('no_category')
+      const hasBom = p.kind === 'finished' ? (bomCountMap[p.id] ?? 0) > 0 : false
+      return { ...p, stockQty: stockMap[p.id] ?? 0, issues, hasBom }
+    })
+    return { total, page, limit, products }
+  }
+
+  // ----------------------
+  // BOM (recipe) for production
+  // ----------------------
+
+  async adminGetProductBom(productId: number) {
+    const product = await this.productsRepo.findOne({ where: { id: productId } as any })
+    if (!product) throw new NotFoundException('Ğ¢Ğ¾Ğ²Ğ°Ñ€ Ğ½Ğµ Ğ½Ğ°Ğ¹Ğ´ĞµĞ½')
+
+    const items = await this.bomRepo.find({
+      where: { productId } as any,
+      order: { id: 'ASC' } as any,
+    })
+
+    return {
+      productId,
+      hasBom: items.length > 0,
+      items: items.map((x: any) => ({
+        id: x.id,
+        componentProductId: x.componentProductId,
+        qty: Number(x.qty),
+        component: x.componentProduct
+          ? {
+              id: x.componentProduct.id,
+              name: x.componentProduct.name,
+              article: x.componentProduct.article,
+              slug: x.componentProduct.slug,
+              kind: x.componentProduct.kind,
+            }
+          : null,
+      })),
+    }
+  }
+
+  async adminReplaceProductBom(productId: number, items: Array<{ componentProductId: number; qty: number }>, userId: number | null) {
+    const product = await this.productsRepo.findOne({ where: { id: productId } as any })
+    if (!product) throw new NotFoundException('Ğ¢Ğ¾Ğ²Ğ°Ñ€ Ğ½Ğµ Ğ½Ğ°Ğ¹Ğ´ĞµĞ½')
+
+    if (product.kind !== 'finished') {
+      throw new BadRequestException('BOM Ğ¼Ğ¾Ğ¶Ğ½Ğ¾ Ğ·Ğ°Ğ´Ğ°Ğ²Ğ°Ñ‚ÑŒ Ñ‚Ğ¾Ğ»ÑŒĞºĞ¾ Ğ´Ğ»Ñ Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ğ¾Ğ³Ğ¾ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ° (finished)')
+    }
+
+    const normalized = (items || []).map((i) => ({
+      componentProductId: Number(i.componentProductId),
+      qty: Number(i.qty ?? 1),
+    }))
+
+    // Validate payload
+    const seen = new Set<number>()
+    for (const i of normalized) {
+      if (!Number.isInteger(i.componentProductId) || i.componentProductId <= 0) {
+        throw new BadRequestException('ĞĞµĞºĞ¾Ñ€Ñ€ĞµĞºÑ‚Ğ½Ñ‹Ğ¹ componentProductId')
+      }
+      if (!Number.isFinite(i.qty) || i.qty <= 0) {
+        throw new BadRequestException('qty Ğ´Ğ¾Ğ»Ğ¶Ğ½Ğ¾ Ğ±Ñ‹Ñ‚ÑŒ Ğ±Ğ¾Ğ»ÑŒÑˆĞµ 0')
+      }
+      if (seen.has(i.componentProductId)) {
+        throw new BadRequestException('Ğ’ Ñ€ĞµÑ†ĞµĞ¿Ñ‚Ğµ Ğ½Ğµ Ğ´Ğ¾Ğ»Ğ¶Ğ½Ğ¾ Ğ±Ñ‹Ñ‚ÑŒ Ğ´ÑƒĞ±Ğ»Ğ¸ĞºĞ°Ñ‚Ğ¾Ğ² Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²Ğ¾Ğº')
+      }
+      seen.add(i.componentProductId)
+    }
+
+    // Components must exist and be blanks
+    if (normalized.length) {
+      const ids = normalized.map((x) => x.componentProductId)
+      const comps = await this.productsRepo.find({ where: { id: In(ids) } as any })
+      const byId: Record<number, any> = {}
+      for (const c of comps as any[]) byId[c.id] = c
+      for (const id of ids) {
+        const c = byId[id]
+        if (!c) throw new BadRequestException(`Ğ—Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ° (productId=${id}) Ğ½Ğµ Ğ½Ğ°Ğ¹Ğ´ĞµĞ½Ğ°`)
+        if (c.kind !== 'blank') throw new BadRequestException(`Ğ¢Ğ¾Ğ²Ğ°Ñ€ (productId=${id}) Ğ½Ğµ ÑĞ²Ğ»ÑĞµÑ‚ÑÑ Ğ·Ğ°Ğ³Ğ¾Ñ‚Ğ¾Ğ²ĞºĞ¾Ğ¹ (blank)`)
+      }
+    }
+
+    await this.dataSource.transaction(async (manager) => {
+      await manager.getRepository(BomItem).delete({ productId } as any)
+
+      if (normalized.length) {
+        const rows = normalized.map((x) =>
+          manager.getRepository(BomItem).create({
+            productId,
+            componentProductId: x.componentProductId,
+            qty: String(x.qty),
+          }),
+        )
+        await manager.getRepository(BomItem).save(rows)
+      }
+    })
+
+    await this.writeAudit(userId, 'product.bom.replace', 'product', { productId, items: normalized })
+    return this.adminGetProductBom(productId)
+  }
+
+  private formatArticle(regionCode: string, n: number) {
+    const rc = String(regionCode ?? '').trim() || '00'
+    const num = String(Math.max(0, Number(n) || 0)).padStart(4, '0')
+    return `${rc}-${num}`
+  }
+
+  private async makeUniqueProductSlug(base: string, excludeId?: number): Promise<string> {
+    const raw = String(base || '').trim()
+    const baseSlug = raw || 'product'
+
+    const exists = async (slug: string) => {
+      const qb = this.productsRepo
+        .createQueryBuilder('p')
+        .select('p.id')
+        .where('p.slug = :slug', { slug })
+        .limit(1)
+      if (excludeId) qb.andWhere('p.id != :id', { id: excludeId })
+      const found = await qb.getOne()
+      return !!found
+    }
+
+    if (!(await exists(baseSlug))) return baseSlug
+
+    let i = 2
+    while (i < 10_000) {
+      const candidate = `${baseSlug}-${i}`
+      if (!(await exists(candidate))) return candidate
+      i++
+    }
+
+    // fallback â€” Ğ¾Ñ‡ĞµĞ½ÑŒ Ğ¼Ğ°Ğ»Ğ¾Ğ²ĞµÑ€Ğ¾ÑÑ‚Ğ½Ğ¾, Ğ½Ğ¾ Ğ¿ÑƒÑÑ‚ÑŒ Ğ±ÑƒĞ´ĞµÑ‚
+    return `${baseSlug}-${Date.now()}`
+  }
+
+  private async resolveRegionCodeByCityCode(cityCode?: string | null, manager?: any): Promise<string> {
+    const city = String(cityCode || '').trim().toUpperCase()
+    if (!city) return ''
+
+    // Primary source of truth: ÑĞ¿Ñ€Ğ°Ğ²Ğ¾Ñ‡Ğ½Ğ¸Ğº Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ¾Ğ²
+    const cityRepo = manager ? manager.getRepository(City) : this.citiesRepo
+    const cityRow = await cityRepo.findOne({ where: { code: city } as any })
+    if (cityRow && String((cityRow as any).regionCode || '').trim()) {
+      return String((cityRow as any).regionCode).trim()
+    }
+
+    // Fallback for legacy setups where city code == warehouse code
+    const whRepo = manager ? manager.getRepository(Warehouse) : this.warehousesRepo
+    const warehouse = await whRepo.findOne({ where: { code: city } as any })
+    return String((warehouse as any)?.regionCode || '').trim()
+  }
+
+  /**
+   * Ğ’Ğ¾Ğ·Ğ²Ñ€Ğ°Ñ‰Ğ°ĞµÑ‚ ÑĞ»ĞµĞ´ÑƒÑÑ‰Ğ¸Ğ¹ Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ» Ğ´Ğ»Ñ Ğ²Ñ‹Ğ±Ñ€Ğ°Ğ½Ğ½Ğ¾Ğ³Ğ¾ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ° Ğ‘Ğ•Ğ— ÑƒĞ²ĞµĞ»Ğ¸Ñ‡ĞµĞ½Ğ¸Ñ ÑÑ‡Ñ‘Ñ‚Ñ‡Ğ¸ĞºĞ°.
+   * Ğ˜ÑĞ¿Ğ¾Ğ»ÑŒĞ·ÑƒĞµÑ‚ÑÑ ĞºĞ°Ğº Ğ¿Ñ€ĞµĞ²ÑŒÑ Ğ² Ğ°Ğ´Ğ¼Ğ¸Ğ½ĞºĞµ Ğ¿Ñ€Ğ¸ Ğ¿ĞµÑ€ĞµĞºĞ»ÑÑ‡ĞµĞ½Ğ¸Ğ¸ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ°.
+   */
+  async peekNextArticle(
+    cityCode?: string | null,
+  ): Promise<{ article: string; city: string; regionCode: string; number: number }> {
+    const city = String(cityCode || '').trim().toUpperCase() || '00'
+    const regionCode = await this.resolveRegionCodeByCityCode(city)
+    const nextNumber = await this.computeNextArticleNumber(regionCode)
+    const article = this.formatArticle(regionCode, nextNumber)
+    return { article, city, regionCode, number: nextNumber }
+  }
+
+  /**
+   * Ğ ĞµĞ·ĞµÑ€Ğ²Ğ¸Ñ€ÑƒĞµÑ‚ ÑĞ»ĞµĞ´ÑƒÑÑ‰Ğ¸Ğ¹ Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ» Ğ´Ğ»Ñ Ğ²Ñ‹Ğ±Ñ€Ğ°Ğ½Ğ½Ğ¾Ğ³Ğ¾ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ°.
+   * Ğ¡Ñ‡Ñ‘Ñ‚Ñ‡Ğ¸Ğº Ğ²ĞµĞ´Ñ‘Ñ‚ÑÑ Ğ¾Ñ‚Ğ´ĞµĞ»ÑŒĞ½Ğ¾ Ğ´Ğ»Ñ ĞºĞ°Ğ¶Ğ´Ğ¾Ğ³Ğ¾ cityCode.
+   */
+  async reserveNextArticle(cityCode?: string | null): Promise<{ article: string; city: string; regionCode: string; number: number }> {
+    const city = String(cityCode || '').trim().toUpperCase() || '00'
+
+    return this.sequencesRepo.manager.transaction(async (manager) => {
+      const seqRepo = manager.getRepository(ArticleSequence)
+      const regionCode = await this.resolveRegionCodeByCityCode(city, manager)
+
+      // Ğ‘Ğ»Ğ¾ĞºĞ¸Ñ€ÑƒĞµĞ¼ sequence-ÑÑ‚Ñ€Ğ¾ĞºÑƒ (Ğ¸Ğ»Ğ¸ ÑĞ¾Ğ·Ğ´Ğ°Ñ‘Ğ¼ ĞµÑ‘) ĞºĞ°Ğº "Ğ¼ÑŒÑÑ‚ĞµĞºÑ" Ğ´Ğ»Ñ Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ°,
+      // Ğ½Ğ¾ ÑĞ°Ğ¼ Ğ½Ğ¾Ğ¼ĞµÑ€ ÑÑ‡Ğ¸Ñ‚Ğ°ĞµĞ¼ Ğ¾Ñ‚ Ğ¤ĞĞšĞ¢Ğ˜Ğ§Ğ•Ğ¡ĞšĞĞ“Ğ Ğ¼Ğ°ĞºÑĞ¸Ğ¼ÑƒĞ¼Ğ° ÑÑ€ĞµĞ´Ğ¸ ÑĞ¾Ğ·Ğ´Ğ°Ğ½Ğ½Ñ‹Ñ… Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ¾Ğ².
+      let seq = await seqRepo.findOne({ where: { cityCode: city }, lock: { mode: 'pessimistic_write' } as any })
+      if (!seq) seq = seqRepo.create({ cityCode: city, lastNumber: 0 })
+
+      const nextNumber = await this.computeNextArticleNumber(regionCode, manager)
+      seq.lastNumber = nextNumber
+      await seqRepo.save(seq)
+
+      const article = this.formatArticle(regionCode, nextNumber)
+      return { article, city, regionCode, number: nextNumber }
+    })
+  }
+
+  /**
+   * Ğ¡Ñ‡Ğ¸Ñ‚Ğ°ĞµÑ‚ ÑĞ»ĞµĞ´ÑƒÑÑ‰Ğ¸Ğ¹ Ğ½Ğ¾Ğ¼ĞµÑ€ Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ»Ğ° Ğ¿Ğ¾ Ñ„Ğ°ĞºÑ‚Ğ¸Ñ‡ĞµÑĞºĞ¸ ÑÑƒÑ‰ĞµÑÑ‚Ğ²ÑƒÑÑ‰Ğ¸Ğ¼ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ°Ğ¼.
+   * ĞŸÑ€Ğ¸Ğ¼ĞµÑ€: ĞµÑĞ»Ğ¸ ĞµÑÑ‚ÑŒ 79-0016, Ğ²ĞµÑ€Ğ½Ñ‘Ñ‚ 17.
+   */
+  private async computeNextArticleNumber(regionCode: string, manager?: any): Promise<number> {
+    // Ğ’ Ğ¿Ñ€Ğ¾ĞµĞºÑ‚Ğµ Ğ±Ñ‹Ğ²Ğ°ĞµÑ‚, Ñ‡Ñ‚Ğ¾ Ñƒ ÑĞºĞ»Ğ°Ğ´Ğ°/Ğ³Ğ¾Ñ€Ğ¾Ğ´Ğ° Ğ½Ğµ Ğ·Ğ°Ğ´Ğ°Ğ½ regionCode.
+    // Ğ¢Ğ¾Ğ³Ğ´Ğ° Ğ°Ñ€Ñ‚Ğ¸ĞºÑƒĞ» Ñ„Ğ¾Ñ€Ğ¼Ğ°Ñ‚Ğ¸Ñ€ÑƒĞµÑ‚ÑÑ ĞºĞ°Ğº '00-0001' (ÑĞ¼. formatArticle).
+    // Ğ’Ğ°Ğ¶Ğ½Ğ¾: Ğ² ÑÑ‚Ğ¾Ğ¼ ÑĞ»ÑƒÑ‡Ğ°Ğµ Ğ¼Ñ‹ ĞĞ• Ğ´Ğ¾Ğ»Ğ¶Ğ½Ñ‹ ĞºĞ°Ğ¶Ğ´Ñ‹Ğ¹ Ñ€Ğ°Ğ· Ğ½Ğ°Ñ‡Ğ¸Ğ½Ğ°Ñ‚ÑŒ Ñ 1,
+    // Ğ¸Ğ½Ğ°Ñ‡Ğµ Ğ¿Ğ¾Ğ»ÑƒÑ‡Ğ¸Ğ¼ Ğ´ÑƒĞ±Ğ»Ğ¸ Ğ¿Ğ¾ ÑƒĞ½Ğ¸ĞºĞ°Ğ»ÑŒĞ½Ğ¾Ğ¼Ñƒ Ğ¸Ğ½Ğ´ĞµĞºÑÑƒ article.
+    const rc = String(regionCode || '').trim() || '00'
+
+    const repo = manager ? manager.getRepository(Product) : this.productsRepo
+    // MAX(split_part(article,'-',2)::int) where split_part(article,'-',1)=:rc
+    const row = await repo
+      .createQueryBuilder('p')
+      .select("MAX(CAST(NULLIF(split_part(p.article, '-', 2), '') AS int))", 'maxnum')
+      .where("split_part(p.article, '-', 1) = :rc", { rc })
+      .andWhere("p.article ~ '^[0-9]+-[0-9]+'")
+      .getRawOne()
+
+    const maxnum = Number(row?.maxnum ?? row?.maxnum) || 0
+    return maxnum + 1
+  }
+
+  async createProduct(dto: CreateProductDto, userId: number | null = null) {
+    const category = await this.categoriesRepo.findOne({ where: { id: dto.categoryId } })
+    if (!category) throw new NotFoundException('Category not found')
+
+    const city = dto.city ? String(dto.city).trim().toUpperCase() : null
+    const articleRaw = String((dto as any).article || '').trim()
+    const article = articleRaw ? articleRaw : (await this.reserveNextArticle(city)).article
+
+    const desiredSlug = String((dto as any).slug || dto.name || '').trim()
+    const slug = await this.makeUniqueProductSlug(desiredSlug)
+
+    const product = this.productsRepo.create({
+      slug,
+      name: dto.name,
+      article,
+      price: dto.price,
+      // nullable in DB; omit when not provided
+      weight: dto.weight,
+      city,
+      description: dto.description ?? null,
+      specs: dto.specs ?? null,
+      isAvailable: dto.isAvailable ?? true,
+      isActive: dto.isActive ?? true,
+      kind: (dto.kind === 'blank' || dto.kind === 'finished') ? dto.kind : 'finished',
+      category,
+      popularity: 0,
+    })
+
+    await this.productsRepo.save(product)
+
+    // Ğ­Ñ‚Ğ°Ğ¿ B: Â«Stock Ğ²ÑĞµĞ³Ğ´Ğ° ÑÑƒÑ‰ĞµÑÑ‚Ğ²ÑƒĞµÑ‚Â» â€” Ğ°Ğ²Ñ‚Ğ¾ÑĞ¾Ğ·Ğ´Ğ°Ğ½Ğ¸Ğµ ÑÑ‚Ñ€Ğ¾ĞºĞ¸ stock Ñ qty=0
+    const kind = (product as any).kind === 'blank' ? 'blank' : 'finished'
+    const targetWarehouse = kind === 'blank' ? WAREHOUSE_CODES.BLANKS : WAREHOUSE_CODES.FINISHED
+    await this.ensureStockRow(product, targetWarehouse)
+
+    await this.writeAudit(userId, 'catalog.product.create', 'product', {
+      productId: product.id,
+      name: product.name,
+      slug: product.slug,
+      article: product.article,
+    })
+    const saved = await this.productsRepo.findOne({ where: { id: product.id }, relations: ['category', 'images'] })
+    return { product: saved }
+  }
+
+  async updateProduct(id: number, dto: UpdateProductDto, userId: number | null = null) {
+    const product = await this.productsRepo.findOne({ where: { id }, relations: ['category', 'images'] })
+    if (!product) throw new NotFoundException('Product not found')
+
+    const before: any = {
+      slug: product.slug,
+      name: product.name,
+      article: product.article,
+      price: product.price,
+      weight: product.weight,
+      city: product.city,
+      description: product.description,
+      specs: product.specs,
+      isAvailable: product.isAvailable,
+      isActive: product.isActive,
+      archived: (product as any).archived ?? false,
+      kind: product.kind,
+      categoryId: product.category?.id ?? null,
+    }
+
+    if (typeof dto.slug === 'string') {
+      const desired = String(dto.slug || '').trim() || product.slug
+      product.slug = await this.makeUniqueProductSlug(desired, id)
+    }
+    if (typeof dto.name === 'string') product.name = dto.name
+    if (typeof dto.article === 'string') product.article = dto.article
+    if (typeof dto.price === 'string') product.price = dto.price
+    if (dto.weight !== undefined) product.weight = dto.weight
+    if (dto.city !== undefined) product.city = dto.city ? String(dto.city).trim().toUpperCase() : null
+    if (dto.description !== undefined) product.description = dto.description ?? null
+    if (dto.specs !== undefined) product.specs = dto.specs ?? null
+    if (typeof dto.isAvailable === 'boolean') product.isAvailable = dto.isAvailable
+    if (typeof (dto as any).isActive === 'boolean') product.isActive = (dto as any).isActive
+    if (typeof (dto as any).archived === 'boolean') (product as any).archived = (dto as any).archived
+    if (typeof (dto as any).kind === 'string') {
+      const k = String((dto as any).kind || '').trim() as any
+      if (k === 'blank' || k === 'finished') product.kind = k
+    }
+
+    if ((dto as any).categoryId !== undefined) {
+      const nextCategoryId = Number((dto as any).categoryId)
+      if (Number.isFinite(nextCategoryId) && nextCategoryId > 0) {
+        const category = await this.categoriesRepo.findOne({ where: { id: nextCategoryId } })
+        if (!category) throw new NotFoundException('Category not found')
+        product.category = category
+      } else {
+        ;(product as any).category = null
+      }
+    }
+
+    const after: any = {
+      slug: product.slug,
+      name: product.name,
+      article: product.article,
+      price: product.price,
+      weight: product.weight,
+      city: product.city,
+      description: product.description,
+      specs: product.specs,
+      isAvailable: product.isAvailable,
+      isActive: product.isActive,
+      archived: (product as any).archived ?? false,
+      kind: product.kind,
+      categoryId: product.category?.id ?? null,
+    }
+
+    await this.productsRepo.save(product)
+
+    // audit field-level changes
+    const fields = Object.keys(after)
+    for (const field of fields) {
+      const a = after[field]
+      const b = before[field]
+      const changed = JSON.stringify(a) !== JSON.stringify(b)
+      if (!changed) continue
+      await this.writeAudit(userId, 'catalog.product.update', 'product', {
+        productId: id,
+        field,
+        from: b,
+        to: a,
+      })
+    }
+
+    const saved = await this.productsRepo.findOne({ where: { id }, relations: ['category', 'images'] })
+    return { product: saved }
+  }
+
+  
+async deleteProduct(id: number, userId: number | null = null) {
+    // Backward-compatible: DELETE now archives product instead of hard delete.
+    const product = await this.productsRepo.findOne({ where: { id }, relations: ['images'] })
+    if (!product) throw new NotFoundException('Product not found')
+
+    if ((product as any).archived) {
+      return { ok: true, already: true }
+    }
+
+    // Soft guard: if product is referenced in orders or has stock, do not allow hard deletion.
+    // We archive instead, so history/analytics remain intact.
+    ;(product as any).archived = true
+    await this.productsRepo.save(product)
+
+    await this.writeAudit(userId, 'catalog.product.archive', 'product', {
+      productId: id,
+      name: product.name,
+      slug: product.slug,
+      article: product.article,
+    })
+
+    return { ok: true }
+  }
+
+  /**
+   * Ğ¡Ğ¾Ğ·Ğ´Ğ°Ñ‘Ñ‚ ĞºĞ»Ğ¾Ğ½ Ñ‚Ğ¾Ğ²Ğ°Ñ€Ğ° ĞºĞ°Ğº Ñ‡ĞµÑ€Ğ½Ğ¾Ğ²Ğ¸Ğº (ÑĞºÑ€Ñ‹Ñ‚ Ğ¸Ğ· ĞºĞ°Ñ‚Ğ°Ğ»Ğ¾Ğ³Ğ°):
+   * - Ğ½Ğ¾Ğ²Ñ‹Ğ¹ slug (ÑÑ‚Ğ°Ñ€Ñ‹Ğ¹ + -copy)
+   * - Ğ½Ğ¾Ğ²Ñ‹Ğ¹ article (Ñ‡ĞµÑ€ĞµĞ· ...)
+   * - isActive = false
+   */
+  async cloneProduct(
+    id: number,
+    userId: number | null = null,
+    opts?: { fields?: string[]; includeImages?: boolean },
+  ) {
+    const src = await this.productsRepo.findOne({ where: { id }, relations: ['category', 'images'] })
+    if (!src) throw new NotFoundException('Product not found')
+
+    const allowedFields = new Set([
+      'name',
+      'price',
+      'weight',
+      'city',
+      'categoryId',
+      'isAvailable',
+      'kind',
+      'description',
+      'specs',
+    ])
+    const fields = Array.isArray(opts?.fields)
+      ? opts!.fields.filter((f) => allowedFields.has(String(f)))
+      : Array.from(allowedFields)
+    const shouldCopy = (f: string) => fields.includes(f)
+    const includeImages = opts?.includeImages !== undefined ? !!opts.includeImages : true
+
+    const city = src.city ? String(src.city).trim().toUpperCase() : null
+    const article = (await this.reserveNextArticle(city)).article
+    const slug = await this.makeUniqueProductSlug(`${src.slug}-copy`)
+
+    const clone = this.productsRepo.create({
+      slug,
+      name: shouldCopy('name') ? `${src.name} (ĞºĞ¾Ğ¿Ğ¸Ñ)` : `ĞĞ¾Ğ²Ñ‹Ğ¹ Ñ‚Ğ¾Ğ²Ğ°Ñ€ ${article}`,
+      article,
+      price: shouldCopy('price') ? src.price : '0.00',
+      weight: shouldCopy('weight') ? src.weight : undefined,
+      city: shouldCopy('city') ? city : null,
+      description: shouldCopy('description') ? (src.description ?? null) : null,
+      specs: shouldCopy('specs') ? (src.specs ?? null) : null,
+      isAvailable: shouldCopy('isAvailable') ? (src.isAvailable ?? true) : true,
+      // Ñ‡ĞµÑ€Ğ½Ğ¾Ğ²Ğ¸Ğº-ĞºĞ»Ğ¾Ğ½ Ğ²ÑĞµĞ³Ğ´Ğ° ÑĞºÑ€Ñ‹Ñ‚, Ñ‡Ñ‚Ğ¾Ğ±Ñ‹ Ğ½Ğµ Ğ»Ğ¾Ğ¼Ğ°Ñ‚ÑŒ Ğ²Ğ¸Ñ‚Ñ€Ğ¸Ğ½Ñƒ
+      isActive: false,
+      kind: shouldCopy('kind') ? ((src.kind === 'blank' || src.kind === 'finished') ? src.kind : 'finished') : 'finished',
+      // Category can be excluded in clone options.
+      category: shouldCopy('categoryId') ? (src.category ?? null) : null,
+      popularity: 0,
+    })
+
+    await this.productsRepo.save(clone)
+
+    if (includeImages && Array.isArray(src.images) && src.images.length > 0) {
+      const images = src.images
+        .slice()
+        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+        .map((img) =>
+          this.imagesRepo.create({
+            url: img.url,
+            sortOrder: img.sortOrder ?? 0,
+            product: clone,
+          }),
+        )
+      await this.imagesRepo.save(images)
+      await this.writeAudit(userId, 'catalog.product.image.clone', 'product', {
+        productId: clone.id,
+        sourceProductId: src.id,
+        count: images.length,
+      })
+    }
+
+    // Copy BOM for finished products so cloned SKU keeps linked blanks.
+    if ((clone as any).kind === 'finished') {
+      const srcBom = await this.bomRepo.find({ where: { productId: src.id } as any })
+      if (srcBom.length) {
+        const bomRows = srcBom.map((x: any) =>
+          this.bomRepo.create({
+            productId: clone.id,
+            componentProductId: Number(x.componentProductId),
+            qty: String(x.qty),
+          }),
+        )
+        await this.bomRepo.save(bomRows)
+        await this.writeAudit(userId, 'product.bom.clone', 'product', {
+          productId: clone.id,
+          sourceProductId: src.id,
+          count: bomRows.length,
+        })
+      }
+    }
+    await this.writeAudit(userId, 'catalog.product.clone', 'product', {
+      productId: clone.id,
+      sourceProductId: src.id,
+      name: clone.name,
+      slug: clone.slug,
+      article: clone.article,
+      fields,
+      includeImages,
+    })
+    const saved = await this.productsRepo.findOne({ where: { id: clone.id }, relations: ['category', 'images'] })
+    return { product: saved }
+  }
+
+  async uploadProductImage(productId: number, file: any, userId: number | null = null) {
+    if (!file) {
+      return { ok: false, message: 'Ğ¤Ğ°Ğ¹Ğ» Ğ½Ğµ Ğ¿Ğ¾Ğ»ÑƒÑ‡ĞµĞ½' }
+    }
+
+    const product = await this.productsRepo.findOne({ where: { id: productId }, relations: ['images'] })
+    if (!product) throw new NotFoundException('Product not found')
+
+    const useLocal = (process.env.ENABLE_LOCAL_UPLOADS || '').toLowerCase() === 'true'
+
+    // --- Store image (local or Object Storage)
+    let url: string
+    if (useLocal) {
+      const folder = join(resolveUploadsRootDir(), 'static', 'products')
+      if (!fs.existsSync(folder)) fs.mkdirSync(folder, { recursive: true })
+
+      const ext = extname(String(file.originalname || '')).toLowerCase() || '.bin'
+      const ts = Date.now()
+      const rnd = Math.random().toString(16).slice(2)
+      const filename = `${ts}-${rnd}${ext}`
+
+      const filePath = join(folder, filename)
+      fs.writeFileSync(filePath, file.buffer)
+      url = `/uploads/static/products/${filename}`
+    } else {
+      // Upload to Yandex Object Storage (S3-compatible).
+      // If Object Storage is unreachable/denied we throw a clear 400 instead of hanging.
+      try {
+        const uploaded = await this.objectStorage.uploadPublic({
+          buffer: file.buffer,
+          mimetype: file.mimetype,
+          originalname: file.originalname,
+          prefix: 'products',
+        })
+        url = uploaded.url
+      } catch (e: any) {
+        const msg = e?.name ? `${e.name}: ${e.message || 'upload failed'}` : e?.message || 'upload failed'
+        throw new BadRequestException(`ĞĞµ ÑƒĞ´Ğ°Ğ»Ğ¾ÑÑŒ Ğ·Ğ°Ğ³Ñ€ÑƒĞ·Ğ¸Ñ‚ÑŒ Ğ¸Ğ·Ğ¾Ğ±Ñ€Ğ°Ğ¶ĞµĞ½Ğ¸Ğµ Ğ² Ğ¾Ğ±Ğ»Ğ°ĞºĞ¾. ${msg}`)
+      }
+    }
+
+    const currentMax = Math.max(0, ...(product.images || []).map((i) => Number(i.sortOrder) || 0))
+    const image = this.imagesRepo.create({
+      product,
+      url,
+      sortOrder: currentMax + 1,
+    })
+    await this.imagesRepo.save(image)
+
+    await this.writeAudit(userId, 'catalog.product.image.upload', 'product', {
+      productId,
+      imageId: image.id,
+      url: image.url,
+      sortOrder: image.sortOrder,
+    })
+
+    const saved = await this.productsRepo.findOne({ where: { id: productId }, relations: ['category', 'images'] })
+    return { product: saved }
+  }
+
+  async updateImage(id: number, dto: UpdateImageDto, userId: number | null = null) {
+    const image = await this.imagesRepo.findOne({ where: { id }, relations: ['product'] })
+    if (!image) throw new NotFoundException('Image not found')
+    const beforeSort = image.sortOrder
+    if (dto.sortOrder !== undefined) image.sortOrder = dto.sortOrder
+    await this.imagesRepo.save(image)
+
+    if (dto.sortOrder !== undefined && beforeSort !== image.sortOrder) {
+      await this.writeAudit(userId, 'catalog.product.image.reorder', 'product', {
+        productId: image.product?.id ?? null,
+        imageId: image.id,
+        from: beforeSort,
+        to: image.sortOrder,
+      })
+    }
+    return { image }
+  }
+
+  async deleteImage(id: number, userId: number | null = null) {
+    const image = await this.imagesRepo.findOne({ where: { id }, relations: ['product'] })
+    if (!image) throw new NotFoundException('Image not found')
+
+    await this.writeAudit(userId, 'catalog.product.image.delete', 'product', {
+      productId: image.product?.id ?? null,
+      imageId: image.id,
+      url: image.url,
+      sortOrder: image.sortOrder,
+    })
+
+    await this.imagesRepo.remove(image)
+    return { ok: true }
+  }
+
+  async getProductHistory(productId: number, limit = 200) {
+    const rows = await this.auditRepo
+      .createQueryBuilder('a')
+      .leftJoin(User, 'u', 'u.id = a.userId')
+      .select([
+        'a.id as id',
+        'a.action as action',
+        'a.entity as entity',
+        'a.meta as meta',
+        'a.createdAt as createdAt',
+        'a.userId as userId',
+        'u.name as userName',
+        'u.email as userEmail',
+      ])
+      .where('a.entity = :entity', { entity: 'product' })
+      .andWhere("a.meta->>'productId' = :pid", { pid: String(productId) })
+      .orderBy('a.createdAt', 'DESC')
+      .limit(limit)
+      .getRawMany()
+
+    const events = rows.map((r: any) => ({
+      id: Number(r.id),
+      action: r.action,
+      createdAt: r.createdAt,
+      user: r.userId ? { id: Number(r.userId), name: r.userName || r.userEmail || `#${r.userId}` } : null,
+      meta: r.meta ?? null,
+    }))
+
+    return { events }
+  }
+}
